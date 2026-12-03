@@ -1,13 +1,13 @@
 import { ArrowRight, BatteryMedium, Check, Footprints, Phone, Smartphone, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { ScreenHeader } from '../../components/ScreenHeader'
 import { UrgencyChip } from '../../components/UrgencyChip'
 import { copy } from '../../copy'
-import { ME_CAREGIVER } from '../../data/mock'
+import { CHAIN_STEP_MS, ME_CAREGIVER } from '../../data/mock'
 import type { Alert } from '../../data/types'
 import { clock, dayLabel, duration } from '../../lib/time'
 import { contactName, useStore } from '../../store/useStore'
@@ -27,10 +27,10 @@ function Detail({ a }: { a: Alert }) {
   const startCall = useStore((s) => s.startCall)
   const takeAlert = useStore((s) => s.takeAlert)
   const closeAlert = useStore((s) => s.closeAlert)
-  const notifyNext = useStore((s) => s.notifyNext)
+  const advanceChain = useStore((s) => s.advanceChain)
   const t = copy.caregiver.avviso
 
-  const next = contacts[a.chainIndex + 1]
+  const next = contacts.find((c) => c.id === a.chain[a.chainIndex + 1])
   const med = meds.find((m) => m.id === a.medId)
   const title = a.type === 'farmaco' && med ? copy.medAlert(med.name) : copy.alertTitle[a.type]
 
@@ -63,12 +63,22 @@ function Detail({ a }: { a: Alert }) {
               <p className="mt-2 px-2 text-sm text-ink-soft text-center">{t.callHint}</p>
             </div>
 
+            {a.exhausted && a.status === 'attivo' && (
+              <Card tone="amber">
+                <p className="font-extrabold">{t.exhausted}</p>
+                <p className="mt-1 text-sm text-ink-soft">{t.exhaustedSub}</p>
+              </Card>
+            )}
+
             {a.status === 'preso-in-carico' ? (
               <Card tone="primary">
                 <p className="text-lg font-extrabold">
                   {a.takenBy === ME_CAREGIVER ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}
                 </p>
                 {a.takenBy === ME_CAREGIVER && <p className="mt-1 text-ink-soft">{t.takenMeSub}</p>}
+                {a.takenBy !== ME_CAREGIVER && (
+                  <p className="mt-1 text-ink-soft">{a.arrivedAt ? t.arrivedOther(contactName(contacts, a.takenBy), clock(a.arrivedAt)) : t.onTheWay}</p>
+                )}
                 <Button variant="sage" size="lg" block className="mt-4" icon={<Check className="size-6" strokeWidth={3} aria-hidden="true" />} onClick={() => closeAlert(a.id, ME_CAREGIVER)}>
                   {t.closeTaken}
                 </Button>
@@ -83,7 +93,7 @@ function Detail({ a }: { a: Alert }) {
                   )}
                   {a.escalates && (
                     next ? (
-                      <Outcome icon={ArrowRight} label={t.next(next.name)} hint={t.nextHint} tone="plain" onClick={() => notifyNext(a.id)} />
+                      <Outcome icon={ArrowRight} label={t.next(next.name)} hint={t.nextHint} tone="plain" onClick={() => advanceChain(a.id, 'manual')} />
                     ) : (
                       <p className="text-sm text-ink-soft px-2">{t.nextNone}</p>
                     )
@@ -157,26 +167,61 @@ function Outcome({
 
 function Chain({ a }: { a: Alert }) {
   const contacts = useStore((s) => s.contacts)
+  const calling = useStore((s) => s.call?.alertId === a.id)
   const t = copy.caregiver.avviso
+  const [, force] = useState(0)
+  const running = a.status === 'attivo' && !a.exhausted && !calling
+
+  useEffect(() => {
+    if (!running) return
+    const id = setInterval(() => force((x) => x + 1), 200)
+    return () => clearInterval(id)
+  }, [running])
+
+  const elapsed = Date.now() - new Date(a.notifiedAt).getTime()
+  const left = Math.max(0, CHAIN_STEP_MS - elapsed)
+  const current = contactName(contacts, a.chain[a.chainIndex])
+  const next = a.chain[a.chainIndex + 1] ? contactName(contacts, a.chain[a.chainIndex + 1]) : null
+  const excluded = contacts.filter((c) => !a.chain.includes(c.id))
+
   return (
     <section aria-labelledby="catena">
       <h2 id="catena" className="text-sm font-extrabold uppercase tracking-wider text-ink-soft mb-2">{t.chain}</h2>
+
+      {running && (
+        <div className="mb-3 rounded-2xl bg-surface-2 p-3" aria-live="polite">
+          <p className="text-sm font-bold">
+            {next ? t.countdown(current, Math.ceil(left / 1000), next) : t.countdownLast(current, Math.ceil(left / 1000))}
+          </p>
+          <div className="mt-2 h-1.5 rounded-full bg-line overflow-hidden" aria-hidden="true">
+            <div className="h-full bg-primary rounded-full transition-[width] duration-200 ease-linear" style={{ width: `${(left / CHAIN_STEP_MS) * 100}%` }} />
+          </div>
+        </div>
+      )}
+      {calling && a.status === 'attivo' && <p className="mb-3 text-sm font-bold text-ink-soft">{t.chainPausedCall}</p>}
+
       <ol className="flex flex-col gap-1.5">
-        {contacts.map((c, i) => {
-          const state = i < a.chainIndex ? t.chainDone : i === a.chainIndex ? t.chainNow : t.chainNext
-          const now = i === a.chainIndex && a.status === 'attivo'
+        {a.chain.map((id, i) => {
+          const c = contacts.find((x) => x.id === id)
+          if (!c) return null
+          const isTaker = a.takenBy === id
+          const state = isTaker ? t.chainTaker : i < a.chainIndex || (a.exhausted && i === a.chainIndex) ? t.chainDone : i === a.chainIndex ? t.chainNow : t.chainNext
+          const now = i === a.chainIndex && a.status === 'attivo' && !a.exhausted
           return (
-            <li key={c.id} className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${now ? 'bg-primary-soft' : ''}`}>
+            <li key={id} className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${now ? 'bg-primary-soft' : isTaker ? 'bg-sage-soft' : ''}`}>
               <span className={`grid place-items-center size-8 rounded-full text-sm font-black ${i <= a.chainIndex ? 'bg-primary text-white' : 'bg-surface-2 text-ink-soft'}`}>{i + 1}</span>
               <span className="flex-1 font-bold">
                 {c.name}{c.id === ME_CAREGIVER && <span className="font-semibold text-ink-soft"> ({copy.common.you})</span>}
                 <span className="block text-xs font-semibold text-ink-soft">{c.relation}{c.channel === 'sms' ? ' · SMS' : ''}</span>
               </span>
-              <span className={`text-sm font-bold ${now ? 'text-primary-strong' : 'text-ink-soft'}`}>{state}</span>
+              <span className={`text-sm font-bold ${now ? 'text-primary-strong' : isTaker ? 'text-sage-ink' : 'text-ink-soft'}`}>{state}</span>
             </li>
           )
         })}
       </ol>
+      {excluded.map((c) => (
+        <p key={c.id} className="mt-2 px-3 text-sm text-ink-soft">{t.excluded(c.name)}</p>
+      ))}
     </section>
   )
 }

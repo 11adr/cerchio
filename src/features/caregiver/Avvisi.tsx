@@ -19,7 +19,7 @@ export function Avvisi() {
   const sub = (a: Alert) => {
     if (a.status === 'chiuso') return t.closedBy(contactName(contacts, a.closedBy), clock(a.closedAt!))
     if (a.status === 'preso-in-carico') return t.takenBy(contactName(contacts, a.takenBy))
-    if (a.escalates) return t.now(contacts[a.chainIndex]?.name ?? '')
+    if (a.escalates) return a.exhausted ? copy.caregiver.avviso.exhaustedShort : t.now(contactName(contacts, a.chain[a.chainIndex]))
     return ago(a.createdAt)
   }
 

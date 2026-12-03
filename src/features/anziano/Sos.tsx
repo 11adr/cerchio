@@ -46,7 +46,7 @@ export function Sos() {
   }
 
   const taken = sos.status === 'preso-in-carico'
-  const notifying = contacts[sos.chainIndex]?.name ?? ''
+  const notifying = contactName(contacts, sos.chain[sos.chainIndex])
 
   return (
     <main className="flex-1 flex flex-col bg-sos text-white">

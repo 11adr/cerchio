@@ -70,8 +70,16 @@ export interface Alert {
   urgency: Urgency
   status: AlertStatus
   createdAt: string
-  /** indice nell'ordine degli avvisi del contatto avvisato ora */
+  /** contatti da avvisare, in ordine (calcolata alla creazione) */
+  chain: string[]
+  /** indice in `chain` del contatto avvisato ora */
   chainIndex: number
+  /** quando è stato avvisato il contatto attuale (per il passaggio automatico) */
+  notifiedAt: string
+  /** tutta la catena è stata avvisata e nessuno ha preso in carico */
+  exhausted?: boolean
+  /** chi ha preso in carico è arrivato (Sono qui) */
+  arrivedAt?: string
   /** l'avviso passa lungo la catena? (il farmaco no) */
   escalates: boolean
   medId?: string
@@ -96,12 +104,49 @@ export interface ElderSettings {
   voice: boolean
   autoAnswer: boolean
   mode: Mode
+  /** buongiorno in pausa fino a questa data (YYYY-MM-DD), inclusa */
+  pausedUntil?: string
+}
+
+/** Cosa condivide l'anziano. L'SOS non compare: è sempre attivo. */
+export interface SharingWhat {
+  checkin: boolean
+  inattivita: boolean
+  farmaci: boolean
+  posizioneSos: boolean
+}
+
+/** «tutto» = stato di ogni giorno + avvisi; «avvisi» = solo quando serve */
+export type ShareLevel = 'tutto' | 'avvisi'
+
+export interface Sharing {
+  what: SharingWhat
+  who: Record<string, ShareLevel>
+}
+
+export interface ChangePatch {
+  settings?: Partial<ElderSettings>
+  sharing?: Sharing
+  meds?: Med[]
+}
+
+export type ChangeStatus = 'in-attesa' | 'applicata' | 'rifiutata' | 'annullata'
+
+/** Una modifica alle impostazioni dell'anziano: applicata subito (autonoma) o richiesta (assistita). */
+export interface ChangeRequest {
+  id: string
+  createdAt: string
+  summary: string[]
+  patch: ChangePatch
+  previous: ChangePatch
+  status: ChangeStatus
+  decidedAt?: string
 }
 
 export interface NotificationAction {
   label: string
   /** id dell'azione gestita da NotificationBanner */
-  action: 'checkin-bene' | 'checkin-apri' | 'farmaco-presa' | 'farmaco-tardi' | 'apri-avviso' | 'apri'
+  action: 'checkin-bene' | 'farmaco-presa' | 'farmaco-tardi' | 'apri'
   payload?: string
 }
 

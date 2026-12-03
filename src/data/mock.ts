@@ -1,4 +1,4 @@
-import type { ActionLogEntry, CheckIn, Contact, Elder, ElderSettings, Med, MedLogEntry, Phone } from './types'
+import type { ActionLogEntry, CheckIn, Contact, Elder, ElderSettings, Med, MedLogEntry, Phone, Sharing } from './types'
 import { dateKey, minutesAgo, atTime } from '../lib/time'
 
 /** Dati finti e credibili. Nessun dato personale reale. */
@@ -69,6 +69,14 @@ export const defaultSettings: ElderSettings = {
   autoAnswer: true,
   mode: 'autonoma',
 }
+
+export const defaultSharing: Sharing = {
+  what: { checkin: true, inattivita: true, farmaci: true, posizioneSos: true },
+  who: { giulia: 'tutto', paolo: 'tutto', anna: 'avvisi', elena: 'tutto' },
+}
+
+/** Ogni contatto ha questi millisecondi per rispondere, poi l'avviso passa al successivo (demo accelerata). */
+export const CHAIN_STEP_MS = 8000
 
 /** Chi "sono" quando uso l'app come caregiver. */
 export const ME_CAREGIVER = 'giulia'

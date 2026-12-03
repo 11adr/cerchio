@@ -50,6 +50,16 @@ function RoleSync() {
   return null
 }
 
+/** Fa avanzare la catena degli avvisi a tempo accelerato, qualunque sia la schermata aperta. */
+function ChainRunner() {
+  const tick = useStore((s) => s.tickChains)
+  useEffect(() => {
+    const id = setInterval(tick, 500)
+    return () => clearInterval(id)
+  }, [tick])
+  return null
+}
+
 export default function App() {
   useHtmlAttributes()
   const t = copy.anziano.tiles
@@ -57,6 +67,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <RoleSync />
+      <ChainRunner />
       <PhoneFrame>
         <Routes>
           <Route path="/" element={<RolePicker />} />

@@ -47,6 +47,11 @@ export function SosDetail() {
         <div>
           <h1 className="text-[2.4rem] leading-none font-black">{t.title}</h1>
           <p className="mt-2 text-xl font-bold">{t.when(elder.shortName, clock(a.createdAt))}</p>
+          {!taken && (
+            <p className="mt-1 text-white/90 font-semibold">
+              {a.exhausted ? copy.caregiver.avviso.exhausted : copy.caregiver.avvisi.now(contactName(contacts, a.chain[a.chainIndex]))}
+            </p>
+          )}
         </div>
 
         <section aria-labelledby="pos" className="rounded-[var(--radius-card)] bg-white text-ink overflow-hidden">

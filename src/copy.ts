@@ -143,6 +143,16 @@ export const copy = {
       chainNow: 'ora',
       chainNext: 'poi',
       chainDone: 'avvisato',
+      chainTaker: 'se ne occupa',
+      countdown: (cur: string, s: number, next: string) => `Se ${cur} non risponde, tra ${s} s avvisiamo ${next}.`,
+      countdownLast: (cur: string, s: number) => `${cur} ha ancora ${s} s per rispondere.`,
+      chainPausedCall: 'Durante la chiamata la catena si ferma.',
+      excluded: (name: string) => `${name} riceve gli avvisi solo durante il suo turno.`,
+      exhausted: 'Tutta la cerchia è stata avvisata.',
+      exhaustedShort: 'Nessuno ha ancora preso in carico',
+      exhaustedSub: 'Nessuno ha ancora preso in carico. Prova a chiamarla, o decidi tu cosa fare.',
+      onTheWay: 'Sta andando. Ti aggiorniamo quando arriva.',
+      arrivedOther: (name: string, time: string) => `${name} è arrivata alle ${time}.`,
       call: 'Chiama la mamma',
       callHint: 'Se c’è un avviso aperto, il suo telefono risponde da solo in vivavoce.',
       outcomes: 'Com’è andata?',
@@ -229,8 +239,14 @@ export const copy = {
       sos: 'Maria ha attivato l’SOS.',
     } satisfies Record<AlertType, string>,
     notified: (name: string) => `Avvisato ${name}.`,
+    noAnswer: (name: string) => `${name} non ha risposto.`,
+    declined: (name: string) => `${name} non può passare.`,
+    passed: (name: string) => `${name} ha passato l’avviso.`,
+    exhausted: 'Tutta la cerchia è stata avvisata. Nessuno ha ancora preso in carico.',
     taken: (name: string) => `${name} se ne occupa.`,
+    arrived: (name: string) => `${name} è arrivata da Maria.`,
     closed: (name: string) => `${name}: tutto a posto.`,
+    closedByElder: 'Maria ha dato il buongiorno. Avviso chiuso.',
     cancelledByElder: 'Maria ha annullato l’SOS.',
   },
 
@@ -245,6 +261,32 @@ export const copy = {
       sos: { title: 'SOS · Maria ha chiesto aiuto', body: 'Tocca per vedere la posizione.' },
     } satisfies Record<AlertType, { title: string; body: string }>,
     sosTaken: (name: string) => ({ title: 'Aiuto in arrivo', body: `${name} sta arrivando.` }),
+    handed: (name: string) => `Abbiamo avvisato ${name}.`,
+    handedTimeout: (prev: string) => `${prev} non ha risposto in tempo.`,
+    handedDeclined: (prev: string) => `${prev} non può passare.`,
+    exhausted: 'Nessuno ha ancora preso in carico l’avviso.',
+    exhaustedBody: 'Tutta la cerchia è stata avvisata. Tocca per decidere cosa fare.',
+    taken: (name: string) => `${name} sta andando da Maria.`,
+    takenBody: 'Se ne occupa lei. Ti aggiorniamo.',
+    arrived: (name: string) => `${name} è da Maria.`,
+    arrivedBody: 'È arrivata. Ti aggiorniamo appena sa com’è.',
+    closedBy: (name: string) => `${name}: tutto a posto.`,
+    closedBody: 'Avviso chiuso. Grazie a tutti.',
+    changed: 'Maria ha cambiato cosa condivide',
+    changeRequested: 'Maria chiede una modifica',
+    changeUndone: 'Maria ha annullato una modifica',
+    approved: (name: string) => `${name} ha confermato la modifica`,
+    declined: (name: string) => `${name} preferisce parlarne con te`,
+    declinedBody: 'Per ora resta tutto com’era.',
+  },
+
+  sms: {
+    text: (name: string, type: AlertType, id: string) => {
+      const link = `${typeof location !== 'undefined' ? location.host : 'cerchio'}/r/${id}`
+      return type === 'sos'
+        ? `SOS da Maria Rossi, Via del Pratello 12. Puoi andare subito? ${link}`
+        : `Ciao ${name}, ti scrive Cerchio per la famiglia di Maria. ${type === 'inattivita' ? 'Il suo telefono è fermo da molte ore.' : 'Oggi Maria non ha ancora dato il buongiorno.'} Puoi passare a controllare? ${link}`
+    },
   },
 
   demo: {
