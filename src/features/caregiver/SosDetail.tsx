@@ -14,6 +14,7 @@ export function SosDetail() {
   const a = useStore((s) => s.alerts.find((x) => x.id === id))
   const contacts = useStore((s) => s.contacts)
   const startCall = useStore((s) => s.startCall)
+  const showPosition = useStore((s) => s.sharing.what.posizioneSos)
   const takeAlert = useStore((s) => s.takeAlert)
   const closeAlert = useStore((s) => s.closeAlert)
   const [sim112, setSim112] = useState(false)
@@ -55,13 +56,13 @@ export function SosDetail() {
         </div>
 
         <section aria-labelledby="pos" className="rounded-[var(--radius-card)] bg-white text-ink overflow-hidden">
-          <FakeMap />
+          {showPosition && <FakeMap />}
           <div className="p-4">
             <h2 id="pos" className="flex items-center gap-2 font-extrabold">
               <MapPin className="size-5 text-sos" aria-hidden="true" /> {t.position}
             </h2>
             <p className="mt-1 text-lg font-bold">{elder.address}</p>
-            <p className="mt-1 text-sm text-ink-soft">{t.positionNote}</p>
+            <p className="mt-1 text-sm text-ink-soft">{showPosition ? t.positionNote : t.positionOff}</p>
           </div>
         </section>
 

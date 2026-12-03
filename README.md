@@ -30,7 +30,8 @@ Dal telefono puoi poi «Aggiungi a schermata Home»: l'app si apre a tutto scher
 ## Come si usa la demo
 
 - **Scelta del ruolo** all'avvio: Maria (anziana), Giulia (figlia, caregiver), Elena (badante), Anna (vicina senza app).
-- **Pannello demo**: su desktop è sempre visibile a fianco del telefono; su telefono si apre dall'icona discreta (beuta) in alto a destra. Da lì cambi ruolo e fai scattare gli eventi (promemoria, buongiorno mancato, telefono fermo, SOS, reset).
+- **Pannello demo**: su desktop è sempre visibile a fianco del telefono; su telefono si apre dall'icona discreta (beuta) in alto a destra. Da lì cambi ruolo, scegli la modalità di Maria (autonoma o assistita) e fai scattare gli eventi (promemoria, buongiorno mancato, telefono fermo, SOS, SMS ad Anna, reset).
+- **Catena degli avvisi**: se nessuno risponde, l'avviso passa da solo al contatto successivo dopo circa 8 secondi (in un'app vera sarebbero minuti). Durante una chiamata la catena si ferma.
 - Lo stato è condiviso tra i ruoli **sullo stesso browser**: un'azione fatta come Maria si vede passando a Giulia.
 
 ## Struttura
@@ -46,8 +47,9 @@ src/
     ruolo/             scelta del ruolo
     anziano/           Home, check-in, conferma, SOS
     caregiver/         Stato, Avvisi, avviso attivo, SOS attivo
+    sms/               Messaggi simulati e pagina /r/:id per il contatto senza app
     demo/              pannello demo
-    esterno/ sms/ onboarding/   (prossimi passi)
+    esterno/ onboarding/   (prossimi passi)
 ```
 
 ## Stato dei lavori
@@ -55,9 +57,9 @@ src/
 - [x] 1. Setup, cornice telefono, scelta ruolo, PWA, `vercel.json`
 - [x] 2. Anziano: Home, check-in → conferma (con voce), «Non sto bene», SOS tieni premuto
 - [x] 3. Caregiver: Stato, Avvisi, avviso attivo con segnali, chiamata simulata, tre esiti, SOS attivo
-- [ ] 4. Pannello demo completo e catena degli avvisi automatica (una prima versione del pannello c'è già)
-- [ ] 5. Contatto senza app: pagina `/r/:id`
-- [ ] 6. Anziano: Cosa condivido, Impostazioni
+- [x] 4. Catena degli avvisi automatica (circa 8 s per contatto), pannello demo con modalità autonoma/assistita
+- [x] 5. Contatto senza app: Messaggi simulati (`/sms`) e pagina di risposta `/r/:id`
+- [x] 6. Anziano: Cosa condivido con riepilogo e annulla, pausa del buongiorno; Impostazioni (testo, voce, orario, farmaci, risposta automatica); richieste di modifica per il caregiver
 - [ ] 7. Caregiver esterno
 - [ ] 8. Primo accesso
 - [ ] 9. Cerchia, Turni, Diario, Impostazioni caregiver

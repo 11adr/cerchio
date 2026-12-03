@@ -6,8 +6,8 @@ import { Card } from '../../components/Card'
 import { Logo } from '../../components/Logo'
 import { copy } from '../../copy'
 import { elder } from '../../data/mock'
-import { clock, longDate } from '../../lib/time'
-import { contactName, useActiveSos, useStore, useTodayCheckin } from '../../store/useStore'
+import { addDaysKey, clock, longDate, prettyDay } from '../../lib/time'
+import { contactName, isPaused, useActiveSos, useStore, useTodayCheckin } from '../../store/useStore'
 
 export function AnzianoHome() {
   const navigate = useNavigate()
@@ -15,6 +15,10 @@ export function AnzianoHome() {
   const contacts = useStore((s) => s.contacts)
   const today = useTodayCheckin()
   const sos = useActiveSos()
+  const settings = useStore((s) => s.settings)
+  const requestChange = useStore((s) => s.requestChange)
+  const paused = isPaused(settings) && !today
+  const resumeDay = paused ? prettyDay(addDaysKey(1, new Date(settings.pausedUntil + 'T12:00'))) : ''
   const t = copy.anziano
 
   return (
@@ -33,7 +37,23 @@ export function AnzianoHome() {
       )}
 
       {/* Il buongiorno di oggi: l'unica azione principale della Home */}
-      {!today ? (
+      {paused ? (
+        <Card tone="soft" className="mt-6 p-6 animate-rise">
+          <h2 className="text-2xl font-black">{copy.pausa.homeTitle}</h2>
+          <p className="mt-1 text-ink-soft">{copy.pausa.homeSub(resumeDay)}</p>
+          <Button
+            size="lg"
+            block
+            className="mt-5"
+            onClick={() => requestChange([copy.condivido.sumPauseOff], { settings: { pausedUntil: undefined } })}
+          >
+            {copy.pausa.resumeNow}
+          </Button>
+          <Button variant="ghost" size="md" block className="mt-2" onClick={() => { checkIn('bene'); navigate('/anziano/conferma') }}>
+            {copy.pausa.checkinAnyway}
+          </Button>
+        </Card>
+      ) : !today ? (
         <Card tone="primary" className="mt-6 p-6 animate-rise">
           <h2 className="text-2xl font-black">{t.checkin.question}</h2>
           <p className="mt-1 text-ink-soft">{t.checkin.hint}</p>

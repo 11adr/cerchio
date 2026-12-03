@@ -114,6 +114,7 @@ function Detail({ a }: { a: Alert }) {
 function Signals() {
   const checkins = useStore((s) => s.checkins)
   const phone = useStore((s) => s.phone)
+  const what = useStore((s) => s.sharing.what)
   const t = copy.caregiver.avviso
   const last = checkins[0]
   return (
@@ -121,10 +122,10 @@ function Signals() {
       <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.signals}</h2>
       <dl className="mt-3 flex flex-col gap-3">
         <Signal icon={Sun} label={t.lastCheckin}>
-          {last ? <span className="first-letter:uppercase inline-block">{dayLabel(last.at)} alle {clock(last.at)}</span> : t.noCheckin}
+          {!what.checkin ? t.notShared : last ? <span className="first-letter:uppercase inline-block">{dayLabel(last.at)} alle {clock(last.at)}</span> : t.noCheckin}
         </Signal>
-        <Signal icon={Smartphone} label={t.phone}>{t.phoneStill(duration(phone.lastMovedAt))}</Signal>
-        <Signal icon={BatteryMedium} label={t.battery}>{phone.battery}%</Signal>
+        <Signal icon={Smartphone} label={t.phone}>{what.inattivita ? t.phoneStill(duration(phone.lastMovedAt)) : t.notShared}</Signal>
+        <Signal icon={BatteryMedium} label={t.battery}>{what.inattivita ? `${phone.battery}%` : t.notShared}</Signal>
       </dl>
     </Card>
   )

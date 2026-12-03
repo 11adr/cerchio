@@ -17,6 +17,7 @@ export function Sos() {
   const cancelSos = useStore((s) => s.cancelSos)
   const contacts = useStore((s) => s.contacts)
   const voice = useStore((s) => s.settings.voice)
+  const showPosition = useStore((s) => s.sharing.what.posizioneSos)
   const [confirmCancel, setConfirmCancel] = useState(false)
   const t = copy.anziano.sos
 
@@ -59,7 +60,7 @@ export function Sos() {
           </p>
           <p className="mt-4 flex items-start gap-2 text-lg text-white/90">
             <MapPin className="size-6 shrink-0 mt-0.5" aria-hidden="true" />
-            {t.position}
+            {showPosition ? t.position : t.positionOff}
           </p>
         </div>
 

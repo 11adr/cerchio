@@ -20,6 +20,8 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
   const role = useStore((s) => s.role)
   const setRole = useStore((s) => s.setRole)
   const demo = useStore((s) => s.demo)
+  const mode = useStore((s) => s.settings.mode)
+  const setMode = useStore((s) => s.setMode)
 
   const go = (r: Role, path = roleHome[r]) => {
     setRole(r)
@@ -61,6 +63,24 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
         >
           Torna alla scelta del ruolo
         </button>
+      </section>
+
+      <section>
+        <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-soft mb-2">{copy.demo.mode}</h3>
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={copy.demo.mode}>
+          {(['autonoma', 'assistita'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={mode === m}
+              onClick={() => setMode(m)}
+              className={`min-h-11 rounded-2xl px-3 font-bold border-2 ${mode === m ? 'border-primary bg-primary-soft text-primary-strong' : 'border-line bg-surface hover:border-primary-tint'}`}
+            >
+              {copy.mode[m]}
+            </button>
+          ))}
+        </div>
       </section>
 
       <section>

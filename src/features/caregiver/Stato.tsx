@@ -1,11 +1,12 @@
-import { BatteryMedium, Check, ChevronRight, Clock, Pill, Smartphone, Sun } from 'lucide-react'
+import { BatteryMedium, CalendarDays, Check, ChevronRight, Clock, EyeOff, Pill, Smartphone, Sun } from 'lucide-react'
 import type { LucideIcon, } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { copy } from '../../copy'
-import { clock, duration, ago, prettyTime, todayKey } from '../../lib/time'
-import { alertPath, useOpenAlerts, useStore, useTodayCheckin } from '../../store/useStore'
+import { ME_CAREGIVER } from '../../data/mock'
+import { addDaysKey, clock, duration, ago, prettyDay, prettyTime, todayKey } from '../../lib/time'
+import { alertPath, isPaused, useOpenAlerts, useStore, useTodayCheckin } from '../../store/useStore'
 
 /** Soglia oltre la quale il telefono fermo diventa un segnale (nel prototipo: 3 ore). */
 export const STILL_THRESHOLD_MIN = 180
@@ -16,6 +17,7 @@ export function Stato() {
   const meds = useStore((s) => s.meds)
   const medLog = useStore((s) => s.medLog)
   const phone = useStore((s) => s.phone)
+  const sharing = useStore((s) => s.sharing)
   const open = useOpenAlerts()
   const t = copy.caregiver.stato
 
@@ -24,10 +26,16 @@ export function Stato() {
   const stillMin = (Date.now() - new Date(phone.lastMovedAt).getTime()) / 60_000
   const missingAlert = open.some((a) => a.type === 'checkin-mancato')
 
+  const onlyAlerts = sharing.who[ME_CAREGIVER] === 'avvisi'
+  const paused = isPaused(settings)
+  const resumeDay = paused ? prettyDay(addDaysKey(1, new Date(settings.pausedUntil + 'T12:00'))) : ''
+
   let checkin: { title: string; sub: string; tone: 'sage' | 'soft' | 'amber'; icon: LucideIcon }
-  if (today?.status === 'bene') checkin = { title: t.checkinBene(clock(today.at)), sub: t.checkinBeneSub, tone: 'sage', icon: Check }
+  if (missingAlert) checkin = { title: t.checkinMissing, sub: t.checkinMissingSub, tone: 'amber', icon: Clock }
+  else if (paused) checkin = { title: copy.pausa.caregiver(resumeDay), sub: copy.pausa.caregiverSub, tone: 'soft', icon: CalendarDays }
+  else if (!sharing.what.checkin) checkin = { title: t.checkinHidden, sub: t.checkinHiddenSub, tone: 'soft', icon: EyeOff }
+  else if (today?.status === 'bene') checkin = { title: t.checkinBene(clock(today.at)), sub: t.checkinBeneSub, tone: 'sage', icon: Check }
   else if (today) checkin = { title: t.checkinNonBene(clock(today.at)), sub: today.wantsCall ? t.checkinNonBeneSubCall : t.checkinNonBeneSub, tone: 'amber', icon: Sun }
-  else if (missingAlert) checkin = { title: t.checkinMissing, sub: t.checkinMissingSub, tone: 'amber', icon: Clock }
   else checkin = { title: t.checkinWaiting(prettyTime(settings.checkinTime)), sub: t.checkinWaitingSub, tone: 'soft', icon: Sun }
 
   return (
@@ -43,6 +51,13 @@ export function Stato() {
         </Link>
       )}
 
+      {onlyAlerts ? (
+        <Card tone="soft" className="p-6">
+          <EyeOff className="size-6 text-ink-soft" aria-hidden="true" />
+          <p className="mt-2 text-xl font-black leading-snug">{t.onlyAlerts}</p>
+          <p className="mt-1 text-ink-soft">{t.onlyAlertsSub}</p>
+        </Card>
+      ) : (<>
       <Card tone={checkin.tone} className="p-6">
         <div className="flex items-center gap-2 text-sm font-bold text-ink-soft">
           <checkin.icon className="size-4.5" aria-hidden="true" /> {t.checkinTitle}
@@ -51,7 +66,7 @@ export function Stato() {
         <p className="mt-1 text-ink-soft">{checkin.sub}</p>
       </Card>
 
-      <Card>
+      {sharing.what.farmaci && <Card>
         <Label icon={Pill}>{t.medsTitle}</Label>
         <ul className="mt-3 flex flex-col gap-2">
           {meds.map((m) => {
@@ -73,9 +88,9 @@ export function Stato() {
             )
           })}
         </ul>
-      </Card>
+      </Card>}
 
-      <div className="grid grid-cols-2 gap-3">
+      {sharing.what.inattivita && <div className="grid grid-cols-2 gap-3">
         <Card>
           <Label icon={Smartphone}>{t.phoneTitle}</Label>
           <p className={`mt-2 font-bold leading-snug ${stillMin > STILL_THRESHOLD_MIN ? 'text-amber' : ''}`}>
@@ -86,7 +101,11 @@ export function Stato() {
           <Label icon={BatteryMedium}>{t.batteryTitle}</Label>
           <p className="mt-2 text-2xl font-black">{phone.battery}%</p>
         </Card>
-      </div>
+      </div>}
+      {(!sharing.what.farmaci || !sharing.what.inattivita) && (
+        <p className="px-2 text-sm text-ink-soft">{t.hiddenSome}</p>
+      )}
+      </>)}
 
       <p className="mt-2 px-2 text-center text-sm text-ink-soft">{t.privacy}</p>
     </div>

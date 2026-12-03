@@ -56,3 +56,16 @@ export const ago = (iso: string) => {
   if (h < 24) return `${h === 1 ? 'un’ora' : `${h} ore`} fa`
   return dayLabel(iso)
 }
+
+/** Data tra `n` giorni, "YYYY-MM-DD". */
+export const addDaysKey = (n: number, from: Date = new Date()) => {
+  const d = new Date(from)
+  d.setDate(d.getDate() + n)
+  return dateKey(d)
+}
+
+/** "YYYY-MM-DD" → "venerdì 11 dicembre" */
+export const prettyDay = (key: string) => {
+  const [y, m, d] = key.split('-').map(Number)
+  return longDate(new Date(y, m - 1, d))
+}

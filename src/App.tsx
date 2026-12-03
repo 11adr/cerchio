@@ -8,7 +8,10 @@ import { copy } from './copy'
 import { AnzianoHome } from './features/anziano/AnzianoHome'
 import { ConfermaBene } from './features/anziano/Conferma'
 import { NonStoBene, NonStoBeneFatto } from './features/anziano/NonStoBene'
+import { CosaCondivido } from './features/anziano/CosaCondivido'
+import { Farmaci, Impostazioni, OrarioCheckin, RispostaAutomatica } from './features/anziano/Impostazioni'
 import { Sos } from './features/anziano/Sos'
+import { Cerchia } from './features/caregiver/Cerchia'
 import { AvvisoDetail } from './features/caregiver/AvvisoDetail'
 import { Avvisi } from './features/caregiver/Avvisi'
 import { CaregiverLayout } from './features/caregiver/CaregiverLayout'
@@ -80,14 +83,17 @@ export default function App() {
           <Route path="/anziano/non-bene/fatto" element={<NonStoBeneFatto />} />
           <Route path="/anziano/sos" element={<Sos />} />
           <Route path="/anziano/cerchia" element={<Placeholder title={t.cerchia} back="/anziano" />} />
-          <Route path="/anziano/condivido" element={<Placeholder title={t.condivido} back="/anziano" />} />
-          <Route path="/anziano/impostazioni" element={<Placeholder title={t.impostazioni} back="/anziano" />} />
+          <Route path="/anziano/condivido" element={<CosaCondivido />} />
+          <Route path="/anziano/impostazioni" element={<Impostazioni />} />
+          <Route path="/anziano/impostazioni/orario" element={<OrarioCheckin />} />
+          <Route path="/anziano/impostazioni/farmaci" element={<Farmaci />} />
+          <Route path="/anziano/impostazioni/risposta" element={<RispostaAutomatica />} />
 
           <Route path="/caregiver" element={<CaregiverLayout />}>
             <Route index element={<Stato />} />
             <Route path="avvisi" element={<Avvisi />} />
             <Route path="avvisi/:id" element={<AvvisoDetail />} />
-            <Route path="cerchia" element={<Placeholder title={copy.caregiver.tabs.cerchia} />} />
+            <Route path="cerchia" element={<Cerchia />} />
             <Route path="turni" element={<Placeholder title={copy.caregiver.tabs.turni} />} />
             <Route path="diario" element={<Placeholder title={copy.caregiver.tabs.diario} />} />
           </Route>
