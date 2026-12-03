@@ -16,6 +16,8 @@ import { SosDetail } from './features/caregiver/SosDetail'
 import { Stato } from './features/caregiver/Stato'
 import { DemoPanelMobile } from './features/demo/DemoPanel'
 import { RolePicker } from './features/ruolo/RolePicker'
+import { Messaggi } from './features/sms/Messaggi'
+import { Risposta } from './features/sms/Risposta'
 import type { Role } from './data/types'
 import { useStore } from './store/useStore'
 
@@ -42,7 +44,7 @@ function RoleSync() {
         ? 'caregiver'
         : pathname.startsWith('/esterno')
           ? 'esterno'
-          : pathname.startsWith('/r/')
+          : pathname.startsWith('/r/') || pathname.startsWith('/sms')
             ? 'sms'
             : null
     if (fromPath && fromPath !== role) setRole(fromPath)
@@ -93,7 +95,8 @@ export default function App() {
           <Route path="/caregiver/impostazioni" element={<Placeholder title={copy.caregiver.settings} back="/caregiver" />} />
 
           <Route path="/esterno/*" element={<Placeholder title={copy.ruolo.roles.esterno.name} back="/" />} />
-          <Route path="/r/:id" element={<Placeholder title={copy.ruolo.roles.sms.name} back="/" />} />
+          <Route path="/sms" element={<Messaggi />} />
+          <Route path="/r/:id" element={<Risposta />} />
           <Route path="/primo-accesso/*" element={<Placeholder title={copy.ruolo.onboarding.title} back="/" />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />

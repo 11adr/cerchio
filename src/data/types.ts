@@ -80,6 +80,8 @@ export interface Alert {
   exhausted?: boolean
   /** chi ha preso in carico è arrivato (Sono qui) */
   arrivedAt?: string
+  /** contatti che hanno risposto «Non posso» */
+  declinedBy?: string[]
   /** l'avviso passa lungo la catena? (il farmaco no) */
   escalates: boolean
   medId?: string

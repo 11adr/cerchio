@@ -99,6 +99,10 @@ interface Actions {
   arrive: (id: string, contactId: string) => void
   closeAlert: (id: string, by: string) => void
   advanceChain: (id: string, reason: AdvanceReason) => void
+  /** risposta «Non posso» da un contatto (es. dall'SMS) */
+  decline: (id: string, contactId: string) => void
+  /** chi è sul posto segnala che serve aiuto */
+  needHelp: (id: string, contactId: string) => void
   tickChains: () => void
   cancelSos: () => void
   notify: (n: Omit<AppNotification, 'id' | 'createdAt'>) => void
@@ -383,6 +387,24 @@ export const useStore = create<Store>()(
               to: alertPath(a),
             })
           }
+        },
+
+        decline: (id, contactId) => {
+          const a = get().alerts.find((x) => x.id === id)
+          if (!a) return
+          patchAlert(id, (x) => ({ ...x, declinedBy: [...(x.declinedBy ?? []), contactId] }))
+          log(name(contactId), 'Non può passare.')
+          if (a.chain[a.chainIndex] === contactId) get().advanceChain(id, 'declined')
+          else patchAlert(id, (x) => ({ ...x, log: [...x.log, { at: now(), text: copy.log.declined(name(contactId)) }] }))
+        },
+
+        needHelp: (id, contactId) => {
+          const who = name(contactId)
+          const a = get().alerts.find((x) => x.id === id)
+          if (!a) return
+          patchAlert(id, (x) => ({ ...x, urgency: 'alta', log: [...x.log, { at: now(), text: copy.log.needHelp(who) }] }))
+          log(who, 'Ha segnalato che serve aiuto.')
+          get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.needHelp(who), body: copy.notif.needHelpBody, to: alertPath(a) })
         },
 
         /** Passaggio automatico al contatto successivo, a tempo accelerato. */

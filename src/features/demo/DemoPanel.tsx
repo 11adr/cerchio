@@ -9,7 +9,7 @@ export const roleHome: Record<Role, string> = {
   anziano: '/anziano',
   caregiver: '/caregiver',
   esterno: '/esterno',
-  sms: '/r/demo',
+  sms: '/sms',
 }
 
 const roles: Role[] = ['anziano', 'caregiver', 'esterno', 'sms']
@@ -32,7 +32,7 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
     { label: copy.demo.missedCheckin, to: 'caregiver', icon: BellRing, run: demo.missedCheckin },
     { label: copy.demo.phoneStill, to: 'caregiver', icon: Smartphone, run: demo.phoneStill },
     { label: copy.demo.sos, to: 'caregiver', icon: CircleAlert, run: demo.sos },
-    { label: 'SMS al contatto senza app', to: 'sms', icon: MessageSquareText },
+    { label: copy.demo.smsToAnna, to: 'sms', icon: MessageSquareText, run: () => { demo.smsToAnna() } },
     { label: 'Esterno in ritardo di 30 min', to: 'caregiver', icon: Timer },
   ]
 

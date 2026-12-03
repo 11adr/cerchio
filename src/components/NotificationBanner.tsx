@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { MessageCircle, X } from 'lucide-react'
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { copy } from '../copy'
@@ -55,9 +55,15 @@ function Banner({ n }: { n: AppNotification }) {
             className="flex flex-1 items-start gap-3 text-left min-w-0"
             onClick={() => { dismiss(n.id); if (n.to) navigate(n.to) }}
           >
-            <span className="grid place-items-center size-10 shrink-0 rounded-xl bg-bg border border-line">
-              <Logo size={28} />
-            </span>
+            {n.app === 'Messaggi' ? (
+              <span className="grid place-items-center size-10 shrink-0 rounded-xl bg-[#34c759] text-white">
+                <MessageCircle className="size-6" fill="currentColor" aria-hidden="true" />
+              </span>
+            ) : (
+              <span className="grid place-items-center size-10 shrink-0 rounded-xl bg-bg border border-line">
+                <Logo size={28} />
+              </span>
+            )}
             <span className="min-w-0 flex-1">
               <span className="flex items-center justify-between text-xs text-ink-soft font-semibold">
                 <span>{n.app}</span>
