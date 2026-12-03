@@ -115,13 +115,13 @@ export function DemoPanelMobile() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="lg:hidden absolute right-1 top-[max(0.25rem,env(safe-area-inset-top))] z-30 size-11 grid place-items-center rounded-full text-ink-soft/50 hover:text-primary"
+        className="lg:hidden fixed right-1 top-[max(0.25rem,env(safe-area-inset-top))] z-30 size-11 grid place-items-center rounded-full text-ink-soft/50 hover:text-primary"
         aria-label={copy.demo.open}
       >
         <FlaskConical className="size-4.5" />
       </button>
       {open && (
-        <div className="lg:hidden absolute inset-0 z-[60] flex flex-col justify-end bg-ink/30 animate-fade" onClick={() => setOpen(false)}>
+        <div className="lg:hidden fixed inset-0 z-[60] flex flex-col justify-end bg-ink/30 animate-fade" onClick={() => setOpen(false)}>
           <div
             className="max-h-[88%] overflow-y-auto rounded-t-[2rem] bg-bg p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] animate-rise"
             onClick={(e) => e.stopPropagation()}

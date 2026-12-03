@@ -47,7 +47,7 @@ function Banner({ n }: { n: AppNotification }) {
   }
 
   return (
-    <div className="absolute inset-x-0 top-0 z-40 p-2 pt-[max(0.5rem,env(safe-area-inset-top))] animate-drop" role="status" aria-live="polite">
+    <div className="fixed inset-x-0 top-0 z-40 p-2 pt-[max(0.5rem,env(safe-area-inset-top))] animate-drop" role="status" aria-live="polite">
       <div className="rounded-[1.4rem] bg-white/90 backdrop-blur-xl shadow-[0_12px_32px_-12px_rgb(58_46_44/0.45)] border border-white overflow-hidden">
         <div className="flex items-start gap-3 p-3.5">
           <button

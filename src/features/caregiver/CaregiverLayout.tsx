@@ -11,7 +11,7 @@ export function CaregiverLayout() {
   const t = copy.caregiver
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="flex-1 flex flex-col">
       <header className="flex items-center gap-3 px-5 pr-12 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
         <span className="grid place-items-center size-11 rounded-full bg-primary-tint text-ink font-black text-lg" aria-hidden="true">
           {elder.shortName[0]}
@@ -24,7 +24,7 @@ export function CaregiverLayout() {
           <Settings className="size-5.5" />
         </Link>
       </header>
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1">
         <Outlet />
       </div>
       <TabBar

@@ -28,7 +28,7 @@ export function Conferma({
   }, [voice, spoken, navigate])
 
   return (
-    <main className={`h-full flex flex-col px-6 pb-8 pt-[max(2rem,env(safe-area-inset-top))] ${tone === 'sage' ? 'bg-sage-soft' : 'bg-surface-2'}`}>
+    <main className={`flex-1 flex flex-col px-6 pb-8 pt-[max(2rem,env(safe-area-inset-top))] ${tone === 'sage' ? 'bg-sage-soft' : 'bg-surface-2'}`}>
       <div className="flex-1 flex flex-col items-center justify-center text-center gap-6" role="status" aria-live="polite">
         <span className="relative grid place-items-center">
           <span className="absolute size-44 rounded-full bg-sage/15 animate-pulse-soft" />

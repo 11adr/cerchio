@@ -4,7 +4,7 @@ import { ScreenHeader } from './ScreenHeader'
 
 export function Placeholder({ title, back }: { title: string; back?: string }) {
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex-1 flex flex-col">
       <ScreenHeader title={title} back={back} />
       <div className="flex-1 grid place-items-center px-8 text-center">
         <div className="flex flex-col items-center gap-4">

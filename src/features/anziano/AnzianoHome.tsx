@@ -18,7 +18,7 @@ export function AnzianoHome() {
   const t = copy.anziano
 
   return (
-    <main className="h-full overflow-y-auto px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-8">
+    <main className="flex-1 px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-8">
       <header className="flex items-center gap-3">
         <Logo size={36} />
         <p className="text-ink-soft font-semibold first-letter:uppercase">{longDate()}</p>

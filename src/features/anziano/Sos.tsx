@@ -32,7 +32,7 @@ export function Sos() {
 
   if (!sos) {
     return (
-      <main className="h-full flex flex-col bg-bg">
+      <main className="flex-1 flex flex-col bg-bg">
         <ScreenHeader back="/anziano" title={t.title} />
         <div className="flex-1 flex flex-col items-center justify-center gap-8 px-6 pb-10 text-center">
           <div>
@@ -49,7 +49,7 @@ export function Sos() {
   const notifying = contacts[sos.chainIndex]?.name ?? ''
 
   return (
-    <main className="h-full flex flex-col bg-sos text-white">
+    <main className="flex-1 flex flex-col bg-sos text-white">
       <ScreenHeader back="/anziano" tone="sos" />
       <div className="flex-1 flex flex-col px-6 pb-8">
         <div className="flex-1 flex flex-col justify-center gap-4" role="status" aria-live="assertive">

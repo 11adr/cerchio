@@ -11,7 +11,7 @@ export interface Tab {
 
 export function TabBar({ tabs }: { tabs: Tab[] }) {
   return (
-    <nav className="border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Sezioni">
+    <nav className="sticky bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]" aria-label="Sezioni">
       <ul className="flex">
         {tabs.map(({ to, label, icon: Icon, end, badge }) => (
           <li key={to} className="flex-1">

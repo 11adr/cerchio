@@ -18,7 +18,7 @@ export function NonStoBene() {
   }
 
   return (
-    <main className="h-full flex flex-col">
+    <main className="flex-1 flex flex-col">
       <ScreenHeader back="/anziano" />
       <div className="flex-1 flex flex-col px-6 pb-8">
         <div className="flex-1 flex flex-col justify-center">

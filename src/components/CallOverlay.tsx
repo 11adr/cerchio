@@ -30,7 +30,7 @@ export function CallOverlay() {
   const timer = `${Math.floor(talk / 60)}:${String(talk % 60).padStart(2, '0')}`
 
   return (
-    <div className="absolute inset-0 z-50 flex flex-col bg-ink text-white animate-fade" role="dialog" aria-modal="true" aria-label={copy.call.calling(elder.shortName)}>
+    <div className="fixed inset-0 z-50 flex flex-col bg-ink text-white animate-fade" role="dialog" aria-modal="true" aria-label={copy.call.calling(elder.shortName)}>
       <p className="pt-[max(1rem,env(safe-area-inset-top))] text-center text-xs font-bold uppercase tracking-widest text-white/50">
         {copy.call.simulated}
       </p>

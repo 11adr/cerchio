@@ -78,7 +78,7 @@ html[data-role='anziano'] { font-size: 18px; }
 html[data-role='anziano'][data-text='grande'] { font-size: 20px; }
 html[data-role='anziano'][data-text='molto-grande'] { font-size: 22px; }
 
-html, body, #root { height: 100%; }
+html, body, #root { min-height: 100%; }
 
 body {
   margin: 0;

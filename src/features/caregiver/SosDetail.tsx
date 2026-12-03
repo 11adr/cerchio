@@ -24,7 +24,7 @@ export function SosDetail() {
 
   if (a.status === 'chiuso') {
     return (
-      <main className="h-full flex flex-col bg-bg">
+      <main className="flex-1 flex flex-col bg-bg">
         <ScreenHeader back="/caregiver/avvisi" />
         <div className="flex-1 flex flex-col justify-center px-6 gap-2 pb-20">
           <span className="grid place-items-center size-14 rounded-full bg-sage text-white mb-2">
@@ -41,7 +41,7 @@ export function SosDetail() {
   const taken = a.status === 'preso-in-carico'
 
   return (
-    <main className="h-full flex flex-col bg-sos text-white overflow-y-auto">
+    <main className="flex-1 flex flex-col bg-sos text-white">
       <ScreenHeader back="/caregiver" tone="sos" />
       <div className="px-5 pb-8 flex flex-col gap-4">
         <div>
@@ -96,7 +96,7 @@ export function SosDetail() {
       </div>
 
       {sim112 && (
-        <div className="absolute inset-0 z-50 grid place-items-center bg-ink/50 p-6 animate-fade" role="dialog" aria-modal="true" aria-labelledby="sim112">
+        <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-6 animate-fade" role="dialog" aria-modal="true" aria-labelledby="sim112">
           <div className="rounded-[var(--radius-card)] bg-white text-ink p-6">
             <h2 id="sim112" className="text-xl font-black">{t.sim112Title}</h2>
             <p className="mt-2 text-ink-soft">{t.sim112Body}</p>

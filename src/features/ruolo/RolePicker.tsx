@@ -19,7 +19,7 @@ export function RolePicker() {
   const setRole = useStore((s) => s.setRole)
 
   return (
-    <main className="h-full overflow-y-auto px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-8">
+    <main className="flex-1 px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-8">
       <div className="flex items-center gap-3 animate-rise">
         <Logo size={44} />
         <span className="text-2xl font-black tracking-tight">{copy.app.name}</span>
