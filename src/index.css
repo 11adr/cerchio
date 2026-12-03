@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+
+/*
+ * Design token di Cerchio.
+ * Identità provvisoria: bianco caldo con un rosso morbido (corallo/mattone).
+ * Il rosso "sos" è riservato SOLO alle schermate SOS.
+ * Cambia qui per aggiornare tutta l'app.
+ */
+@theme {
+  --font-sans: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+
+  /* Superfici */
+  --color-bg: #fffcfa; /* bianco caldo */
+  --color-surface: #ffffff;
+  --color-surface-2: #faf4f2; /* card tenue */
+  --color-line: #efe4e1;
+
+  /* Testo: mai nero puro */
+  --color-ink: #3a2e2c;
+  --color-ink-soft: #6b5d5a;
+
+  /* Primario: rosso morbido, non emergenziale */
+  --color-primary: #b54a40;
+  --color-primary-strong: #9c3e35;
+  --color-primary-soft: #fcedea;
+  --color-primary-tint: #e9a69e;
+
+  /* Conferma: verde salvia */
+  --color-sage: #4e7352;
+  --color-sage-ink: #3f6145;
+  --color-sage-soft: #eaf2e9;
+
+  /* Attenzione (urgenza media), caldo e non allarmante */
+  --color-amber: #8a6a1f;
+  --color-amber-soft: #fbf1dc;
+
+  /* SOS: solo nelle schermate SOS */
+  --color-sos: #c8102e;
+  --color-sos-deep: #a50e1f;
+  --color-sos-soft: #fde8eb;
+
+  /* Raggi */
+  --radius-card: 1.5rem;
+  --radius-btn: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Animazioni */
+  --animate-drop: drop 380ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  --animate-fade: fade 280ms ease-out;
+  --animate-rise: rise 360ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes drop {
+    from { transform: translateY(-120%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.85; }
+  }
+}
+
+/*
+ * Dimensione del testo: la base rem cambia con il ruolo e con
+ * Impostazioni → Dimensione testo. Tutto in rem scala di conseguenza.
+ */
+html { font-size: 16px; }
+html[data-role='anziano'] { font-size: 18px; }
+html[data-role='anziano'][data-text='grande'] { font-size: 20px; }
+html[data-role='anziano'][data-text='molto-grande'] { font-size: 22px; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 640px) {
+  body { background: #f3ebe8; }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
