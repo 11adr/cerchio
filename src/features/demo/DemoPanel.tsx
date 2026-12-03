@@ -35,7 +35,7 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
     { label: copy.demo.phoneStill, to: 'caregiver', icon: Smartphone, run: demo.phoneStill },
     { label: copy.demo.sos, to: 'caregiver', icon: CircleAlert, run: demo.sos },
     { label: copy.demo.smsToAnna, to: 'sms', icon: MessageSquareText, run: () => { demo.smsToAnna() } },
-    { label: 'Esterno in ritardo di 30 min', to: 'caregiver', icon: Timer },
+    { label: copy.demo.externalLate, to: 'caregiver', icon: Timer, run: demo.externalLate },
   ]
 
   return (
@@ -103,7 +103,7 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
                 <Icon className="size-5 text-primary shrink-0" aria-hidden="true" />
                 <span className="flex-1 leading-tight">{label}</span>
                 <span className="text-xs font-semibold text-ink-soft">
-                  {run ? copy.demo.toRole(copy.ruolo.roles[to].name) : 'prossimi passi'}
+                  {copy.demo.toRole(copy.ruolo.roles[to].name)}
                 </span>
               </button>
             </li>
@@ -127,6 +127,8 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
 export function DemoPanelMobile() {
   const open = useStore((s) => s.demoOpen)
   const setOpen = useStore((s) => s.setDemoOpen)
+  // durante una chiamata il pannello resta raggiungibile, per passare al lato di Maria
+  const inCall = useStore((s) => !!s.call)
   const { pathname } = useLocation()
   if (pathname === '/') return null
 
@@ -135,7 +137,7 @@ export function DemoPanelMobile() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="lg:hidden fixed right-1 top-[max(0.25rem,env(safe-area-inset-top))] z-30 size-11 grid place-items-center rounded-full text-ink-soft/50 hover:text-primary"
+        className={`lg:hidden fixed right-1 top-[max(0.25rem,env(safe-area-inset-top))] ${inCall ? 'z-[55]' : 'z-30'} size-11 grid place-items-center rounded-full text-ink-soft/50 hover:text-primary`}
         aria-label={copy.demo.open}
       >
         <FlaskConical className="size-4.5" />

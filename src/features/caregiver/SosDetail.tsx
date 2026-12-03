@@ -9,7 +9,7 @@ import { clock } from '../../lib/time'
 import { contactName, useStore } from '../../store/useStore'
 
 /** SOS attivo lato caregiver. Asciutto, rosso, diretto. */
-export function SosDetail() {
+export function SosDetail({ me = ME_CAREGIVER, base = '/caregiver' }: { me?: string; base?: string }) {
   const { id } = useParams()
   const a = useStore((s) => s.alerts.find((x) => x.id === id))
   const contacts = useStore((s) => s.contacts)
@@ -20,13 +20,15 @@ export function SosDetail() {
   const [sim112, setSim112] = useState(false)
   const [confirmClose, setConfirmClose] = useState(false)
   const t = copy.caregiver.sos
+  const ext = me !== ME_CAREGIVER
+  const listPath = ext ? base : '/caregiver/avvisi'
 
-  if (!a) return <Navigate to="/caregiver/avvisi" replace />
+  if (!a) return <Navigate to={listPath} replace />
 
   if (a.status === 'chiuso') {
     return (
       <main className="flex-1 flex flex-col bg-bg">
-        <ScreenHeader back="/caregiver/avvisi" />
+        <ScreenHeader back={listPath} />
         <div className="flex-1 flex flex-col justify-center px-6 gap-2 pb-20">
           <span className="grid place-items-center size-14 rounded-full bg-sage text-white mb-2">
             <Check className="size-7" strokeWidth={3} aria-hidden="true" />
@@ -43,7 +45,7 @@ export function SosDetail() {
 
   return (
     <main className="flex-1 flex flex-col bg-sos text-white">
-      <ScreenHeader back="/caregiver" tone="sos" />
+      <ScreenHeader back={base} tone="sos" />
       <div className="px-5 pb-8 flex flex-col gap-4">
         <div>
           <h1 className="text-[2.4rem] leading-none font-black">{t.title}</h1>
@@ -68,13 +70,13 @@ export function SosDetail() {
 
         {taken && (
           <div className="rounded-[var(--radius-card)] bg-sos-deep p-4" role="status">
-            <p className="text-xl font-black">{a.takenBy === ME_CAREGIVER ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}</p>
-            {a.takenBy === ME_CAREGIVER && <p className="mt-1 text-white/90">{t.takenMeSub}</p>}
+            <p className="text-xl font-black">{a.takenBy === me ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}</p>
+            {a.takenBy === me && <p className="mt-1 text-white/90">{t.takenMeSub}</p>}
           </div>
         )}
 
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="sos-light" size="lg" icon={<Phone className="size-6" aria-hidden="true" />} onClick={() => startCall(a.id)}>
+          <Button variant="sos-light" size="lg" icon={<Phone className="size-6" aria-hidden="true" />} onClick={() => startCall(a.id, { from: me })}>
             {t.call}
           </Button>
           <Button variant="sos-light" size="lg" icon={<PhoneCall className="size-6" aria-hidden="true" />} onClick={() => setSim112(true)}>
@@ -83,7 +85,7 @@ export function SosDetail() {
         </div>
 
         {!taken ? (
-          <Button size="xl" block className="bg-white !text-sos-deep hover:bg-sos-soft" icon={<Footprints className="size-7" aria-hidden="true" />} onClick={() => takeAlert(a.id, ME_CAREGIVER)}>
+          <Button size="xl" block className="bg-white !text-sos-deep hover:bg-sos-soft" icon={<Footprints className="size-7" aria-hidden="true" />} onClick={() => takeAlert(a.id, me)}>
             {t.go}
           </Button>
         ) : confirmClose ? (
@@ -91,7 +93,7 @@ export function SosDetail() {
             <p className="font-bold">{t.closeConfirm}</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Button variant="secondary" size="md" onClick={() => setConfirmClose(false)}>{copy.common.cancel}</Button>
-              <Button variant="sos" size="md" onClick={() => closeAlert(a.id, ME_CAREGIVER)}>{t.close}</Button>
+              <Button variant="sos" size="md" onClick={() => closeAlert(a.id, me)}>{t.close}</Button>
             </div>
           </div>
         ) : (

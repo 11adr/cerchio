@@ -3,8 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { CallOverlay } from './components/CallOverlay'
 import { NotificationBanner } from './components/NotificationBanner'
 import { PhoneFrame } from './components/PhoneFrame'
-import { Placeholder } from './components/Placeholder'
-import { copy } from './copy'
 import { AnzianoHome } from './features/anziano/AnzianoHome'
 import { ConfermaBene } from './features/anziano/Conferma'
 import { NonStoBene, NonStoBeneFatto } from './features/anziano/NonStoBene'
@@ -12,6 +10,16 @@ import { CosaCondivido } from './features/anziano/CosaCondivido'
 import { Farmaci, Impostazioni, OrarioCheckin, RispostaAutomatica } from './features/anziano/Impostazioni'
 import { Sos } from './features/anziano/Sos'
 import { Cerchia } from './features/caregiver/Cerchia'
+import { Diario } from './features/caregiver/Diario'
+import { ImpostazioniCaregiver, ImpostazioniMaria } from './features/caregiver/ImpostazioniCaregiver'
+import { Turni } from './features/caregiver/Turni'
+import { LaMiaCerchia, SchedaContatto } from './features/anziano/LaMiaCerchia'
+import { Assistito } from './features/esterno/Assistito'
+import { Consegne, Famiglia, Profilo } from './features/esterno/Consegne'
+import { EsternoLayout } from './features/esterno/EsternoLayout'
+import { FineTurno, Turno } from './features/esterno/Turno'
+import { PrimoAccesso } from './features/onboarding/PrimoAccesso'
+import { ME_EXTERNAL } from './data/mock'
 import { AvvisoDetail } from './features/caregiver/AvvisoDetail'
 import { Avvisi } from './features/caregiver/Avvisi'
 import { CaregiverLayout } from './features/caregiver/CaregiverLayout'
@@ -67,7 +75,6 @@ function ChainRunner() {
 
 export default function App() {
   useHtmlAttributes()
-  const t = copy.anziano.tiles
 
   return (
     <BrowserRouter>
@@ -82,7 +89,8 @@ export default function App() {
           <Route path="/anziano/non-bene" element={<NonStoBene />} />
           <Route path="/anziano/non-bene/fatto" element={<NonStoBeneFatto />} />
           <Route path="/anziano/sos" element={<Sos />} />
-          <Route path="/anziano/cerchia" element={<Placeholder title={t.cerchia} back="/anziano" />} />
+          <Route path="/anziano/cerchia" element={<LaMiaCerchia />} />
+          <Route path="/anziano/cerchia/:id" element={<SchedaContatto />} />
           <Route path="/anziano/condivido" element={<CosaCondivido />} />
           <Route path="/anziano/impostazioni" element={<Impostazioni />} />
           <Route path="/anziano/impostazioni/orario" element={<OrarioCheckin />} />
@@ -94,16 +102,26 @@ export default function App() {
             <Route path="avvisi" element={<Avvisi />} />
             <Route path="avvisi/:id" element={<AvvisoDetail />} />
             <Route path="cerchia" element={<Cerchia />} />
-            <Route path="turni" element={<Placeholder title={copy.caregiver.tabs.turni} />} />
-            <Route path="diario" element={<Placeholder title={copy.caregiver.tabs.diario} />} />
+            <Route path="turni" element={<Turni />} />
+            <Route path="diario" element={<Diario />} />
           </Route>
           <Route path="/caregiver/sos/:id" element={<SosDetail />} />
-          <Route path="/caregiver/impostazioni" element={<Placeholder title={copy.caregiver.settings} back="/caregiver" />} />
+          <Route path="/caregiver/impostazioni" element={<ImpostazioniCaregiver />} />
+          <Route path="/caregiver/impostazioni/maria" element={<ImpostazioniMaria />} />
 
-          <Route path="/esterno/*" element={<Placeholder title={copy.ruolo.roles.esterno.name} back="/" />} />
+          <Route path="/esterno" element={<EsternoLayout />}>
+            <Route index element={<Turno />} />
+            <Route path="assistito" element={<Assistito />} />
+            <Route path="consegne" element={<Consegne />} />
+            <Route path="famiglia" element={<Famiglia />} />
+            <Route path="avvisi/:id" element={<AvvisoDetail me={ME_EXTERNAL} base="/esterno" />} />
+          </Route>
+          <Route path="/esterno/sos/:id" element={<SosDetail me={ME_EXTERNAL} base="/esterno" />} />
+          <Route path="/esterno/fine" element={<FineTurno />} />
+          <Route path="/esterno/profilo" element={<Profilo />} />
           <Route path="/sms" element={<Messaggi />} />
           <Route path="/r/:id" element={<Risposta />} />
-          <Route path="/primo-accesso/*" element={<Placeholder title={copy.ruolo.onboarding.title} back="/" />} />
+          <Route path="/primo-accesso" element={<PrimoAccesso />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

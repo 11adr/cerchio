@@ -1,4 +1,4 @@
-import { BatteryMedium, CalendarDays, Check, ChevronRight, Clock, EyeOff, Pill, Smartphone, Sun } from 'lucide-react'
+import { BatteryMedium, CalendarDays, Check, ChevronRight, Clock, EyeOff, HeartHandshake, Pill, Smartphone, Sun } from 'lucide-react'
 import type { LucideIcon, } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -6,7 +6,7 @@ import { Card } from '../../components/Card'
 import { copy } from '../../copy'
 import { ME_CAREGIVER } from '../../data/mock'
 import { addDaysKey, clock, dateKey, duration, ago, prettyDay, prettyTime, todayKey } from '../../lib/time'
-import { alertPath, isPaused, useOpenAlerts, useStore, useTodayCheckin } from '../../store/useStore'
+import { alertPath, contactName, isPaused, todayShift, useOpenAlerts, useStore, useTodayCheckin } from '../../store/useStore'
 
 /** Soglia oltre la quale il telefono fermo diventa un segnale (nel prototipo: 3 ore). */
 export const STILL_THRESHOLD_MIN = 180
@@ -50,6 +50,8 @@ export function Stato() {
           <ChevronRight className="size-5" aria-hidden="true" />
         </Link>
       )}
+
+      <ShiftNow />
 
       {onlyAlerts ? (
         <Card tone="soft" className="p-6">
@@ -111,6 +113,24 @@ export function Stato() {
 
       <p className="mt-2 px-2 text-center text-sm text-ink-soft">{t.privacy}</p>
     </div>
+  )
+}
+
+/** Se un esterno è di turno, lo diciamo subito: è lui il primo ad essere avvisato. */
+function ShiftNow() {
+  const shift = useStore((s) => todayShift(s.shifts))
+  const contacts = useStore((s) => s.contacts)
+  const t = copy.caregiver.stato
+  if (shift?.status !== 'in-corso' || !shift.startedAt) return null
+  return (
+    <Link to="/caregiver/turni" className="flex items-center gap-3 rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card p-4">
+      <span className="grid place-items-center size-10 rounded-xl bg-amber-soft text-amber shrink-0"><HeartHandshake className="size-5" aria-hidden="true" /></span>
+      <span className="flex-1 min-w-0">
+        <span className="block font-extrabold leading-snug">{t.shiftNow(contactName(contacts, shift.contactId), clock(shift.startedAt))}</span>
+        <span className="block text-sm text-ink-soft">{t.shiftNowSub}</span>
+      </span>
+      <ChevronRight className="size-5 text-ink-soft" aria-hidden="true" />
+    </Link>
   )
 }
 

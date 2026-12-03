@@ -13,30 +13,32 @@ import { clock, dayLabel, duration } from '../../lib/time'
 import { contactName, useStore } from '../../store/useStore'
 
 /** Avviso attivo: segnali in un'unica schermata, chiamata, tre esiti. */
-export function AvvisoDetail() {
+export function AvvisoDetail({ me = ME_CAREGIVER, base = '/caregiver' }: { me?: string; base?: string }) {
   const { id } = useParams()
   const alert = useStore((s) => s.alerts.find((a) => a.id === id))
-  if (!alert) return <Navigate to="/caregiver/avvisi" replace />
-  if (alert.type === 'sos') return <Navigate to={`/caregiver/sos/${alert.id}`} replace />
-  return <Detail a={alert} />
+  if (!alert) return <Navigate to={base === '/caregiver' ? '/caregiver/avvisi' : base} replace />
+  if (alert.type === 'sos') return <Navigate to={`${base}/sos/${alert.id}`} replace />
+  return <Detail a={alert} me={me} base={base} />
 }
 
-function Detail({ a }: { a: Alert }) {
+function Detail({ a, me, base }: { a: Alert; me: string; base: string }) {
   const contacts = useStore((s) => s.contacts)
   const meds = useStore((s) => s.meds)
   const startCall = useStore((s) => s.startCall)
   const takeAlert = useStore((s) => s.takeAlert)
   const closeAlert = useStore((s) => s.closeAlert)
   const advanceChain = useStore((s) => s.advanceChain)
+  const arrive = useStore((s) => s.arrive)
   const t = copy.caregiver.avviso
+  const ext = me !== ME_CAREGIVER
 
   const next = contacts.find((c) => c.id === a.chain[a.chainIndex + 1])
   const med = meds.find((m) => m.id === a.medId)
-  const title = a.type === 'farmaco' && med ? copy.medAlert(med.name) : copy.alertTitle[a.type]
+  const title = a.type === 'farmaco' && med ? copy.medAlert(med.name) : ext ? copy.esterno.alertTitle[a.type] : copy.alertTitle[a.type]
 
   return (
     <div className="pb-10">
-      <ScreenHeader back="/caregiver/avvisi" />
+      <ScreenHeader back={ext ? base : '/caregiver/avvisi'} />
       <div className="px-5 flex flex-col gap-4">
         <div>
           <UrgencyChip urgency={a.urgency} />
@@ -57,8 +59,8 @@ function Detail({ a }: { a: Alert }) {
         ) : (
           <>
             <div>
-              <Button size="lg" block icon={<Phone className="size-6" aria-hidden="true" />} onClick={() => startCall(a.id)}>
-                {t.call}
+              <Button size="lg" block icon={<Phone className="size-6" aria-hidden="true" />} onClick={() => startCall(a.id, { from: me })}>
+                {ext ? copy.esterno.callElder : t.call}
               </Button>
               <p className="mt-2 px-2 text-sm text-ink-soft text-center">{t.callHint}</p>
             </div>
@@ -73,13 +75,20 @@ function Detail({ a }: { a: Alert }) {
             {a.status === 'preso-in-carico' ? (
               <Card tone="primary">
                 <p className="text-lg font-extrabold">
-                  {a.takenBy === ME_CAREGIVER ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}
+                  {a.takenBy === me ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}
                 </p>
-                {a.takenBy === ME_CAREGIVER && <p className="mt-1 text-ink-soft">{t.takenMeSub}</p>}
-                {a.takenBy !== ME_CAREGIVER && (
+                {a.takenBy === me && (
+                  <p className="mt-1 text-ink-soft">{ext ? (a.arrivedAt ? copy.esterno.hereDone(clock(a.arrivedAt)) : copy.esterno.takenMeSub) : t.takenMeSub}</p>
+                )}
+                {a.takenBy === me && ext && !a.arrivedAt && (
+                  <Button size="lg" block className="mt-4" icon={<Footprints className="size-6" aria-hidden="true" />} onClick={() => arrive(a.id, me)}>
+                    {copy.esterno.here}
+                  </Button>
+                )}
+                {a.takenBy !== me && (
                   <p className="mt-1 text-ink-soft">{a.arrivedAt ? t.arrivedOther(contactName(contacts, a.takenBy), clock(a.arrivedAt)) : t.onTheWay}</p>
                 )}
-                <Button variant="sage" size="lg" block className="mt-4" icon={<Check className="size-6" strokeWidth={3} aria-hidden="true" />} onClick={() => closeAlert(a.id, ME_CAREGIVER)}>
+                <Button variant="sage" size="lg" block className="mt-4" icon={<Check className="size-6" strokeWidth={3} aria-hidden="true" />} onClick={() => closeAlert(a.id, me)}>
                   {t.closeTaken}
                 </Button>
               </Card>
@@ -87,9 +96,9 @@ function Detail({ a }: { a: Alert }) {
               <section aria-labelledby="esiti">
                 <h2 id="esiti" className="section-title mb-2">{t.outcomes}</h2>
                 <div className="flex flex-col gap-2">
-                  <Outcome icon={Check} label={t.ok} hint={t.okHint} tone="sage" onClick={() => closeAlert(a.id, ME_CAREGIVER)} />
+                  <Outcome icon={Check} label={t.ok} hint={t.okHint} tone="sage" onClick={() => closeAlert(a.id, me)} />
                   {a.type !== 'farmaco' && (
-                    <Outcome icon={Footprints} label={t.go} hint={t.goHint} tone="primary" onClick={() => takeAlert(a.id, ME_CAREGIVER)} />
+                    <Outcome icon={Footprints} label={t.go} hint={t.goHint} tone="primary" onClick={() => takeAlert(a.id, me)} />
                   )}
                   {a.escalates && (
                     next ? (
@@ -104,7 +113,7 @@ function Detail({ a }: { a: Alert }) {
           </>
         )}
 
-        {a.escalates && <Chain a={a} />}
+        {a.escalates && <Chain a={a} me={me} />}
         <Log a={a} />
       </div>
     </div>
@@ -166,7 +175,7 @@ function Outcome({
   )
 }
 
-function Chain({ a }: { a: Alert }) {
+function Chain({ a, me }: { a: Alert; me: string }) {
   const contacts = useStore((s) => s.contacts)
   const calling = useStore((s) => s.call?.alertId === a.id)
   const t = copy.caregiver.avviso
@@ -212,7 +221,7 @@ function Chain({ a }: { a: Alert }) {
             <li key={id} className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${now ? 'bg-primary-soft' : isTaker ? 'bg-sage-soft' : ''}`}>
               <span className={`grid place-items-center size-8 rounded-full text-sm font-black ${i <= a.chainIndex ? 'bg-primary text-white' : 'bg-surface-2 text-ink-soft'}`}>{i + 1}</span>
               <span className="flex-1 font-bold">
-                {c.name}{c.id === ME_CAREGIVER && <span className="font-semibold text-ink-soft"> ({copy.common.you})</span>}
+                {c.name}{c.id === me && <span className="font-semibold text-ink-soft"> ({copy.common.you})</span>}
                 <span className="block text-xs font-semibold text-ink-soft">{c.relation}{c.channel === 'sms' ? ' · SMS' : ''}</span>
               </span>
               <span className={`text-sm font-bold ${now ? 'text-primary-strong' : isTaker ? 'text-sage-ink' : 'text-ink-soft'}`}>{state}</span>

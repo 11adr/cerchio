@@ -30,7 +30,7 @@ Dal telefono puoi poi «Aggiungi a schermata Home»: l'app si apre a tutto scher
 ## Come si usa la demo
 
 - **Scelta del ruolo** all'avvio: Maria (anziana), Giulia (figlia, caregiver), Elena (badante), Anna (vicina senza app).
-- **Pannello demo**: su desktop è sempre visibile a fianco del telefono; su telefono si apre dall'icona discreta (beuta) in alto a destra. Da lì cambi ruolo, scegli la modalità di Maria (autonoma o assistita) e fai scattare gli eventi (promemoria, buongiorno mancato, telefono fermo, SOS, SMS ad Anna, reset).
+- **Pannello demo**: su desktop è sempre visibile a fianco del telefono; su telefono si apre dall'icona discreta (beuta) in alto a destra. Da lì cambi ruolo, scegli la modalità di Maria (autonoma o assistita) e fai scattare gli eventi (promemoria, buongiorno mancato, telefono fermo, SOS, SMS ad Anna, Elena in ritardo, reset).
 - **Catena degli avvisi**: se nessuno risponde, l'avviso passa da solo al contatto successivo dopo circa 8 secondi (in un'app vera sarebbero minuti). Durante una chiamata la catena si ferma.
 - Lo stato è condiviso tra i ruoli **sullo stesso browser**: un'azione fatta come Maria si vede passando a Giulia.
 
@@ -45,11 +45,12 @@ src/
   components/          Button, Card, HoldButton, TabBar, NotificationBanner, CallOverlay…
   features/
     ruolo/             scelta del ruolo
-    anziano/           Home, check-in, conferma, SOS
-    caregiver/         Stato, Avvisi, avviso attivo, SOS attivo
+    anziano/           Home, check-in, SOS, La mia cerchia, Cosa condivido, Impostazioni
+    caregiver/         Stato, Avvisi, SOS attivo, Cerchia, Turni, Diario, Impostazioni
+    esterno/           Turno, Assistito, Consegne, Famiglia, Profilo (Elena)
     sms/               Messaggi simulati e pagina /r/:id per il contatto senza app
+    onboarding/        Primo accesso, passo per passo
     demo/              pannello demo
-    esterno/ onboarding/   (prossimi passi)
 ```
 
 ## Stato dei lavori
@@ -60,7 +61,7 @@ src/
 - [x] 4. Catena degli avvisi automatica (circa 8 s per contatto), pannello demo con modalità autonoma/assistita
 - [x] 5. Contatto senza app: Messaggi simulati (`/sms`) e pagina di risposta `/r/:id`
 - [x] 6. Anziano: Cosa condivido con riepilogo e annulla, pausa del buongiorno; Impostazioni (testo, voce, orario, farmaci, risposta automatica); richieste di modifica per il caregiver
-- [ ] 7. Caregiver esterno
-- [ ] 8. Primo accesso
-- [ ] 9. Cerchia, Turni, Diario, Impostazioni caregiver
-- [ ] 10. Rifinitura
+- [x] 7. Caregiver esterno: turno (Sono qui, fine turno con consegna), assistito (solo durante il turno e solo ciò che Maria condivide), farmaci del turno, istruzioni, consegne e problemi, famiglia, profilo con accesso a tempo; avvisi in turno come primo contatto; ritardo di 30 minuti dal pannello demo
+- [x] 8. Primo accesso: account, cerchia, QR finto con «Simula scansione», consenso di Maria, modalità, contatti e ordine, orario, farmaci, «La cerchia è attiva»
+- [x] 9. Cerchia (riordino, inviti nei tre modi, togli contatto), Turni (calendario, aggiungi/modifica, consegne), Diario (buongiorno, farmaci, azioni), Impostazioni caregiver (notifiche, impostazioni di Maria, account, esci); La mia cerchia lato anziano con chiamata
+- [x] 10. Rifinitura: nuova palette blu in OKLCH, componenti più puliti, stati vuoti, lato di Maria nella chiamata con risposta automatica

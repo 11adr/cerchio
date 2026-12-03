@@ -320,10 +320,15 @@ I flussi da curare di più, perché raccontano questa differenza:
 - **Colori:** identità **moderna e pulita**: bianco freddo con accento blu **`#2A49A6`** (= `oklch(0.439 0.154 266)`). Tutte le sfumature (scala `accent-50…950`, neutri, linee, ombre) sono ricavate in **OKLCH** dalla stessa tinta 266, variando solo luminosità e croma. Sostituisce il rosso morbido usato all'inizio. Salvia per la conferma, ambra per l'urgenza media, rosso SOS (`oklch(0.53 0.21 25)`) solo nelle schermate SOS e nell'urgenza «alta». Tutti i token sono in `src/index.css`; i contrasti testo/sfondo sono verificati AA.
 - **UI (riferimenti Mobbin):** card bianche con bordo sottile e ombra leggera, titoli di sezione in frase normale, impostazioni raggruppate in un'unica lista con divisori, tab bar a pillola sospesa, settimana dei buongiorno a pallini nello Stato del caregiver.
 - **Font:** Nunito incluso nel progetto con `@fontsource-variable/nunito`, non caricato da Google Fonts, così l'app non fa chiamate di rete.
-- **Store:** Zustand con `persist` su `localStorage` (chiave `cerchio-demo-v2`).
+- **Store:** Zustand con `persist` su `localStorage` (chiave `cerchio-demo-v3`).
 - **Un dispositivo:** lo stato è condiviso tra ruoli sullo stesso browser; due telefoni diversi non si sincronizzano (nessun backend).
 - **Cambio ruolo:** dal pannello demo, sempre raggiungibile (a fianco della cornice su desktop, icona discreta in alto a destra su telefono).
 - **Primo accesso:** si avvia solo dalla schermata di scelta del ruolo; l'app parte già con i dati di Maria.
 - **Catena degli avvisi:** il passaggio automatico al contatto successivo userà un timer accelerato di circa 8 secondi per contatto.
+- **Turni demo:** Elena ha turni lun-mer-ven 9–13 e, per la demo, sempre anche un turno oggi. Gli avvisi la mettono prima nella catena solo dopo «Sono qui, inizio il turno».
+- **Esterno:** tab Turno · Maria · Consegne · Famiglia, Profilo dall'header; gli avvisi del turno compaiono nella tab Turno e usano le stesse schermate del caregiver (con «Sono qui» in più).
+- **Modifiche del caregiver:** dalle Impostazioni caregiver si applicano subito e Maria riceve un avviso; compaiono tra le ultime modifiche in Cerchia.
+- **Primo accesso:** i campi sono già compilati con i dati di Maria; alla fine i dati demo ripartono con le scelte fatte (modalità, orario, contatti e ordine, farmaci). Il nome dell'anziana resta Maria Rossi nel resto dell'app.
+- **Chiamate:** la stessa schermata simulata serve per chiamare Maria (con risposta automatica dopo un avviso) e per chiamare un contatto. Durante una chiamata a Maria, passando al ruolo Anziano si vede il lato di Maria.
 - **Lingua del codice:** nomi tecnici e commit in inglese per convenzione; testi dell'interfaccia in italiano.
 - **Testi:** il codice usa nomi di dominio in italiano dove coincidono con le schermate (es. `AnzianoHome`, `Avvisi`), per restare leggibile accanto al brief.

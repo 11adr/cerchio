@@ -2,12 +2,12 @@ import { Activity, BookOpen, Bell, CalendarDays, Settings, Users } from 'lucide-
 import { Link, Outlet } from 'react-router-dom'
 import { TabBar } from '../../components/TabBar'
 import { copy } from '../../copy'
-import { contacts, elder, ME_CAREGIVER } from '../../data/mock'
-import { useOpenAlerts } from '../../store/useStore'
+import { elder, ME_CAREGIVER } from '../../data/mock'
+import { useOpenAlerts, useStore } from '../../store/useStore'
 
 export function CaregiverLayout() {
   const open = useOpenAlerts()
-  const me = contacts.find((c) => c.id === ME_CAREGIVER)!
+  const me = useStore((s) => s.contacts.find((c) => c.id === ME_CAREGIVER))!
   const t = copy.caregiver
 
   return (

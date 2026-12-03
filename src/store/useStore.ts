@@ -5,30 +5,38 @@ import {
   CHAIN_STEP_MS,
   contacts as mockContacts,
   defaultSettings,
+  defaultPrefs,
   defaultSharing,
   elder,
   ME_CAREGIVER,
+  ME_EXTERNAL,
   meds as mockMeds,
+  seedHandovers,
   seedHistory,
+  seedShifts,
 } from '../data/mock'
 import type {
   ActionLogEntry,
   Alert,
   AlertType,
   AppNotification,
+  CaregiverPrefs,
   ChangePatch,
   ChangeRequest,
   CheckIn,
   CheckInStatus,
   Contact,
   ElderSettings,
+  Handover,
   Med,
   MedLogEntry,
   MedStatus,
   Mode,
   Phone,
   Role,
+  ShareLevel,
   Sharing,
+  Shift,
   Urgency,
 } from '../data/types'
 import { minutesAgo, todayKey } from '../lib/time'
@@ -56,6 +64,10 @@ const ESCALATES: Record<AlertType, boolean> = {
 export interface CallState {
   alertId?: string
   startedAt: number
+  /** chi chiama (contact id o 'anziano'); default: caregiver principale */
+  from?: string
+  /** chi viene chiamato (contact id); assente = Maria */
+  to?: string
 }
 
 export interface SmsMessage {
@@ -80,6 +92,16 @@ interface Data {
   shiftActive: boolean
   sms: SmsMessage[]
   actionLog: ActionLogEntry[]
+  shifts: Shift[]
+  handovers: Handover[]
+  prefs: CaregiverPrefs
+}
+
+export interface OnboardingData {
+  mode: Mode
+  checkinTime: string
+  meds: Med[]
+  contacts: Contact[]
 }
 
 interface Ui {
@@ -107,7 +129,7 @@ interface Actions {
   cancelSos: () => void
   notify: (n: Omit<AppNotification, 'id' | 'createdAt'>) => void
   dismissNotification: (id: string) => void
-  startCall: (alertId?: string) => void
+  startCall: (alertId?: string, opts?: { from?: string; to?: string }) => void
   endCall: () => void
   setDemoOpen: (open: boolean) => void
   /** impostazioni personali che non toccano la cerchia (testo, voce, promemoria): subito, senza conferme */
@@ -117,6 +139,19 @@ interface Actions {
   approveRequest: (id: string) => void
   declineRequest: (id: string) => void
   setMode: (m: Mode) => void
+  /** modifica fatta dal caregiver: applicata subito, Maria viene avvisata */
+  caregiverChange: (summary: string[], patch: ChangePatch) => void
+  startShift: (id: string) => void
+  endShift: (id: string, note?: string) => void
+  addHandover: (text: string, kind: Handover['kind']) => void
+  saveShift: (shift: Omit<Shift, 'id' | 'status'> & { id?: string }) => void
+  removeShift: (id: string) => void
+  reorderContacts: (ids: string[]) => void
+  addContact: (c: Omit<Contact, 'id'>, level: ShareLevel) => void
+  removeContact: (id: string) => void
+  updateContact: (id: string, patch: Partial<Contact>) => void
+  setPrefs: (p: Partial<CaregiverPrefs>) => void
+  completeOnboarding: (d: OnboardingData) => void
   demo: {
     checkinReminder: () => void
     medReminder: () => void
@@ -124,6 +159,7 @@ interface Actions {
     phoneStill: () => void
     sos: () => void
     smsToAnna: () => string | null
+    externalLate: () => void
     reset: () => void
   }
 }
@@ -132,6 +168,7 @@ export type Store = Data & Ui & Actions
 
 const freshData = (): Data => {
   const h = seedHistory()
+  const shifts = seedShifts()
   return {
     role: null,
     contacts: mockContacts,
@@ -146,11 +183,17 @@ const freshData = (): Data => {
     shiftActive: false,
     sms: [],
     actionLog: h.actionLog,
+    shifts,
+    handovers: seedHandovers(shifts),
+    prefs: defaultPrefs,
   }
 }
 
-export const alertPath = (a: Pick<Alert, 'id' | 'type'>) =>
-  a.type === 'sos' ? `/caregiver/sos/${a.id}` : `/caregiver/avvisi/${a.id}`
+export const alertPath = (a: Pick<Alert, 'id' | 'type'>, base = '/caregiver') =>
+  a.type === 'sos' ? `${base}/sos/${a.id}` : `${base}/avvisi/${a.id}`
+
+export const todayShift = (shifts: Shift[], contactId = ME_EXTERNAL) =>
+  shifts.find((s) => s.contactId === contactId && s.date === todayKey())
 
 export const contactName = (contacts: Contact[], id?: string) => {
   if (!id) return ''
@@ -186,6 +229,8 @@ export const useStore = create<Store>()(
         const c = get().contacts.find((x) => x.id === contactId)
         if (!c) return
         if (c.id === ME_CAREGIVER) {
+          // preferenze di Giulia: i farmaci non confermati possono restare solo nella lista
+          if (a.type === 'farmaco' && !get().prefs.meds) return
           const n = copy.notif.alert[a.type]
           get().notify({ role: 'caregiver', app: 'Cerchio', title: n.title, body: n.body, to: alertPath(a) })
         } else if (c.channel === 'sms') {
@@ -193,8 +238,10 @@ export const useStore = create<Store>()(
           set((s) => ({ sms: [{ id: uid(), alertId: a.id, at: now(), text }, ...s.sms] }))
           get().notify({ role: 'sms', app: 'Messaggi', title: 'Cerchio', body: text, to: `/r/${a.id}` })
         } else if (c.kind === 'esterno') {
-          const n = copy.notif.alert[a.type]
-          get().notify({ role: 'esterno', app: 'Cerchio', title: n.title, body: n.body, to: '/esterno' })
+          const n = copy.notif.alertExt[a.type]
+          get().notify({ role: 'esterno', app: 'Cerchio', title: n.title, body: n.body, to: alertPath(a, '/esterno') })
+        } else {
+          // altri familiari con l'app (es. Paolo): nel prototipo non hanno un loro ruolo
         }
       }
 
@@ -259,9 +306,10 @@ export const useStore = create<Store>()(
           } else {
             get()
               .alerts.filter((a) => a.type === 'farmaco' && a.medId === medId && a.status !== 'chiuso')
-              .forEach((a) => get().closeAlert(a.id, status === 'confermata-esterno' ? 'elena' : 'anziano'))
+              .forEach((a) => get().closeAlert(a.id, status === 'confermata-esterno' ? ME_EXTERNAL : 'anziano'))
           }
-          if (med) log(elder.shortName, `${med.name}: ${status === 'piu-tardi' ? 'più tardi' : 'presa'}.`)
+          if (med && status === 'confermata-esterno') log(name(ME_EXTERNAL), `Ha confermato che ${elder.shortName} ha preso: ${med.name}.`)
+          else if (med) log(elder.shortName, `${med.name}: ${status === 'piu-tardi' ? 'più tardi' : 'presa'}.`)
         },
 
         createAlert: (type, extra) => {
@@ -428,15 +476,15 @@ export const useStore = create<Store>()(
           set((s) => ({ notifications: [...s.notifications, { ...n, id: uid(), createdAt: now() }] })),
         dismissNotification: (id) => set((s) => ({ notifications: s.notifications.filter((n) => n.id !== id) })),
 
-        startCall: (alertId) => set({ call: { alertId, startedAt: Date.now() } }),
+        startCall: (alertId, opts) => set({ call: { alertId, startedAt: Date.now(), ...opts } }),
         endCall: () => {
           const c = get().call
-          if (c?.alertId) {
+          if (c?.alertId && !c.to) {
             const secs = Math.max(1, Math.round((Date.now() - c.startedAt) / 1000) - 2)
             const dur = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`
             // chiamare conta come risposta: il tempo per il contatto riparte
             patchAlert(c.alertId, (a) => ({ ...a, notifiedAt: now(), log: [...a.log, { at: now(), text: copy.call.logged(dur) }] }))
-            log(name(ME_CAREGIVER), `Ha chiamato ${elder.shortName}.`)
+            log(name(c.from ?? ME_CAREGIVER), `Ha chiamato ${elder.shortName}.`)
           }
           set({ call: null })
         },
@@ -459,7 +507,7 @@ export const useStore = create<Store>()(
           if (auto) {
             applyPatch(patch)
             log(elder.shortName, `Ha cambiato: ${summary.join('; ')}`)
-            get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.changed, body: summary.join(' · '), to: '/caregiver/cerchia' })
+            if (get().prefs.changes) get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.changed, body: summary.join(' · '), to: '/caregiver/cerchia' })
           } else {
             log(elder.shortName, `Ha chiesto di cambiare: ${summary.join('; ')}`)
             get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.changeRequested, body: summary.join(' · '), to: '/caregiver/cerchia' })
@@ -498,6 +546,137 @@ export const useStore = create<Store>()(
         },
 
         setMode: (mode) => set((s) => ({ settings: { ...s.settings, mode } })),
+
+        caregiverChange: (summary, patch) => {
+          const req: ChangeRequest = {
+            id: uid(),
+            createdAt: now(),
+            summary,
+            patch,
+            previous: snapshot(patch),
+            status: 'applicata',
+            decidedAt: now(),
+            by: ME_CAREGIVER,
+          }
+          applyPatch(patch)
+          set((s) => ({ requests: [req, ...s.requests] }))
+          log(name(ME_CAREGIVER), `Ha cambiato le impostazioni di ${elder.shortName}: ${summary.join('; ')}`)
+          get().notify({ role: 'anziano', app: 'Cerchio', title: copy.notif.caregiverChanged(name(ME_CAREGIVER)), body: summary.join(' · ') })
+        },
+
+        startShift: (id) => {
+          const sh = get().shifts.find((x) => x.id === id)
+          if (!sh || sh.status !== 'previsto') return
+          const who = name(sh.contactId)
+          set((s) => ({
+            shifts: s.shifts.map((x) => (x.id === id ? { ...x, status: 'in-corso', startedAt: now() } : x)),
+            shiftActive: true,
+          }))
+          log(who, 'Ha iniziato il turno.')
+          if (get().prefs.shifts) get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.shiftStarted(who), body: copy.notif.shiftStartedBody, to: '/caregiver/turni' })
+        },
+
+        endShift: (id, note) => {
+          const sh = get().shifts.find((x) => x.id === id)
+          if (!sh || sh.status !== 'in-corso') return
+          const who = name(sh.contactId)
+          set((s) => ({
+            shifts: s.shifts.map((x) => (x.id === id ? { ...x, status: 'concluso', endedAt: now() } : x)),
+            shiftActive: false,
+            handovers: note?.trim() ? [{ id: uid(), at: now(), author: sh.contactId, text: note.trim(), kind: 'nota' }, ...s.handovers] : s.handovers,
+          }))
+          log(who, 'Ha finito il turno.')
+          get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.shiftEnded(who), body: note?.trim() || copy.notif.shiftEndedBody, to: '/caregiver/turni' })
+        },
+
+        addHandover: (text, kind) => {
+          if (!text.trim()) return
+          set((s) => ({ handovers: [{ id: uid(), at: now(), author: ME_EXTERNAL, text: text.trim(), kind }, ...s.handovers] }))
+          const who = name(ME_EXTERNAL)
+          log(who, kind === 'problema' ? 'Ha segnalato un problema.' : 'Ha lasciato una nota.')
+          get().notify({
+            role: 'caregiver',
+            app: 'Cerchio',
+            title: kind === 'problema' ? copy.notif.problem(who) : copy.notif.note(who),
+            body: text.trim(),
+            to: '/caregiver/turni',
+          })
+        },
+
+        saveShift: (shift) => {
+          const exists = shift.id && get().shifts.some((x) => x.id === shift.id)
+          set((s) => ({
+            shifts: (exists
+              ? s.shifts.map((x) => (x.id === shift.id ? { ...x, ...shift, id: x.id } : x))
+              : [...s.shifts, { ...shift, id: uid(), status: 'previsto' as const }]
+            ).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)),
+          }))
+          const who = name(shift.contactId)
+          log(name(ME_CAREGIVER), exists ? `Ha cambiato un turno di ${who}.` : `Ha aggiunto un turno per ${who}.`)
+          get().notify({ role: 'esterno', app: 'Cerchio', title: exists ? copy.notif.shiftChanged : copy.notif.shiftAdded, body: copy.notif.shiftWhen(shift.date, shift.start, shift.end), to: '/esterno' })
+        },
+
+        removeShift: (id) => {
+          const sh = get().shifts.find((x) => x.id === id)
+          if (!sh) return
+          set((s) => ({ shifts: s.shifts.filter((x) => x.id !== id) }))
+          log(name(ME_CAREGIVER), `Ha tolto un turno di ${name(sh.contactId)}.`)
+          get().notify({ role: 'esterno', app: 'Cerchio', title: copy.notif.shiftRemoved, body: copy.notif.shiftWhen(sh.date, sh.start, sh.end), to: '/esterno' })
+        },
+
+        reorderContacts: (ids) => {
+          set((s) => ({ contacts: ids.map((id) => s.contacts.find((c) => c.id === id)!).filter(Boolean) }))
+          log(name(ME_CAREGIVER), 'Ha cambiato l’ordine degli avvisi.')
+        },
+
+        addContact: (c, level) => {
+          const id = `${c.name.toLowerCase().replace(/[^a-z]/g, '') || 'contatto'}-${uid().slice(0, 4)}`
+          set((s) => ({
+            contacts: [...s.contacts, { ...c, id }],
+            sharing: { ...s.sharing, who: { ...s.sharing.who, [id]: c.channel === 'sms' ? 'avvisi' : level } },
+          }))
+          log(name(ME_CAREGIVER), `Ha invitato ${c.name} nella cerchia.`)
+          get().notify({ role: 'anziano', app: 'Cerchio', title: copy.notif.joined(c.name), body: copy.notif.joinedBody })
+        },
+
+        removeContact: (id) => {
+          const c = get().contacts.find((x) => x.id === id)
+          if (!c || c.isPrimary) return
+          set((s) => {
+            const who = { ...s.sharing.who }
+            delete who[id]
+            return {
+              contacts: s.contacts.filter((x) => x.id !== id),
+              sharing: { ...s.sharing, who },
+              shifts: s.shifts.filter((x) => x.contactId !== id || x.status === 'concluso'),
+              shiftActive: c.kind === 'esterno' ? false : s.shiftActive,
+            }
+          })
+          log(c.name, 'Non fa più parte della cerchia.')
+        },
+
+        updateContact: (id, patch) => set((s) => ({ contacts: s.contacts.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
+
+        setPrefs: (p) => set((s) => ({ prefs: { ...s.prefs, ...p } })),
+
+        completeOnboarding: (d) => {
+          const fresh = freshData()
+          const who: Record<string, ShareLevel> = {}
+          d.contacts.forEach((c) => { who[c.id] = defaultSharing.who[c.id] ?? (c.channel === 'sms' ? 'avvisi' : 'tutto') })
+          set({
+            ...fresh,
+            role: 'caregiver',
+            contacts: d.contacts,
+            meds: d.meds,
+            settings: { ...fresh.settings, mode: d.mode, checkinTime: d.checkinTime },
+            sharing: { ...fresh.sharing, who },
+            shifts: d.contacts.some((c) => c.kind === 'esterno') ? fresh.shifts : [],
+            handovers: d.contacts.some((c) => c.kind === 'esterno') ? fresh.handovers : [],
+            notifications: [],
+            call: null,
+          })
+          log(name(ME_CAREGIVER), copy.onboarding.logged)
+        },
 
         demo: {
           checkinReminder: () => {
@@ -570,6 +749,22 @@ export const useStore = create<Store>()(
             notifyContact(get().alerts.find((x) => x.id === a!.id)!, 'anna')
             return a.id
           },
+          /** Elena non ha avviato il turno di oggi entro 30 minuti: avvisiamo Giulia. */
+          externalLate: () => {
+            let sh = todayShift(get().shifts)
+            if (!sh) {
+              get().saveShift({ contactId: ME_EXTERNAL, date: todayKey(), start: '09:00', end: '13:00' })
+              sh = todayShift(get().shifts)!
+            }
+            set((s) => ({
+              shifts: s.shifts.map((x) => (x.id === sh!.id ? { ...x, status: 'previsto', startedAt: undefined, endedAt: undefined, late: true } : x)),
+              shiftActive: false,
+            }))
+            const who = name(sh.contactId)
+            log('Cerchio', `${who} non ha ancora iniziato il turno.`)
+            get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.late(who), body: copy.notif.lateBody(sh.start.replace(/^0/, '')), to: '/caregiver/turni' })
+            get().notify({ role: 'esterno', app: 'Cerchio', title: copy.notif.lateExt, body: copy.notif.lateExtBody, to: '/esterno' })
+          },
           reset: () => {
             set({ ...freshData(), role: get().role, notifications: [], call: null })
           },
@@ -577,7 +772,7 @@ export const useStore = create<Store>()(
       }
     },
     {
-      name: 'cerchio-demo-v2',
+      name: 'cerchio-demo-v3',
       partialize: (s) => ({
         role: s.role,
         contacts: s.contacts,
@@ -592,6 +787,9 @@ export const useStore = create<Store>()(
         shiftActive: s.shiftActive,
         sms: s.sms,
         actionLog: s.actionLog,
+        shifts: s.shifts,
+        handovers: s.handovers,
+        prefs: s.prefs,
       }),
     },
   ),

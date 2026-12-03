@@ -12,6 +12,10 @@ export interface Contact {
   isPrimary?: boolean
   note?: string // "ha le chiavi", "vive a Milano"
   phone: string // finto
+  /** caregiver esterno: accesso valido fino a (YYYY-MM-DD) */
+  accessUntil?: string
+  /** caregiver esterno: giorni disponibili (0 = domenica) */
+  availability?: number[]
 }
 
 export interface Elder {
@@ -143,6 +147,8 @@ export interface ChangeRequest {
   previous: ChangePatch
   status: ChangeStatus
   decidedAt?: string
+  /** chi ha fatto la modifica: assente = l'anziano */
+  by?: string
 }
 
 export interface NotificationAction {
@@ -169,4 +175,36 @@ export interface ActionLogEntry {
   at: string
   who: string // nome
   text: string
+}
+
+export type ShiftStatus = 'previsto' | 'in-corso' | 'concluso'
+
+/** Turno di un caregiver esterno. */
+export interface Shift {
+  id: string
+  contactId: string
+  date: string // YYYY-MM-DD
+  start: string // "09:00"
+  end: string // "13:00"
+  status: ShiftStatus
+  startedAt?: string
+  endedAt?: string
+  /** il caregiver principale è stato avvisato del ritardo */
+  late?: boolean
+}
+
+/** Consegna: una nota lasciata dall'esterno per la famiglia. */
+export interface Handover {
+  id: string
+  at: string
+  author: string // contact id
+  text: string
+  kind: 'nota' | 'problema'
+}
+
+export interface CaregiverPrefs {
+  changes: boolean
+  meds: boolean
+  shifts: boolean
+  summary: boolean
 }
