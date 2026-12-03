@@ -77,29 +77,36 @@ export function CosaCondivido() {
         <PendingRequests />
 
         <section aria-labelledby="cosa" className="flex flex-col gap-3">
-          <h2 id="cosa" className="mt-2 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.whatTitle}</h2>
-          {items.map(({ key, icon: Icon }) => (
-            <Card key={key} className="flex gap-4 items-start">
-              <Icon className="size-6 text-primary shrink-0 mt-1" aria-hidden="true" />
+          <h2 id="cosa" className="mt-2 section-title">{t.whatTitle}</h2>
+          {/* Un unico gruppo, una riga per voce: più facile da leggere a colpo d'occhio */}
+          <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
+            {items.map(({ key, icon: Icon }) => (
+              <li key={key} className="flex gap-4 items-start p-4">
+                <span className="grid place-items-center size-10 rounded-xl bg-accent-50 text-primary shrink-0" aria-hidden="true">
+                  <Icon className="size-5.5" />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-lg font-extrabold leading-tight">{t.items[key].label}</p>
+                  <p className="mt-1 text-ink-soft leading-snug">{what[key] ? t.items[key].on : t.items[key].off}</p>
+                </div>
+                <Toggle checked={what[key]} label={t.items[key].label} onChange={(v) => setWhat({ ...what, [key]: v })} />
+              </li>
+            ))}
+            <li className="flex gap-4 items-start p-4 bg-sage-soft/60 rounded-b-[var(--radius-card)]">
+              <span className="grid place-items-center size-10 rounded-xl bg-sage text-white shrink-0" aria-hidden="true">
+                <ShieldCheck className="size-5.5" />
+              </span>
               <div className="flex-1 min-w-0">
-                <p className="text-lg font-extrabold leading-tight">{t.items[key].label}</p>
-                <p className="mt-1 text-ink-soft leading-snug">{what[key] ? t.items[key].on : t.items[key].off}</p>
+                <p className="text-lg font-extrabold leading-tight">{t.items.sos.label}</p>
+                <p className="mt-1 text-sage-ink leading-snug">{t.items.sos.on}</p>
               </div>
-              <Toggle checked={what[key]} label={t.items[key].label} onChange={(v) => setWhat({ ...what, [key]: v })} />
-            </Card>
-          ))}
-          <Card tone="sage" className="flex gap-4 items-start">
-            <ShieldCheck className="size-6 text-sage-ink shrink-0 mt-1" aria-hidden="true" />
-            <div className="flex-1 min-w-0">
-              <p className="text-lg font-extrabold leading-tight">{t.items.sos.label}</p>
-              <p className="mt-1 text-sage-ink leading-snug">{t.items.sos.on}</p>
-            </div>
-            <Toggle checked locked label={`${t.items.sos.label}: ${t.items.sos.on}`} />
-          </Card>
+              <Toggle checked locked label={`${t.items.sos.label}: ${t.items.sos.on}`} />
+            </li>
+          </ul>
         </section>
 
         <section aria-labelledby="chi" className="flex flex-col gap-3">
-          <h2 id="chi" className="mt-4 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.whoTitle}</h2>
+          <h2 id="chi" className="mt-4 section-title">{t.whoTitle}</h2>
           <p className="-mt-1 text-ink-soft">{t.whoIntro}</p>
           {contacts.map((c) => (
             <Card key={c.id}>
@@ -138,7 +145,7 @@ export function CosaCondivido() {
         </section>
 
         <section aria-labelledby="pausa" className="flex flex-col gap-3">
-          <h2 id="pausa" className="mt-4 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.pauseTitle}</h2>
+          <h2 id="pausa" className="mt-4 section-title">{t.pauseTitle}</h2>
           <Card>
             <div className="flex gap-4 items-start">
               <CalendarDays className="size-6 text-primary shrink-0 mt-1" aria-hidden="true" />

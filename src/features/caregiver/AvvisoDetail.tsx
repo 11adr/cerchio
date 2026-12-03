@@ -85,7 +85,7 @@ function Detail({ a }: { a: Alert }) {
               </Card>
             ) : (
               <section aria-labelledby="esiti">
-                <h2 id="esiti" className="text-sm font-extrabold uppercase tracking-wider text-ink-soft mb-2">{t.outcomes}</h2>
+                <h2 id="esiti" className="section-title mb-2">{t.outcomes}</h2>
                 <div className="flex flex-col gap-2">
                   <Outcome icon={Check} label={t.ok} hint={t.okHint} tone="sage" onClick={() => closeAlert(a.id, ME_CAREGIVER)} />
                   {a.type !== 'farmaco' && (
@@ -119,7 +119,7 @@ function Signals() {
   const last = checkins[0]
   return (
     <Card tone="soft">
-      <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.signals}</h2>
+      <h2 className="section-title">{t.signals}</h2>
       <dl className="mt-3 flex flex-col gap-3">
         <Signal icon={Sun} label={t.lastCheckin}>
           {!what.checkin ? t.notShared : last ? <span className="first-letter:uppercase inline-block">{dayLabel(last.at)} alle {clock(last.at)}</span> : t.noCheckin}
@@ -149,9 +149,9 @@ function Outcome({
   icon: Icon, label, hint, tone, onClick,
 }: { icon: LucideIcon; label: string; hint: string; tone: 'sage' | 'primary' | 'plain'; onClick: () => void }) {
   const styles = {
-    sage: 'bg-sage-soft hover:bg-[#dfeadd] [&_.i]:bg-sage [&_.i]:text-white',
-    primary: 'bg-primary-soft hover:bg-[#f8e0dc] [&_.i]:bg-primary [&_.i]:text-white',
-    plain: 'bg-surface border border-line hover:border-primary-tint [&_.i]:bg-surface-2 [&_.i]:text-ink',
+    sage: 'bg-sage-soft hover:bg-[oklch(0.92_0.04_155)] [&_.i]:bg-sage [&_.i]:text-white',
+    primary: 'bg-accent-50 border border-accent-100 hover:bg-accent-100 [&_.i]:bg-primary [&_.i]:text-white',
+    plain: 'bg-surface border border-line shadow-card hover:border-primary-tint [&_.i]:bg-surface-2 [&_.i]:text-ink',
   }
   return (
     <button type="button" onClick={onClick} className={`flex items-center gap-3 min-h-16 rounded-[var(--radius-btn)] px-4 py-3 text-left ${styles[tone]}`}>
@@ -187,7 +187,7 @@ function Chain({ a }: { a: Alert }) {
 
   return (
     <section aria-labelledby="catena">
-      <h2 id="catena" className="text-sm font-extrabold uppercase tracking-wider text-ink-soft mb-2">{t.chain}</h2>
+      <h2 id="catena" className="section-title mb-2">{t.chain}</h2>
 
       {running && (
         <div className="mb-3 rounded-2xl bg-surface-2 p-3" aria-live="polite">
@@ -230,7 +230,7 @@ function Chain({ a }: { a: Alert }) {
 function Log({ a }: { a: Alert }) {
   return (
     <section aria-labelledby="log">
-      <h2 id="log" className="text-sm font-extrabold uppercase tracking-wider text-ink-soft mb-2">{copy.caregiver.avviso.log}</h2>
+      <h2 id="log" className="section-title mb-2">{copy.caregiver.avviso.log}</h2>
       <ol className="border-l-2 border-line ml-2 flex flex-col gap-2">
         {a.log.map((e, i) => (
           <li key={i} className="pl-4 relative">

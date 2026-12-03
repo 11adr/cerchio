@@ -3,46 +3,66 @@
 
 /*
  * Design token di Cerchio.
- * Identità provvisoria: bianco caldo con un rosso morbido (corallo/mattone).
+ * Identità: moderna e pulita, bianco freddo con un accento blu #2A49A6.
+ * Tutte le sfumature sono ricavate in OKLCH dalla stessa tinta (h 266):
+ * cambia L (luminosità) e C (croma), la tinta resta quella dell'accento.
  * Il rosso "sos" è riservato SOLO alle schermate SOS.
  * Cambia qui per aggiornare tutta l'app.
  */
 @theme {
   --font-sans: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
 
-  /* Superfici */
-  --color-bg: #fffcfa; /* bianco caldo */
-  --color-surface: #ffffff;
-  --color-surface-2: #faf4f2; /* card tenue */
-  --color-line: #efe4e1;
+  /* Scala dell'accento (600 = #2A49A6) */
+  --color-accent-50: oklch(0.975 0.012 266.15);
+  --color-accent-100: oklch(0.955 0.022 266.15);
+  --color-accent-200: oklch(0.9 0.046 266.15);
+  --color-accent-300: oklch(0.82 0.08 266.15);
+  --color-accent-400: oklch(0.7 0.13 266.15);
+  --color-accent-500: oklch(0.58 0.14 266.15);
+  --color-accent-600: oklch(0.4392 0.1544 266.15);
+  --color-accent-700: oklch(0.37 0.15 266.15);
+  --color-accent-800: oklch(0.31 0.12 266.15);
+  --color-accent-900: oklch(0.25 0.09 266.15);
+  --color-accent-950: oklch(0.2 0.07 266.15);
+
+  /* Superfici: neutri con una punta della stessa tinta */
+  --color-bg: oklch(0.985 0.004 266.15);
+  --color-surface: oklch(1 0 0);
+  --color-surface-2: oklch(0.965 0.008 266.15);
+  --color-line: oklch(0.925 0.012 266.15);
 
   /* Testo: mai nero puro */
-  --color-ink: #3a2e2c;
-  --color-ink-soft: #6b5d5a;
+  --color-ink: oklch(0.25 0.03 266.15);
+  --color-ink-soft: oklch(0.48 0.025 266.15);
 
-  /* Primario: rosso morbido, non emergenziale */
-  --color-primary: #b54a40;
-  --color-primary-strong: #9c3e35;
-  --color-primary-soft: #fcedea;
-  --color-primary-tint: #e9a69e;
+  /* Primario = accento */
+  --color-primary: var(--color-accent-600);
+  --color-primary-strong: var(--color-accent-700);
+  --color-primary-soft: var(--color-accent-100);
+  --color-primary-tint: var(--color-accent-300);
 
   /* Conferma: verde salvia */
-  --color-sage: #4e7352;
-  --color-sage-ink: #3f6145;
-  --color-sage-soft: #eaf2e9;
+  --color-sage: oklch(0.52 0.095 155);
+  --color-sage-ink: oklch(0.42 0.08 155);
+  --color-sage-soft: oklch(0.955 0.03 155);
 
   /* Attenzione (urgenza media), caldo e non allarmante */
-  --color-amber: #8a6a1f;
-  --color-amber-soft: #fbf1dc;
+  --color-amber: oklch(0.5 0.1 75);
+  --color-amber-soft: oklch(0.96 0.04 85);
 
   /* SOS: solo nelle schermate SOS */
-  --color-sos: #c8102e;
-  --color-sos-deep: #a50e1f;
-  --color-sos-soft: #fde8eb;
+  --color-sos: oklch(0.53 0.21 25);
+  --color-sos-deep: oklch(0.45 0.18 25);
+  --color-sos-soft: oklch(0.95 0.03 15);
+
+  /* Ombre leggere, tinte d'accento invece del grigio */
+  --shadow-card: 0 1px 2px oklch(0.25 0.03 266.15 / 0.04), 0 4px 16px -6px oklch(0.25 0.03 266.15 / 0.08);
+  --shadow-pop: 0 2px 6px oklch(0.25 0.03 266.15 / 0.06), 0 16px 40px -12px oklch(0.25 0.03 266.15 / 0.22);
+  --shadow-accent: 0 8px 20px -8px oklch(0.4392 0.1544 266.15 / 0.55);
 
   /* Raggi */
-  --radius-card: 1.5rem;
-  --radius-btn: 1.25rem;
+  --radius-card: 1.375rem;
+  --radius-btn: 1rem;
   --radius-pill: 999px;
 
   /* Animazioni */
@@ -90,13 +110,21 @@ body {
 }
 
 @media (min-width: 640px) {
-  body { background: #f3ebe8; }
+  body { background: oklch(0.94 0.014 266.15); }
 }
 
 :focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
   border-radius: 12px;
+}
+
+/* Titoli di sezione: frase normale, niente maiuscolo spaziato */
+@utility section-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

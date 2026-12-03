@@ -22,12 +22,12 @@ export function Toggle({
       aria-label={label}
       aria-disabled={locked || disabled}
       onClick={() => !locked && !disabled && onChange?.(!checked)}
-      className={`relative shrink-0 h-12 w-[4.5rem] rounded-full transition-colors duration-200 ${checked ? 'bg-sage' : 'bg-line'} ${locked || disabled ? 'cursor-not-allowed' : ''} ${disabled ? 'opacity-50' : ''}`}
+      className={`relative shrink-0 h-12 w-[4.5rem] rounded-full transition-colors duration-200 ${checked ? 'bg-primary' : 'bg-accent-200/70'} ${locked || disabled ? 'cursor-not-allowed' : ''} ${disabled ? 'opacity-50' : ''}`}
     >
       <span
-        className={`absolute top-1 left-1 grid place-items-center size-10 rounded-full bg-white shadow transition-transform duration-200 ${checked ? 'translate-x-6' : ''}`}
+        className={`absolute top-1 left-1 grid place-items-center size-10 rounded-full bg-white shadow-[0_1px_3px_oklch(0.25_0.03_266/0.25)] transition-transform duration-200 ${checked ? 'translate-x-6' : ''}`}
       >
-        {locked && <Lock className="size-4 text-sage-ink" aria-hidden="true" />}
+        {locked && <Lock className="size-4 text-primary" aria-hidden="true" />}
       </span>
     </button>
   )

@@ -27,7 +27,7 @@ export function Impostazioni() {
       <ScreenHeader title={t.title} back="/anziano" />
       <div className="flex-1 px-5 pb-10 flex flex-col gap-4">
         <section aria-labelledby="per-te" className="flex flex-col gap-3">
-          <h2 id="per-te" className="text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.personal}</h2>
+          <h2 id="per-te" className="section-title">{t.personal}</h2>
 
           <Card>
             <p className="text-lg font-extrabold">{t.textSize}</p>
@@ -64,7 +64,7 @@ export function Impostazioni() {
         </section>
 
         <section aria-labelledby="per-cerchia" className="flex flex-col gap-3">
-          <h2 id="per-cerchia" className="mt-4 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.circle}</h2>
+          <h2 id="per-cerchia" className="mt-4 section-title">{t.circle}</h2>
           <ModeNote />
           <PendingRequests />
           <LinkRow to="/anziano/impostazioni/orario" icon={Clock} title={t.checkinTime} hint={t.checkinTimeHint(prettyTime(settings.checkinTime))} locked={locked} primary={primary} />

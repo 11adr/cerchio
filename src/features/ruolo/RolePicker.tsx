@@ -8,10 +8,10 @@ import { useStore } from '../../store/useStore'
 import { roleHome } from '../demo/DemoPanel'
 
 const items: { role: Role; icon: LucideIcon; tint: string }[] = [
-  { role: 'anziano', icon: Sun, tint: 'bg-primary-soft text-primary' },
+  { role: 'anziano', icon: Sun, tint: 'bg-accent-50 text-primary' },
   { role: 'caregiver', icon: HeartHandshake, tint: 'bg-sage-soft text-sage-ink' },
   { role: 'esterno', icon: UserRound, tint: 'bg-amber-soft text-amber' },
-  { role: 'sms', icon: MessageSquareText, tint: 'bg-surface-2 text-ink-soft' },
+  { role: 'sms', icon: MessageSquareText, tint: 'bg-surface-2 text-ink' },
 ]
 
 export function RolePicker() {
@@ -34,7 +34,7 @@ export function RolePicker() {
             <button
               type="button"
               onClick={() => { setRole(role); navigate(roleHome[role]) }}
-              className="w-full flex items-center gap-4 rounded-[var(--radius-card)] bg-surface border border-line p-4 text-left hover:border-primary-tint active:scale-[0.99] transition"
+              className="w-full flex items-center gap-4 rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card p-4 text-left hover:border-primary-tint active:scale-[0.99] transition"
             >
               <span className={`grid place-items-center size-14 rounded-2xl shrink-0 ${tint}`}>
                 <Icon className="size-7" aria-hidden="true" />
@@ -52,9 +52,9 @@ export function RolePicker() {
       <button
         type="button"
         onClick={() => navigate('/primo-accesso')}
-        className="mt-6 w-full flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-dashed border-line p-4 text-left hover:border-primary-tint"
+        className="mt-6 w-full flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-dashed border-accent-200 p-4 text-left hover:border-primary-tint"
       >
-        <span className="grid place-items-center size-14 rounded-2xl shrink-0 bg-bg text-primary">
+        <span className="grid place-items-center size-14 rounded-2xl shrink-0 bg-accent-50 text-primary">
           <Sparkles className="size-7" aria-hidden="true" />
         </span>
         <span className="flex-1">

@@ -117,9 +117,9 @@ export function SosDetail() {
 /** Mappa finta, statica: nessun servizio esterno. */
 function FakeMap() {
   return (
-    <svg viewBox="0 0 360 170" className="block w-full h-40 bg-[#f1ece6]" role="img" aria-label="Mappa con la posizione di Maria">
-      <rect x="0" y="0" width="360" height="170" fill="#f1ece6" />
-      <g fill="#e4ddd4">
+    <svg viewBox="0 0 360 170" className="block w-full h-40 bg-[oklch(0.955_0.008_266)]" role="img" aria-label="Mappa con la posizione di Maria">
+      <rect x="0" y="0" width="360" height="170" fill="oklch(0.955 0.008 266)" />
+      <g fill="oklch(0.91 0.012 266)">
         <rect x="14" y="12" width="90" height="56" rx="8" />
         <rect x="124" y="12" width="110" height="56" rx="8" />
         <rect x="254" y="12" width="94" height="56" rx="8" />
@@ -127,14 +127,14 @@ function FakeMap() {
         <rect x="104" y="96" width="130" height="62" rx="8" />
         <rect x="254" y="96" width="94" height="62" rx="8" />
       </g>
-      <rect x="254" y="96" width="94" height="62" rx="8" fill="#d9e6d6" />
+      <rect x="254" y="96" width="94" height="62" rx="8" fill="oklch(0.92 0.04 155)" />
       <g stroke="#fff" strokeWidth="14" strokeLinecap="round">
         <line x1="0" y1="82" x2="360" y2="82" />
         <line x1="114" y1="0" x2="114" y2="170" />
         <line x1="244" y1="0" x2="244" y2="170" />
       </g>
-      <circle cx="178" cy="82" r="26" fill="#c8102e" opacity="0.15" />
-      <circle cx="178" cy="82" r="11" fill="#c8102e" stroke="#fff" strokeWidth="4" />
+      <circle cx="178" cy="82" r="26" fill="var(--color-sos)" opacity="0.15" />
+      <circle cx="178" cy="82" r="11" fill="var(--color-sos)" stroke="#fff" strokeWidth="4" />
     </svg>
   )
 }

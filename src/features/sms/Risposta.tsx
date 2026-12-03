@@ -128,7 +128,7 @@ function Going({ a }: { a: Alert }) {
         <h1 className="text-[1.8rem] leading-tight font-black">{t.goingTitle(contactName(contacts, ME))}</h1>
         <p className="text-lg">{t.goingSub(primary)}</p>
         <Card tone={a.type === 'sos' ? 'plain' : 'soft'} className={a.type === 'sos' ? 'text-ink' : ''}>
-          <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.todo}</h2>
+          <h2 className="section-title">{t.todo}</h2>
           <ol className="mt-3 flex flex-col gap-3">
             {t.steps.map((step, i) => (
               <li key={i} className="flex gap-3">

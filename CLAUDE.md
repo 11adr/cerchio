@@ -317,9 +317,10 @@ I flussi da curare di più, perché raccontano questa differenza:
 
 ## 13. Decisioni prese durante lo sviluppo
 
-- **Colori:** su richiesta, identità più sul **bianco caldo** con un **rosso morbido** (corallo/mattone `#B54A40`) come primario, al posto della terracotta. Resta distinto dal rosso SOS (`#C8102E`, cremisi pieno), che compare solo nelle schermate SOS e nell'urgenza «alta». Tutti i token sono in `src/index.css`.
+- **Colori:** identità **moderna e pulita**: bianco freddo con accento blu **`#2A49A6`** (= `oklch(0.439 0.154 266)`). Tutte le sfumature (scala `accent-50…950`, neutri, linee, ombre) sono ricavate in **OKLCH** dalla stessa tinta 266, variando solo luminosità e croma. Sostituisce il rosso morbido usato all'inizio. Salvia per la conferma, ambra per l'urgenza media, rosso SOS (`oklch(0.53 0.21 25)`) solo nelle schermate SOS e nell'urgenza «alta». Tutti i token sono in `src/index.css`; i contrasti testo/sfondo sono verificati AA.
+- **UI (riferimenti Mobbin):** card bianche con bordo sottile e ombra leggera, titoli di sezione in frase normale, impostazioni raggruppate in un'unica lista con divisori, tab bar a pillola sospesa, settimana dei buongiorno a pallini nello Stato del caregiver.
 - **Font:** Nunito incluso nel progetto con `@fontsource-variable/nunito`, non caricato da Google Fonts, così l'app non fa chiamate di rete.
-- **Store:** Zustand con `persist` su `localStorage` (chiave `cerchio-demo-v1`).
+- **Store:** Zustand con `persist` su `localStorage` (chiave `cerchio-demo-v2`).
 - **Un dispositivo:** lo stato è condiviso tra ruoli sullo stesso browser; due telefoni diversi non si sincronizzano (nessun backend).
 - **Cambio ruolo:** dal pannello demo, sempre raggiungibile (a fianco della cornice su desktop, icona discreta in alto a destra su telefono).
 - **Primo accesso:** si avvia solo dalla schermata di scelta del ruolo; l'app parte già con i dati di Maria.

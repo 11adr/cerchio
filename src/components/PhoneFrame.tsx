@@ -25,13 +25,13 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
     <div className="sm:min-h-[100dvh] sm:flex sm:items-center sm:justify-center sm:gap-10 sm:py-8">
       <div
         id="phone"
-        className="relative w-full bg-bg sm:h-[844px] sm:max-h-[calc(100dvh-4rem)] sm:w-[390px] sm:overflow-hidden sm:rounded-[3rem] sm:border-[10px] sm:border-[#2f2523] sm:shadow-[0_40px_80px_-30px_rgb(58_46_44/0.55)] sm:[transform:translateZ(0)]"
+        className="relative w-full bg-bg sm:h-[844px] sm:max-h-[calc(100dvh-4rem)] sm:w-[390px] sm:overflow-hidden sm:rounded-[3rem] sm:border-[10px] sm:border-[oklch(0.22_0.02_266.15)] sm:shadow-[0_40px_80px_-30px_oklch(0.25_0.06_266.15/0.5)] sm:[transform:translateZ(0)]"
       >
         <div ref={scroller} className="flex flex-col min-h-[100dvh] sm:min-h-0 sm:h-full sm:overflow-y-auto sm:overscroll-contain">
           {children}
         </div>
       </div>
-      <aside className="hidden lg:block w-80 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-[2rem] bg-bg p-6 shadow-[0_20px_50px_-30px_rgb(58_46_44/0.4)]">
+      <aside className="hidden lg:block w-80 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-[2rem] bg-bg p-6 shadow-pop">
         <div className="flex items-center gap-3 mb-1">
           <Logo size={32} />
           <h2 className="text-lg font-extrabold">{copy.demo.title}</h2>

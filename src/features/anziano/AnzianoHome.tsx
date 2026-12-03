@@ -54,8 +54,10 @@ export function AnzianoHome() {
           </Button>
         </Card>
       ) : !today ? (
-        <Card tone="primary" className="mt-6 p-6 animate-rise">
-          <h2 className="text-2xl font-black">{t.checkin.question}</h2>
+        <Card className="relative overflow-hidden mt-6 p-6 animate-rise shadow-pop">
+          {/* Il segno di Cerchio, appena accennato */}
+          <span className="pointer-events-none absolute -top-16 -right-16 size-36 rounded-full border-[16px] border-accent-50" aria-hidden="true" />
+          <h2 className="relative text-2xl font-black">{t.checkin.question}</h2>
           <p className="mt-1 text-ink-soft">{t.checkin.hint}</p>
           <Button
             size="xl"
@@ -103,9 +105,9 @@ function Tile({ to, icon: Icon, label, hint }: { to: string; icon: LucideIcon; l
   return (
     <Link
       to={to}
-      className="flex flex-col gap-3 min-h-32 rounded-[var(--radius-card)] bg-surface border border-line p-4 hover:border-primary-tint active:scale-[0.98] transition"
+      className="flex flex-col gap-3 min-h-32 rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card p-4 hover:border-primary-tint active:scale-[0.98] transition"
     >
-      <span className="grid place-items-center size-12 rounded-2xl bg-surface-2 text-primary">
+      <span className="grid place-items-center size-12 rounded-2xl bg-accent-50 text-primary">
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <span className="text-lg font-extrabold leading-tight">{label}</span>

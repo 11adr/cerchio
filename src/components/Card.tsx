@@ -3,11 +3,11 @@ import type { HTMLAttributes, ReactNode } from 'react'
 type Tone = 'plain' | 'soft' | 'sage' | 'primary' | 'amber'
 
 const tones: Record<Tone, string> = {
-  plain: 'bg-surface border border-line',
+  plain: 'bg-surface border border-line/70 shadow-card',
   soft: 'bg-surface-2',
-  sage: 'bg-sage-soft',
-  primary: 'bg-primary-soft',
-  amber: 'bg-amber-soft',
+  sage: 'bg-sage-soft border border-sage/10',
+  primary: 'bg-accent-50 border border-accent-100',
+  amber: 'bg-amber-soft border border-amber/10',
 }
 
 export function Card({

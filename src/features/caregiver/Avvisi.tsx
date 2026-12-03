@@ -27,7 +27,7 @@ export function Avvisi() {
     <div className="px-5 pb-8">
       <h1 className="text-2xl font-black">{t.title}</h1>
 
-      <h2 className="mt-5 mb-2 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.open}</h2>
+      <h2 className="mt-5 mb-2 section-title">{t.open}</h2>
       {open.length === 0 ? (
         <p className="rounded-[var(--radius-card)] bg-sage-soft text-sage-ink font-bold p-5">{t.empty}</p>
       ) : (
@@ -40,7 +40,7 @@ export function Avvisi() {
         </ul>
       )}
 
-      <h2 className="mt-8 mb-2 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.history}</h2>
+      <h2 className="mt-8 mb-2 section-title">{t.history}</h2>
       {past.length === 0 ? (
         <p className="text-ink-soft px-1">{t.emptyHistory}</p>
       ) : (
@@ -67,7 +67,7 @@ function AlertRow({ a, sub }: { a: Alert; sub: string }) {
   return (
     <Link
       to={alertPath(a)}
-      className={`block rounded-[var(--radius-card)] p-4 border-2 ${sos ? 'border-sos bg-sos-soft' : a.urgency === 'media' ? 'border-amber-soft bg-surface' : 'border-line bg-surface'}`}
+      className={`block rounded-[var(--radius-card)] p-4 border ${sos ? 'border-2 border-sos bg-sos-soft' : a.urgency === 'media' ? 'border-amber/30 bg-surface shadow-card' : 'border-line/70 bg-surface shadow-card'}`}
     >
       <div className="flex items-center justify-between gap-2">
         <UrgencyChip urgency={a.urgency} />

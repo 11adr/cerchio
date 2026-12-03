@@ -5,10 +5,10 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'sage' | 'sos' | 'sos-light' 
 type Size = 'xl' | 'lg' | 'md'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary text-white hover:bg-primary-strong active:bg-primary-strong shadow-[0_6px_18px_-8px_rgb(181_74_64/0.6)]',
-  secondary: 'bg-surface text-ink border-2 border-line hover:border-primary-tint',
+  primary: 'bg-primary text-white hover:bg-primary-strong active:bg-primary-strong shadow-accent',
+  secondary: 'bg-surface text-ink border border-line shadow-card hover:border-primary-tint',
   ghost: 'bg-transparent text-primary-strong hover:bg-primary-soft',
-  quiet: 'bg-surface-2 text-ink hover:bg-primary-soft',
+  quiet: 'bg-surface-2 text-ink hover:bg-accent-100',
   sage: 'bg-sage text-white hover:bg-sage-ink',
   sos: 'bg-sos text-white hover:bg-sos-deep',
   'sos-light': 'bg-white text-sos-deep hover:bg-sos-soft',
@@ -30,7 +30,7 @@ interface Common {
 }
 
 const cls = ({ variant = 'primary', size = 'lg', block, className = '' }: Common) =>
-  `inline-flex items-center justify-center gap-3 select-none transition-colors duration-150 disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${block ? 'w-full' : ''} ${className}`
+  `inline-flex items-center justify-center gap-3 select-none transition duration-150 active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100 ${variants[variant]} ${sizes[size]} ${block ? 'w-full' : ''} ${className}`
 
 export function Button(props: Common & ButtonHTMLAttributes<HTMLButtonElement>) {
   const { variant, size, icon, block, className, children, type = 'button', ...rest } = props

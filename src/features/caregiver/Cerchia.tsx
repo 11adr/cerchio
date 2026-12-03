@@ -28,7 +28,7 @@ export function Cerchia() {
       <h1 className="text-2xl font-black">{copy.caregiver.tabs.cerchia}</h1>
 
       <section aria-labelledby="richieste" className="flex flex-col gap-3">
-        <h2 id="richieste" className="text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.title}</h2>
+        <h2 id="richieste" className="section-title">{t.title}</h2>
         <p className="-mt-1 text-sm text-ink-soft">
           {copy.mode[mode]} · {t.intro(elder.shortName)}
         </p>
@@ -61,7 +61,7 @@ export function Cerchia() {
       </section>
 
       <section aria-labelledby="contatti" className="flex flex-col gap-2">
-        <h2 id="contatti" className="mt-4 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{t.contacts}</h2>
+        <h2 id="contatti" className="mt-4 section-title">{t.contacts}</h2>
         <ol className="flex flex-col gap-1.5">
           {chain.map((id, i) => {
             const c = contacts.find((x) => x.id === id)!

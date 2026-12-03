@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { Card } from '../../components/Card'
 import { copy } from '../../copy'
 import { ME_CAREGIVER } from '../../data/mock'
-import { addDaysKey, clock, duration, ago, prettyDay, prettyTime, todayKey } from '../../lib/time'
+import { addDaysKey, clock, dateKey, duration, ago, prettyDay, prettyTime, todayKey } from '../../lib/time'
 import { alertPath, isPaused, useOpenAlerts, useStore, useTodayCheckin } from '../../store/useStore'
 
 /** Soglia oltre la quale il telefono fermo diventa un segnale (nel prototipo: 3 ore). */
@@ -66,6 +66,8 @@ export function Stato() {
         <p className="mt-1 text-ink-soft">{checkin.sub}</p>
       </Card>
 
+      {sharing.what.checkin && <Week />}
+
       {sharing.what.farmaci && <Card>
         <Label icon={Pill}>{t.medsTitle}</Label>
         <ul className="mt-3 flex flex-col gap-2">
@@ -109,6 +111,48 @@ export function Stato() {
 
       <p className="mt-2 px-2 text-center text-sm text-ink-soft">{t.privacy}</p>
     </div>
+  )
+}
+
+/** La settimana a colpo d'occhio: un pallino per ogni buongiorno. */
+function Week() {
+  const checkins = useStore((s) => s.checkins)
+  const t = copy.caregiver.stato
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date()
+    d.setDate(d.getDate() - (6 - i))
+    const key = dateKey(d)
+    const c = checkins.find((x) => x.date === key)
+    const state = c ? c.status : key === todayKey() ? 'pending' : 'none'
+    return { key, d, state: state as keyof typeof t.weekStates, isToday: key === todayKey() }
+  })
+  const count = days.filter((x) => x.state === 'bene' || x.state === 'non-bene').length
+  const style = {
+    bene: 'bg-sage text-white',
+    'non-bene': 'bg-amber-soft text-amber border border-amber/30',
+    none: 'bg-surface-2 text-ink-soft',
+    pending: 'border-2 border-dashed border-accent-300 text-primary',
+  }
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between">
+        <Label icon={CalendarDays}>{t.weekTitle}</Label>
+        <span className="text-sm font-bold text-ink-soft">{t.weekCount(count)}</span>
+      </div>
+      <ol className="mt-3 grid grid-cols-7 gap-1">
+        {days.map(({ key, d, state, isToday }) => {
+          const name = d.toLocaleDateString('it-IT', { weekday: 'short' }).replace('.', '')
+          return (
+            <li key={key} className="flex flex-col items-center gap-1.5" aria-label={t.weekDay(d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric' }), t.weekStates[state])}>
+              <span className={`text-xs font-bold capitalize ${isToday ? 'text-primary' : 'text-ink-soft'}`} aria-hidden="true">{name}</span>
+              <span className={`grid place-items-center size-9 rounded-full ${style[state]}`} aria-hidden="true">
+                {state === 'bene' ? <Check className="size-4.5" strokeWidth={3} /> : <span className="text-xs font-extrabold">{d.getDate()}</span>}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    </Card>
   )
 }
 

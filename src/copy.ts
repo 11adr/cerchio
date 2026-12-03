@@ -128,6 +128,10 @@ export const copy = {
       onlyAlerts: 'La mamma condivide con te solo gli avvisi.',
       onlyAlertsSub: 'Se serve, ti avvisiamo subito. L’ha scelto lei, e può cambiarlo quando vuole.',
       hiddenSome: 'Alcune cose la mamma ha scelto di tenerle per sé.',
+      weekTitle: 'Ultimi sette giorni',
+      weekCount: (n: number) => (n === 1 ? 'Un buongiorno' : `${n} buongiorno`),
+      weekDay: (day: string, state: string) => `${day}: ${state}`,
+      weekStates: { bene: 'stava bene', 'non-bene': 'non stava bene', none: 'nessun buongiorno', pending: 'oggi, ancora niente' },
     },
     avvisi: {
       title: 'Avvisi',
