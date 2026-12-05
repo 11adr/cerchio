@@ -66,6 +66,8 @@ export function RolePicker() {
       <p className="mt-8 text-center text-sm text-ink-soft">{copy.ruolo.demoNote}</p>
       <p className="mt-2 text-center text-sm">
         <a href="/sitemap" className="font-bold text-primary underline-offset-4 hover:underline">{copy.ruolo.sitemap}</a>
+        <span className="text-ink-soft" aria-hidden="true"> · </span>
+        <a href="/flow" className="font-bold text-primary underline-offset-4 hover:underline">{copy.ruolo.flow}</a>
       </p>
     </main>
   )

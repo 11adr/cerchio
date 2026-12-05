@@ -7,7 +7,7 @@ import { exportSvg, UserFlow } from './UserFlow'
 import { roles, tree } from './userflow'
 
 /** Colori per persona: gli stessi della scelta del ruolo. */
-const tone: Record<Who, { dot: string; chip: string }> = {
+export const tone: Record<Who, { dot: string; chip: string }> = {
   anziano: { dot: 'bg-primary', chip: 'bg-accent-50 text-primary border-accent-100' },
   caregiver: { dot: 'bg-sage', chip: 'bg-sage-soft text-sage-ink border-sage/15' },
   esterno: { dot: 'bg-amber', chip: 'bg-amber-soft text-amber border-amber/15' },
@@ -74,6 +74,7 @@ export function Sitemap() {
           </div>
           <div className="flex flex-wrap items-center gap-2 print:hidden">
             <Link to="/" className="min-h-10 inline-flex items-center rounded-full border border-line bg-surface px-4 font-bold shadow-card hover:border-primary-tint">Apri l’app</Link>
+            <Link to="/flow" className="min-h-10 inline-flex items-center rounded-full border border-line bg-surface px-4 font-bold shadow-card hover:border-primary-tint">Flow</Link>
             <button type="button" onClick={saveSvg} className="min-h-10 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 font-bold shadow-card hover:border-primary-tint">
               <Download className="size-4" aria-hidden="true" /> SVG
             </button>

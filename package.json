@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "flows": "node scripts/flows.cjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",

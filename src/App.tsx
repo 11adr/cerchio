@@ -20,6 +20,7 @@ import { EsternoLayout } from './features/esterno/EsternoLayout'
 import { FineTurno, Turno } from './features/esterno/Turno'
 import { PrimoAccesso } from './features/onboarding/PrimoAccesso'
 import { Sitemap } from './features/sitemap/Sitemap'
+import { FlowPage } from './features/flow/FlowPage'
 import { ME_EXTERNAL } from './data/mock'
 import { AvvisoDetail } from './features/caregiver/AvvisoDetail'
 import { Avvisi } from './features/caregiver/Avvisi'
@@ -38,7 +39,7 @@ function HtmlAttributes() {
   const role = useStore((s) => s.role)
   const textSize = useStore((s) => s.settings.textSize)
   const { pathname } = useLocation()
-  const sitemap = pathname === '/sitemap'
+  const sitemap = pathname === '/sitemap' || pathname === '/flow'
   useEffect(() => {
     const html = document.documentElement
     // la mappa resta a 16 px, qualunque sia il ruolo
@@ -85,8 +86,9 @@ export default function App() {
       <RoleSync />
       <ChainRunner />
       <Routes>
-        {/* La mappa dell'app sta fuori dalla cornice del telefono */}
+        {/* Mappa e flow stanno fuori dalla cornice del telefono */}
         <Route path="/sitemap" element={<Sitemap />} />
+        <Route path="/flow" element={<FlowPage />} />
         <Route path="*" element={<PhoneApp />} />
       </Routes>
     </BrowserRouter>
