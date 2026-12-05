@@ -64,6 +64,9 @@ export function RolePicker() {
       </button>
 
       <p className="mt-8 text-center text-sm text-ink-soft">{copy.ruolo.demoNote}</p>
+      <p className="mt-2 text-center text-sm">
+        <a href="/sitemap" className="font-bold text-primary underline-offset-4 hover:underline">{copy.ruolo.sitemap}</a>
+      </p>
     </main>
   )
 }

@@ -32,6 +32,7 @@ export const copy = {
     },
     onboarding: { title: 'Primo accesso', desc: 'Crea una nuova cerchia, passo per passo' },
     demoNote: 'Prototipo di tesi. Dati finti, nessuna chiamata di rete.',
+    sitemap: 'Mappa dell’app e dei flussi',
   },
 
   anziano: {

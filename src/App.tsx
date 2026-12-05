@@ -19,6 +19,7 @@ import { Consegne, Famiglia, Profilo } from './features/esterno/Consegne'
 import { EsternoLayout } from './features/esterno/EsternoLayout'
 import { FineTurno, Turno } from './features/esterno/Turno'
 import { PrimoAccesso } from './features/onboarding/PrimoAccesso'
+import { Sitemap } from './features/sitemap/Sitemap'
 import { ME_EXTERNAL } from './data/mock'
 import { AvvisoDetail } from './features/caregiver/AvvisoDetail'
 import { Avvisi } from './features/caregiver/Avvisi'
@@ -33,14 +34,18 @@ import type { Role } from './data/types'
 import { useStore } from './store/useStore'
 
 /** Allinea la base del testo al ruolo e alla dimensione scelta (vedi index.css). */
-function useHtmlAttributes() {
+function HtmlAttributes() {
   const role = useStore((s) => s.role)
   const textSize = useStore((s) => s.settings.textSize)
+  const { pathname } = useLocation()
+  const sitemap = pathname === '/sitemap'
   useEffect(() => {
     const html = document.documentElement
-    html.dataset.role = role ?? ''
+    // la mappa resta a 16 px, qualunque sia il ruolo
+    html.dataset.role = sitemap ? '' : role ?? ''
     html.dataset.text = textSize
-  }, [role, textSize])
+  }, [role, textSize, sitemap])
+  return null
 }
 
 /** Se apri un link diretto (es. /caregiver o /r/123), il ruolo si allinea alla rotta. */
@@ -74,12 +79,22 @@ function ChainRunner() {
 }
 
 export default function App() {
-  useHtmlAttributes()
-
   return (
     <BrowserRouter>
+      <HtmlAttributes />
       <RoleSync />
       <ChainRunner />
+      <Routes>
+        {/* La mappa dell'app sta fuori dalla cornice del telefono */}
+        <Route path="/sitemap" element={<Sitemap />} />
+        <Route path="*" element={<PhoneApp />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
+function PhoneApp() {
+  return (
       <PhoneFrame>
         <Routes>
           <Route path="/" element={<RolePicker />} />
@@ -129,6 +144,5 @@ export default function App() {
         <CallOverlay />
         <DemoPanelMobile />
       </PhoneFrame>
-    </BrowserRouter>
   )
 }

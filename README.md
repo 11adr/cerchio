@@ -32,6 +32,7 @@ Dal telefono puoi poi «Aggiungi a schermata Home»: l'app si apre a tutto scher
 - **Scelta del ruolo** all'avvio: Maria (anziana), Giulia (figlia, caregiver), Elena (badante), Anna (vicina senza app).
 - **Pannello demo**: su desktop è sempre visibile a fianco del telefono; su telefono si apre dall'icona discreta (beuta) in alto a destra. Da lì cambi ruolo, scegli la modalità di Maria (autonoma o assistita) e fai scattare gli eventi (promemoria, buongiorno mancato, telefono fermo, SOS, SMS ad Anna, Elena in ritardo, reset).
 - **Catena degli avvisi**: se nessuno risponde, l'avviso passa da solo al contatto successivo dopo circa 8 secondi (in un'app vera sarebbero minuti). Durante una chiamata la catena si ferma.
+- **Mappa dell'app**: `/sitemap` mostra tutte le schermate e i flussi principali, con link alle rotte. Si stampa in PDF per la tesi.
 - Lo stato è condiviso tra i ruoli **sullo stesso browser**: un'azione fatta come Maria si vede passando a Giulia.
 
 ## Struttura
