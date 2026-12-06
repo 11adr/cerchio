@@ -318,7 +318,7 @@ I flussi da curare di più, perché raccontano questa differenza:
 ## 13. Decisioni prese durante lo sviluppo
 
 - **Colori:** identità **moderna e pulita**: bianco freddo con accento blu **`#2A49A6`** (= `oklch(0.439 0.154 266)`). Tutte le sfumature (scala `accent-50…950`, neutri, linee, ombre) sono ricavate in **OKLCH** dalla stessa tinta 266, variando solo luminosità e croma. Sostituisce il rosso morbido usato all'inizio. Salvia per la conferma, ambra per l'urgenza media, rosso SOS (`oklch(0.53 0.21 25)`) solo nelle schermate SOS e nell'urgenza «alta». Tutti i token sono in `src/index.css`; i contrasti testo/sfondo sono verificati AA.
-- **UI (riferimenti Mobbin):** card bianche con bordo sottile e ombra leggera, titoli di sezione in frase normale, impostazioni raggruppate in un'unica lista con divisori, tab bar a pillola sospesa, settimana dei buongiorno a pallini nello Stato del caregiver.
+- **UI (riferimenti Mobbin):** card bianche con bordo sottile e ombra leggera, titoli di sezione in frase normale, impostazioni raggruppate in un'unica lista con divisori, tab bar a pillola sospesa, settimana dei buongiorno a pallini in «Oggi» del caregiver.
 - **Font:** Nunito incluso nel progetto con `@fontsource-variable/nunito`, non caricato da Google Fonts, così l'app non fa chiamate di rete.
 - **Store:** Zustand con `persist` su `localStorage` (chiave `cerchio-demo-v3`).
 - **Un dispositivo:** lo stato è condiviso tra ruoli sullo stesso browser; due telefoni diversi non si sincronizzano (nessun backend).
