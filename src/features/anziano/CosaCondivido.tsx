@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, Pill, ShieldCheck, Smartphone, Sun } from 'lucide-react'
+import { CalendarDays, MapPin, PhoneIncoming, Pill, ShieldCheck, Smartphone, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '../../components/Button'
@@ -45,6 +45,7 @@ export function CosaCondivido() {
   const [who, setWho] = useState<Record<string, ShareLevel>>(sharing.who)
   const initialResume = isPaused(settings) ? resumeFromPaused(settings.pausedUntil) : undefined
   const [resume, setResume] = useState<string | undefined>(initialResume)
+  const [autoAnswer, setAutoAnswer] = useState(settings.autoAnswer)
 
   // Riepilogo in parole semplici
   const summary: string[] = []
@@ -54,14 +55,19 @@ export function CosaCondivido() {
   contacts.forEach((c) => {
     if (who[c.id] !== sharing.who[c.id]) summary.push(t.sumWho(c.name, t.levels[who[c.id]]))
   })
+  if (autoAnswer !== settings.autoAnswer) summary.push(autoAnswer ? copy.impostazioni.sumAutoOn : copy.impostazioni.sumAutoOff)
   if (resume !== initialResume) summary.push(resume ? t.sumPause(prettyDay(resume)) : t.sumPauseOff)
 
   const submit = () => {
     const nextSharing: Sharing = { what, who }
     const sharingChanged = JSON.stringify(nextSharing) !== JSON.stringify(sharing)
+    const nextSettings = {
+      ...(resume !== initialResume ? { pausedUntil: pausedFromResume(resume) } : {}),
+      ...(autoAnswer !== settings.autoAnswer ? { autoAnswer } : {}),
+    }
     flow.submit(summary, {
       ...(sharingChanged ? { sharing: nextSharing } : {}),
-      ...(resume !== initialResume ? { settings: { pausedUntil: pausedFromResume(resume) } } : {}),
+      ...(Object.keys(nextSettings).length ? { settings: nextSettings } : {}),
     })
   }
 
@@ -92,6 +98,16 @@ export function CosaCondivido() {
                 <Toggle checked={what[key]} label={t.items[key].label} onChange={(v) => setWhat({ ...what, [key]: v })} />
               </li>
             ))}
+            <li className="flex gap-4 items-start p-4">
+              <span className="grid place-items-center size-10 rounded-xl bg-accent-50 text-primary shrink-0" aria-hidden="true">
+                <PhoneIncoming className="size-5.5" />
+              </span>
+              <div className="flex-1 min-w-0">
+                <p className="text-lg font-extrabold leading-tight">{copy.impostazioni.autoAnswer}</p>
+                <p className="mt-1 text-ink-soft leading-snug">{autoAnswer ? copy.impostazioni.autoAnswerOn : copy.impostazioni.autoAnswerOff}</p>
+              </div>
+              <Toggle checked={autoAnswer} label={copy.impostazioni.autoAnswer} onChange={setAutoAnswer} />
+            </li>
             <li className="flex gap-4 items-start p-4 bg-sage-soft/60 rounded-b-[var(--radius-card)]">
               <span className="grid place-items-center size-10 rounded-xl bg-sage text-white shrink-0" aria-hidden="true">
                 <ShieldCheck className="size-5.5" />

@@ -1,4 +1,4 @@
-import { Bell, ChevronRight, Clock, Lock, Pill, PhoneIncoming, Plus, ShieldCheck, Trash2, Volume2 } from 'lucide-react'
+import { Bell, ChevronRight, Clock, Lock, Pill, Plus, ShieldCheck, Trash2, Volume2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -69,7 +69,6 @@ export function Impostazioni() {
           <PendingRequests />
           <LinkRow to="/anziano/impostazioni/orario" icon={Clock} title={t.checkinTime} hint={t.checkinTimeHint(prettyTime(settings.checkinTime))} locked={locked} primary={primary} />
           <LinkRow to="/anziano/impostazioni/farmaci" icon={Pill} title={t.meds} hint={t.medsHint(meds.length)} locked={locked} primary={primary} />
-          <LinkRow to="/anziano/impostazioni/risposta" icon={PhoneIncoming} title={t.autoAnswer} hint={settings.autoAnswer ? copy.impostazioni.sumAutoOn : copy.impostazioni.sumAutoOff} locked={locked} primary={primary} />
           <Card tone="sage" className="flex gap-3 items-center">
             <ShieldCheck className="size-6 text-sage-ink shrink-0" aria-hidden="true" />
             <p className="font-bold text-sage-ink">{copy.mode.sosAlways}</p>
@@ -230,34 +229,6 @@ export function Farmaci() {
               {t.medAdd}
             </Button>
           </form>
-        </Card>
-      </div>
-      <SaveBar disabled={!summary.length} onClick={flow.review} />
-    </main>
-  )
-}
-
-export function RispostaAutomatica() {
-  const current = useStore((s) => s.settings.autoAnswer)
-  const [on, setOn] = useState(current)
-  const flow = useChangeFlow()
-  const summary = on !== current ? [on ? t.sumAutoOn : t.sumAutoOff] : []
-
-  if (flow.step === 'review') return <Review title={t.autoAnswer} summary={summary} onBack={flow.back} onConfirm={() => flow.submit(summary, { settings: { autoAnswer: on } })} />
-  if (flow.step === 'done' && flow.reqId) return <Done reqId={flow.reqId} backTo="/anziano/impostazioni" />
-
-  return (
-    <main className="flex-1 flex flex-col">
-      <ScreenHeader title={t.autoAnswer} back="/anziano/impostazioni" />
-      <div className="flex-1 px-5 pb-6 flex flex-col gap-4">
-        <ModeNote />
-        <Card className="flex gap-4 items-start">
-          <PhoneIncoming className="size-6 text-primary shrink-0 mt-1" aria-hidden="true" />
-          <div className="flex-1">
-            <p className="text-lg font-extrabold leading-tight">{t.autoAnswer}</p>
-            <p className="mt-1 text-ink-soft leading-snug">{on ? t.autoAnswerOn : t.autoAnswerOff}</p>
-          </div>
-          <Toggle checked={on} label={t.autoAnswer} onChange={setOn} />
         </Card>
       </div>
       <SaveBar disabled={!summary.length} onClick={flow.review} />

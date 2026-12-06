@@ -1,9 +1,10 @@
-import { AlertTriangle, ChevronRight, Clock, MapPin, Pill } from 'lucide-react'
+import { AlertTriangle, Check, ChevronRight, Clock, MapPin, Pill } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { ScreenHeader } from '../../components/ScreenHeader'
+import { Sheet } from '../../components/Sheet'
 import { UrgencyChip } from '../../components/UrgencyChip'
 import { copy } from '../../copy'
 import { elder, ME_EXTERNAL } from '../../data/mock'
@@ -52,6 +53,7 @@ export function Turno() {
           <p className="mt-1 text-2xl font-black leading-snug">{t.running(clock(shift.startedAt!))}</p>
           <p className="mt-1 text-sage-ink">{t.runningSub}</p>
           <Button variant="secondary" size="lg" block className="mt-5" onClick={() => navigate('/esterno/fine')}>{t.end}</Button>
+          <ReportProblem />
         </Card>
       ) : (
         <Card tone="soft" className="p-6">
@@ -79,6 +81,40 @@ export function Turno() {
         )}
       </section>
     </div>
+  )
+}
+
+/** Un problema durante il turno: arriva subito a Giulia. La nota per la famiglia si scrive a fine turno. */
+function ReportProblem() {
+  const add = useStore((s) => s.addHandover)
+  const [open, setOpen] = useState(false)
+  const [text, setText] = useState('')
+  const [sent, setSent] = useState(false)
+  const t = copy.esterno.handover
+  return (
+    <>
+      <Button variant="ghost" size="md" block className="mt-2" icon={<AlertTriangle className="size-5" aria-hidden="true" />} onClick={() => { setOpen(true); setSent(false) }}>
+        {t.report}
+      </Button>
+      {sent && <p className="mt-1 flex items-center justify-center gap-2 text-sm font-bold text-sage-ink" role="status"><Check className="size-4.5" strokeWidth={3} aria-hidden="true" />{t.reportSent}</p>}
+      {open && (
+        <Sheet title={t.report} onClose={() => setOpen(false)}>
+          <label htmlFor="problema" className="sr-only">{t.report}</label>
+          <textarea
+            id="problema"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={4}
+            placeholder={t.reportPlaceholder}
+            className="w-full rounded-2xl border border-line bg-surface p-3 text-lg focus:border-primary outline-none"
+          />
+          <p className="mt-2 text-sm text-ink-soft">{t.problemHint}</p>
+          <Button size="lg" block className="mt-4" disabled={!text.trim()} onClick={() => { add(text, 'problema'); setText(''); setOpen(false); setSent(true) }}>
+            {t.send}
+          </Button>
+        </Sheet>
+      )}
+    </>
   )
 }
 

@@ -123,7 +123,7 @@ function ShiftNow() {
   const t = copy.caregiver.stato
   if (shift?.status !== 'in-corso' || !shift.startedAt) return null
   return (
-    <Link to="/caregiver/turni" className="flex items-center gap-3 rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card p-4">
+    <Link to="/caregiver/cerchia/turni" className="flex items-center gap-3 rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card p-4">
       <span className="grid place-items-center size-10 rounded-xl bg-amber-soft text-amber shrink-0"><HeartHandshake className="size-5" aria-hidden="true" /></span>
       <span className="flex-1 min-w-0">
         <span className="block font-extrabold leading-snug">{t.shiftNow(contactName(contacts, shift.contactId), clock(shift.startedAt))}</span>
@@ -154,7 +154,7 @@ function Week() {
     pending: 'border-2 border-dashed border-accent-300 text-primary',
   }
   return (
-    <Card>
+    <Link to="/caregiver/storico" className="block rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card p-5 hover:border-primary-tint">
       <div className="flex items-baseline justify-between">
         <Label icon={CalendarDays}>{t.weekTitle}</Label>
         <span className="text-sm font-bold text-ink-soft">{t.weekCount(count)}</span>
@@ -172,7 +172,10 @@ function Week() {
           )
         })}
       </ol>
-    </Card>
+      <p className="mt-3 flex items-center justify-between border-t border-line pt-3 text-sm font-bold text-primary">
+        {t.history}<ChevronRight className="size-4.5" aria-hidden="true" />
+      </p>
+    </Link>
   )
 }
 

@@ -5,10 +5,11 @@ import { copy } from '../../copy'
 import { houseNotes, ME_EXTERNAL } from '../../data/mock'
 import { ago, clock, prettyTime, todayKey } from '../../lib/time'
 import { todayShift, useStore, useTodayCheckin } from '../../store/useStore'
+import { FamilyList, HandoverList } from './Profilo'
 
 const noteIcons = [KeyRound, TreePine, Stethoscope]
 
-/** Assistito: stato di oggi (solo durante il turno e solo ciò che Maria condivide), farmaci, istruzioni. */
+/** Maria: stato di oggi (solo durante il turno e solo ciò che Maria condivide), farmaci, istruzioni, famiglia, note dei turni. */
 export function Assistito() {
   const shift = useStore((s) => todayShift(s.shifts))
   const sharing = useStore((s) => s.sharing)
@@ -16,6 +17,7 @@ export function Assistito() {
   const medLog = useStore((s) => s.medLog)
   const phone = useStore((s) => s.phone)
   const setMed = useStore((s) => s.setMed)
+  const handovers = useStore((s) => s.handovers)
   const today = useTodayCheckin()
   const checkinTime = useStore((s) => s.settings.checkinTime)
   const t = copy.esterno
@@ -111,6 +113,13 @@ export function Assistito() {
             )
           })}
         </ul>
+      </section>
+
+      <FamilyList />
+
+      <section aria-labelledby="note-turni" className="flex flex-col gap-2">
+        <h2 id="note-turni" className="section-title mt-2">{copy.esterno.handover.previous}</h2>
+        <HandoverList items={handovers.slice(0, 5)} empty={copy.esterno.handover.empty} />
       </section>
     </div>
   )

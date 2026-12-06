@@ -1,5 +1,6 @@
-import { ArrowDown, ArrowUp, Check, MessageCircle, UserPlus, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, CalendarDays, Check, ChevronRight, MessageCircle, UserPlus, X } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Confirm, Sheet } from '../../components/Sheet'
@@ -108,6 +109,16 @@ function Contacts() {
           </span>
           <IconBtn label={t.remove(c.name)} onClick={() => setRemoving(c)}><X className="size-4.5" /></IconBtn>
         </div>
+      ))}
+      {externals.map((c) => (
+        <Link key={c.id} to="/caregiver/cerchia/turni" className="flex items-center gap-3 rounded-2xl bg-surface border border-line/70 shadow-card px-3 py-3 hover:border-primary-tint">
+          <span className="grid place-items-center size-8 rounded-full bg-accent-50 text-primary shrink-0"><CalendarDays className="size-4.5" aria-hidden="true" /></span>
+          <span className="flex-1 min-w-0">
+            <span className="block font-bold">{t.shifts(c.name)}</span>
+            <span className="block text-xs font-semibold text-ink-soft">{t.shiftsHint}</span>
+          </span>
+          <ChevronRight className="size-5 text-ink-soft" aria-hidden="true" />
+        </Link>
       ))}
       <Button variant="secondary" size="md" block className="mt-2" icon={<UserPlus className="size-5" aria-hidden="true" />} onClick={() => setInviting(true)}>
         {t.invite}

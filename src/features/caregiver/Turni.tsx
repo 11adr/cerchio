@@ -2,11 +2,12 @@ import { Clock, Pencil, Phone, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
+import { ScreenHeader } from '../../components/ScreenHeader'
 import { Sheet } from '../../components/Sheet'
 import { copy } from '../../copy'
 import type { Shift } from '../../data/types'
 import { addDaysKey, clock, prettyDay, prettyTime, todayKey } from '../../lib/time'
-import { HandoverList } from '../esterno/Consegne'
+import { HandoverList } from '../esterno/Profilo'
 import { useStore } from '../../store/useStore'
 
 const weekIndex = (date: string) => {
@@ -41,9 +42,11 @@ export function Turni() {
   mine.forEach((s) => { const w = weekIndex(s.date); weeks.set(w, [...(weeks.get(w) ?? []), s]) })
 
   return (
+    <>
+    <ScreenHeader back="/caregiver/cerchia" />
     <div className="px-5 pb-8 flex flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-black">{t.title}</h1>
+        <h1 className="text-2xl font-black">{copy.richieste.shifts(ext.name)}</h1>
         <p className="mt-1 text-ink-soft">{t.intro(ext.name)}</p>
       </div>
 
@@ -101,6 +104,7 @@ export function Turni() {
 
       {editing && <ShiftForm shift={editing} onClose={() => setEditing(null)} />}
     </div>
+    </>
   )
 }
 

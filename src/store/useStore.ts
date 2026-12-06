@@ -573,7 +573,7 @@ export const useStore = create<Store>()(
             shiftActive: true,
           }))
           log(who, 'Ha iniziato il turno.')
-          if (get().prefs.shifts) get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.shiftStarted(who), body: copy.notif.shiftStartedBody, to: '/caregiver/turni' })
+          if (get().prefs.shifts) get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.shiftStarted(who), body: copy.notif.shiftStartedBody, to: '/caregiver/cerchia/turni' })
         },
 
         endShift: (id, note) => {
@@ -586,7 +586,7 @@ export const useStore = create<Store>()(
             handovers: note?.trim() ? [{ id: uid(), at: now(), author: sh.contactId, text: note.trim(), kind: 'nota' }, ...s.handovers] : s.handovers,
           }))
           log(who, 'Ha finito il turno.')
-          get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.shiftEnded(who), body: note?.trim() || copy.notif.shiftEndedBody, to: '/caregiver/turni' })
+          get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.shiftEnded(who), body: note?.trim() || copy.notif.shiftEndedBody, to: '/caregiver/cerchia/turni' })
         },
 
         addHandover: (text, kind) => {
@@ -599,7 +599,7 @@ export const useStore = create<Store>()(
             app: 'Cerchio',
             title: kind === 'problema' ? copy.notif.problem(who) : copy.notif.note(who),
             body: text.trim(),
-            to: '/caregiver/turni',
+            to: '/caregiver/cerchia/turni',
           })
         },
 
@@ -762,7 +762,7 @@ export const useStore = create<Store>()(
             }))
             const who = name(sh.contactId)
             log('Cerchio', `${who} non ha ancora iniziato il turno.`)
-            get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.late(who), body: copy.notif.lateBody(sh.start.replace(/^0/, '')), to: '/caregiver/turni' })
+            get().notify({ role: 'caregiver', app: 'Cerchio', title: copy.notif.late(who), body: copy.notif.lateBody(sh.start.replace(/^0/, '')), to: '/caregiver/cerchia/turni' })
             get().notify({ role: 'esterno', app: 'Cerchio', title: copy.notif.lateExt, body: copy.notif.lateExtBody, to: '/esterno' })
           },
           reset: () => {

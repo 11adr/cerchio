@@ -48,8 +48,8 @@ src/
   features/
     ruolo/             scelta del ruolo
     anziano/           Home, check-in, SOS, La mia cerchia, Cosa condivido, Impostazioni
-    caregiver/         Stato, Avvisi, SOS attivo, Cerchia, Turni, Diario, Impostazioni
-    esterno/           Turno, Assistito, Consegne, Famiglia, Profilo (Elena)
+    caregiver/         Oggi, Storico, Avvisi, SOS attivo, Cerchia, Turni di Elena, Impostazioni
+    esterno/           Turno (con fine turno e problemi), Maria, Profilo (Elena)
     sms/               Messaggi simulati e pagina /r/:id per il contatto senza app
     onboarding/        Primo accesso, passo per passo
     demo/              pannello demo

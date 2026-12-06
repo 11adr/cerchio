@@ -68,7 +68,7 @@ export const flows: Flow[] = [
       { who: 'anziano', label: 'Riepilogo' },
       { who: 'anziano', label: 'Conferma → Fatto' },
       { who: 'caregiver', label: 'Notifica della modifica', path: '/caregiver/cerchia' },
-      { who: 'caregiver', label: 'Lo Stato mostra solo ciò che è condiviso', path: '/caregiver' },
+      { who: 'caregiver', label: 'Oggi mostra solo ciò che è condiviso', path: '/caregiver' },
     ],
     alt: [
       'Modalità assistita: Chiedi a Giulia → Cerchia → Conferma · Parliamone → Maria riceve l’esito',
@@ -114,7 +114,7 @@ export const flows: Flow[] = [
       { who: 'esterno', label: 'Conferma il farmaco', path: '/esterno/assistito' },
       { who: 'esterno', label: 'Avviso: Vado io → Sono qui' },
       { who: 'esterno', label: 'Fine turno → Consegna' },
-      { who: 'caregiver', label: 'Consegna in Turni', path: '/caregiver/turni' },
+      { who: 'caregiver', label: 'Cerchia → Turni di Elena: la consegna', path: '/caregiver/cerchia/turni' },
     ],
     alt: ['Segnala un problema → Giulia riceve subito un avviso'],
   },
@@ -126,7 +126,7 @@ export const flows: Flow[] = [
     steps: [
       { who: 'sistema', label: '30 minuti senza «Sono qui»' },
       { who: 'caregiver', label: 'Notifica a Giulia' },
-      { who: 'caregiver', label: 'Turni: Chiama Elena', path: '/caregiver/turni' },
+      { who: 'caregiver', label: 'Turni di Elena: Chiama Elena', path: '/caregiver/cerchia/turni' },
       { who: 'esterno', label: 'Sono qui, inizio il turno', path: '/esterno' },
     ],
   },

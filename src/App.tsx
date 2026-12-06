@@ -7,7 +7,7 @@ import { AnzianoHome } from './features/anziano/AnzianoHome'
 import { ConfermaBene } from './features/anziano/Conferma'
 import { NonStoBene, NonStoBeneFatto } from './features/anziano/NonStoBene'
 import { CosaCondivido } from './features/anziano/CosaCondivido'
-import { Farmaci, Impostazioni, OrarioCheckin, RispostaAutomatica } from './features/anziano/Impostazioni'
+import { Farmaci, Impostazioni, OrarioCheckin } from './features/anziano/Impostazioni'
 import { Sos } from './features/anziano/Sos'
 import { Cerchia } from './features/caregiver/Cerchia'
 import { Diario } from './features/caregiver/Diario'
@@ -15,7 +15,7 @@ import { ImpostazioniCaregiver, ImpostazioniMaria } from './features/caregiver/I
 import { Turni } from './features/caregiver/Turni'
 import { LaMiaCerchia, SchedaContatto } from './features/anziano/LaMiaCerchia'
 import { Assistito } from './features/esterno/Assistito'
-import { Consegne, Famiglia, Profilo } from './features/esterno/Consegne'
+import { Profilo } from './features/esterno/Profilo'
 import { EsternoLayout } from './features/esterno/EsternoLayout'
 import { FineTurno, Turno } from './features/esterno/Turno'
 import { PrimoAccesso } from './features/onboarding/PrimoAccesso'
@@ -112,15 +112,17 @@ function PhoneApp() {
           <Route path="/anziano/impostazioni" element={<Impostazioni />} />
           <Route path="/anziano/impostazioni/orario" element={<OrarioCheckin />} />
           <Route path="/anziano/impostazioni/farmaci" element={<Farmaci />} />
-          <Route path="/anziano/impostazioni/risposta" element={<RispostaAutomatica />} />
+          <Route path="/anziano/impostazioni/risposta" element={<Navigate to="/anziano/condivido" replace />} />
 
           <Route path="/caregiver" element={<CaregiverLayout />}>
             <Route index element={<Stato />} />
             <Route path="avvisi" element={<Avvisi />} />
             <Route path="avvisi/:id" element={<AvvisoDetail />} />
             <Route path="cerchia" element={<Cerchia />} />
-            <Route path="turni" element={<Turni />} />
-            <Route path="diario" element={<Diario />} />
+            <Route path="cerchia/turni" element={<Turni />} />
+            <Route path="storico" element={<Diario />} />
+            <Route path="turni" element={<Navigate to="/caregiver/cerchia/turni" replace />} />
+            <Route path="diario" element={<Navigate to="/caregiver/storico" replace />} />
           </Route>
           <Route path="/caregiver/sos/:id" element={<SosDetail />} />
           <Route path="/caregiver/impostazioni" element={<ImpostazioniCaregiver />} />
@@ -129,8 +131,8 @@ function PhoneApp() {
           <Route path="/esterno" element={<EsternoLayout />}>
             <Route index element={<Turno />} />
             <Route path="assistito" element={<Assistito />} />
-            <Route path="consegne" element={<Consegne />} />
-            <Route path="famiglia" element={<Famiglia />} />
+            <Route path="consegne" element={<Navigate to="/esterno" replace />} />
+            <Route path="famiglia" element={<Navigate to="/esterno/assistito" replace />} />
             <Route path="avvisi/:id" element={<AvvisoDetail me={ME_EXTERNAL} base="/esterno" />} />
           </Route>
           <Route path="/esterno/sos/:id" element={<SosDetail me={ME_EXTERNAL} base="/esterno" />} />

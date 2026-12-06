@@ -1,4 +1,4 @@
-import { CalendarClock, HeartHandshake, NotebookPen, UserRound, Users } from 'lucide-react'
+import { CalendarClock, HeartHandshake, UserRound } from 'lucide-react'
 import { Link, Outlet } from 'react-router-dom'
 import { ButtonLink } from '../../components/Button'
 import { TabBar } from '../../components/TabBar'
@@ -6,7 +6,7 @@ import { copy } from '../../copy'
 import { ME_EXTERNAL } from '../../data/mock'
 import { todayShift, useOpenAlerts, useStore } from '../../store/useStore'
 
-/** Esperienza del caregiver esterno (Elena): turni, assistito, consegne, famiglia. */
+/** Esperienza del caregiver esterno (Elena): Turno e Maria; profilo dall'header. */
 export function EsternoLayout() {
   const me = useStore((s) => s.contacts.find((c) => c.id === ME_EXTERNAL))
   const shift = useStore((s) => todayShift(s.shifts))
@@ -38,8 +38,6 @@ export function EsternoLayout() {
         tabs={[
           { to: '/esterno', label: t.tabs.turno, icon: CalendarClock, end: true, badge: myAlerts },
           { to: '/esterno/assistito', label: t.tabs.assistito, icon: HeartHandshake },
-          { to: '/esterno/consegne', label: t.tabs.consegne, icon: NotebookPen },
-          { to: '/esterno/famiglia', label: t.tabs.cerchia, icon: Users },
         ]}
       />
     </div>

@@ -1,4 +1,4 @@
-import { Activity, BookOpen, Bell, CalendarDays, Settings, Users } from 'lucide-react'
+import { Activity, Bell, Settings, Users } from 'lucide-react'
 import { Link, Outlet } from 'react-router-dom'
 import { TabBar } from '../../components/TabBar'
 import { copy } from '../../copy'
@@ -32,8 +32,6 @@ export function CaregiverLayout() {
           { to: '/caregiver', label: t.tabs.stato, icon: Activity, end: true },
           { to: '/caregiver/avvisi', label: t.tabs.avvisi, icon: Bell, badge: open.length },
           { to: '/caregiver/cerchia', label: t.tabs.cerchia, icon: Users },
-          { to: '/caregiver/turni', label: t.tabs.turni, icon: CalendarDays },
-          { to: '/caregiver/diario', label: t.tabs.diario, icon: BookOpen },
         ]}
       />
     </div>

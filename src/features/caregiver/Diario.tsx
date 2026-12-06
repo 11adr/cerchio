@@ -1,5 +1,6 @@
 import { Check, Minus, Pause, Sun } from 'lucide-react'
 import { useState } from 'react'
+import { ScreenHeader } from '../../components/ScreenHeader'
 import { Segmented } from '../../components/Segmented'
 import { copy } from '../../copy'
 import { addDaysKey, clock, dayLabel, prettyDay, todayKey } from '../../lib/time'
@@ -15,6 +16,8 @@ export function Diario() {
   const [tab, setTab] = useState<Tab>('checkin')
   const t = copy.diario
   return (
+    <>
+    <ScreenHeader back="/caregiver" />
     <div className="px-5 pb-8 flex flex-col gap-4">
       <h1 className="text-2xl font-black">{t.title}</h1>
       <Segmented<Tab>
@@ -31,6 +34,7 @@ export function Diario() {
         {tab === 'checkin' ? <Checkins /> : tab === 'farmaci' ? <Meds /> : <Actions />}
       </div>
     </div>
+    </>
   )
 }
 

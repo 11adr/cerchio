@@ -51,7 +51,7 @@ export const flows: Flow[] = [
           { id: 'orario', who: 'caregiver', title: 'Orario del buongiorno', note: 'Se non arriva entro un’ora, la cerchia viene avvisata.', action: 'Scegli l’orario, poi «Avanti»' },
           { id: 'farmaci', who: 'caregiver', title: 'Promemoria farmaci', note: 'Facoltativo. Solo nome e orario.', action: 'Tocca «Avanti» (o «Salta»)' },
           { id: 'attiva', who: 'caregiver', title: 'La cerchia è attiva', note: 'Riepilogo delle scelte fatte.', action: 'Tocca «Vai alla cerchia»' },
-          { id: 'stato', who: 'caregiver', title: 'Stato', note: 'La home di Giulia: aspetta il primo buongiorno.' },
+          { id: 'stato', who: 'caregiver', title: 'Oggi', note: 'La home di Giulia: aspetta il primo buongiorno.' },
         ],
       },
     ],
@@ -123,7 +123,7 @@ export const flows: Flow[] = [
           { id: 'chiamata', who: 'caregiver', title: 'Chiamata (simulata)', note: 'Il telefono di Maria risponde da solo, in vivavoce.', action: 'Ascolta, poi chiudi la chiamata' },
           { id: 'esito', who: 'caregiver', title: 'Com’è andata?', note: 'Tutto a posto · Vado io · Avvisa il prossimo.', action: 'Tocca «Vado io»' },
           { id: 'preso', who: 'caregiver', title: 'Te ne occupi tu', note: 'La cerchia sa che Giulia sta andando.', action: 'Da Maria: «Tutto a posto, chiudi»' },
-          { id: 'chiuso', who: 'caregiver', title: 'Avviso chiuso', note: 'Il registro mostra cosa è successo, passo per passo.' },
+          { id: 'chiuso', who: 'caregiver', title: 'Avviso chiuso', note: 'Chi è avvisato e cosa è successo stanno in «Dettagli».' },
         ],
       },
     ],
@@ -165,7 +165,7 @@ export const flows: Flow[] = [
           { id: 'home', who: 'anziano', title: 'Home', note: 'L’SOS è sempre raggiungibile.', action: 'Tocca «SOS»' },
           { id: 'tieni', who: 'anziano', title: 'Tieni premuto', note: 'Un anello si riempie: niente tocchi per errore.', action: 'Tieni premuto 3 secondi' },
           { id: 'inviato', who: 'anziano', title: 'Avviso inviato', note: 'Testi asciutti. Posizione condivisa.', action: 'Sul telefono di Giulia' },
-          { id: 'giulia', who: 'caregiver', title: 'Stato', note: 'In alto la barra «SOS attivo».', action: 'Tocca «Vedi»' },
+          { id: 'giulia', who: 'caregiver', title: 'Oggi', note: 'In alto la barra «SOS attivo».', action: 'Tocca «Vedi»' },
           { id: 'sos-attivo', who: 'caregiver', title: 'SOS attivo', note: 'Posizione, Chiama Maria, Chiama il 112.', action: 'Tocca «Vado io»' },
           { id: 'preso', who: 'caregiver', title: 'Vai tu', note: 'Maria sa che Giulia sta arrivando.', action: 'Sul telefono di Maria' },
           { id: 'aiuto', who: 'anziano', title: 'Aiuto in arrivo', note: 'Giulia sta arrivando.' },
@@ -183,11 +183,18 @@ export const flows: Flow[] = [
         steps: [
           { id: 'turno', who: 'esterno', title: 'Turno di oggi', note: 'Orario e indirizzo.', action: 'Tocca «Sono qui, inizio il turno»' },
           { id: 'in-corso', who: 'esterno', title: 'Turno in corso', note: 'Ora Elena è la prima ad essere avvisata.', action: 'Tocca la tab «Maria»' },
-          { id: 'maria', who: 'esterno', title: 'Maria', note: 'Solo ciò che Maria condivide, farmaci del turno, istruzioni.', action: 'Tocca «Confermo che l’ha presa»' },
-          { id: 'consegne', who: 'esterno', title: 'Consegne', note: 'Una nota per la famiglia, o un problema da segnalare.', action: 'Tocca «Invia», poi torna al Turno' },
+          { id: 'maria', who: 'esterno', title: 'Maria', note: 'Solo ciò che Maria condivide, farmaci del turno, istruzioni, famiglia.', action: 'Tocca «Confermo che l’ha presa», poi la tab «Turno»' },
           { id: 'fine', who: 'esterno', title: 'Turno', note: 'A fine mattina.', action: 'Tocca «Fine turno»' },
           { id: 'consegna', who: 'esterno', title: 'Fine turno', note: 'Due righe per la famiglia, con frasi pronte.', action: 'Tocca «Chiudi il turno»' },
           { id: 'concluso', who: 'esterno', title: 'Turno concluso', note: 'La famiglia ha ricevuto la consegna.' },
+        ],
+      },
+      {
+        label: 'Se c’è un problema durante il turno',
+        steps: [
+          { id: 'problema', who: 'esterno', title: 'Turno in corso', note: 'Il problema si segnala da qui, in qualsiasi momento.', action: 'Tocca «Segnala un problema»' },
+          { id: 'problema-scrivi', who: 'esterno', title: 'Segnala un problema', note: 'Due righe. Giulia riceve subito un avviso.', action: 'Tocca «Invia»' },
+          { id: 'problema-inviato', who: 'esterno', title: 'Inviato', note: 'Giulia è stata avvisata.' },
         ],
       },
     ],
@@ -200,7 +207,7 @@ export const flows: Flow[] = [
     paths: [
       {
         steps: [
-          { id: 'stato', who: 'caregiver', title: 'Stato', note: 'La home di Giulia.', action: 'Tocca la tab «Cerchia»' },
+          { id: 'stato', who: 'caregiver', title: 'Oggi', note: 'La home di Giulia.', action: 'Tocca la tab «Cerchia»' },
           { id: 'cerchia', who: 'caregiver', title: 'Cerchia', note: 'Richieste di modifica, contatti e ordine degli avvisi.', action: 'Sposta Anna più su' },
           { id: 'ordine', who: 'caregiver', title: 'Nuovo ordine', note: 'Anna ora viene avvisata prima di Paolo.', action: 'Tocca «Invita un contatto»' },
           { id: 'tipo', who: 'caregiver', title: 'Chi c’è, se serve?', note: 'Familiare, caregiver esterno o senza app.', action: 'Tocca «Senza app»' },

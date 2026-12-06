@@ -98,7 +98,7 @@ export const copy = {
   caregiver: {
     hello: (name: string) => `Ciao, ${name}`,
     about: (elder: string) => `Segui ${elder}`,
-    tabs: { stato: 'Stato', avvisi: 'Avvisi', cerchia: 'Cerchia', turni: 'Turni', diario: 'Diario' },
+    tabs: { stato: 'Oggi', avvisi: 'Avvisi', cerchia: 'Cerchia' },
     settings: 'Impostazioni',
     stato: {
       openAlert: 'C’è un avviso aperto',
@@ -130,6 +130,7 @@ export const copy = {
       onlyAlertsSub: 'Se serve, ti avvisiamo subito. L’ha scelto lei, e può cambiarlo quando vuole.',
       hiddenSome: 'Alcune cose la mamma ha scelto di tenerle per sé.',
       weekTitle: 'Ultimi sette giorni',
+      history: 'Storico: buongiorno, farmaci e azioni',
       weekCount: (n: number) => (n === 1 ? 'Un buongiorno' : `${n} buongiorno`),
       weekDay: (day: string, state: string) => `${day}: ${state}`,
       weekStates: { bene: 'stava bene', 'non-bene': 'non stava bene', none: 'nessun buongiorno', pending: 'oggi, ancora niente' },
@@ -185,6 +186,7 @@ export const copy = {
       closed: (name: string, time: string) => `Avviso chiuso da ${name} alle ${time}.`,
       closedSub: 'Grazie. La cerchia è stata aggiornata.',
       log: 'Cosa è successo',
+      details: 'Dettagli: chi è avvisato e cosa è successo',
       handedTo: (name: string) => `Abbiamo avvisato ${name}.`,
     },
     sos: {
@@ -551,6 +553,8 @@ export const copy = {
 
   richieste: {
     title: 'Richieste di modifica',
+    shifts: (name: string) => `Turni di ${name}`,
+    shiftsHint: 'Calendario, ritardi e consegne',
     intro: (elder: string) => `Quando ${elder} è in modalità assistita, alcune modifiche aspettano la tua conferma.`,
     none: 'Nessuna richiesta in attesa.',
     approve: 'Conferma',
@@ -597,7 +601,7 @@ export const copy = {
   },
 
   esterno: {
-    tabs: { turno: 'Turno', assistito: 'Maria', consegne: 'Consegne', cerchia: 'Famiglia' },
+    tabs: { turno: 'Turno', assistito: 'Maria' },
     hello: (name: string) => `Ciao, ${name}`,
     about: 'Assisti Maria Rossi',
     profile: 'Profilo',
@@ -638,6 +642,9 @@ export const copy = {
       previous: 'Note dei turni precedenti',
       empty: 'Ancora nessuna nota.',
       problemTag: 'Problema',
+      report: 'Segnala un problema',
+      reportPlaceholder: 'Cosa è successo? Es. il rubinetto della cucina perde.',
+      reportSent: 'Inviato. Giulia è stata avvisata.',
       by: (name: string) => name,
     },
     endShift: {
@@ -703,7 +710,7 @@ export const copy = {
   },
 
   diario: {
-    title: 'Diario',
+    title: 'Storico',
     tabs: { checkin: 'Buongiorno', farmaci: 'Farmaci', azioni: 'Azioni' },
     checkinBene: (time: string) => `Sto bene · ${time}`,
     checkinNonBene: (time: string) => `Non sto bene · ${time}`,

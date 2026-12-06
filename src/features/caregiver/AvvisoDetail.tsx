@@ -1,4 +1,4 @@
-import { ArrowRight, BatteryMedium, Check, Footprints, Phone, Smartphone, Sun } from 'lucide-react'
+import { ArrowRight, BatteryMedium, Check, ChevronDown, Footprints, Phone, Smartphone, Sun } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
@@ -46,6 +46,7 @@ function Detail({ a, me, base }: { a: Alert; me: string; base: string }) {
           {a.type === 'farmaco' && <p className="mt-1 text-ink-soft">{copy.medAlertSub}</p>}
         </div>
 
+        {a.escalates && <ChainStatus a={a} />}
         {a.type !== 'farmaco' && <Signals />}
 
         {a.status === 'chiuso' ? (
@@ -113,8 +114,18 @@ function Detail({ a, me, base }: { a: Alert; me: string; base: string }) {
           </>
         )}
 
-        {a.escalates && <Chain a={a} me={me} />}
-        <Log a={a} />
+
+        {/* Catena completa e registro: servono, ma non devono spingere giù gli esiti */}
+        <details className="group rounded-[var(--radius-card)] border border-line bg-surface shadow-card">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold [&::-webkit-details-marker]:hidden">
+            {t.details}
+            <ChevronDown className="size-5 text-ink-soft transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="flex flex-col gap-5 px-4 pb-4">
+            {a.escalates && <Chain a={a} me={me} />}
+            <Log a={a} />
+          </div>
+        </details>
       </div>
     </div>
   )
@@ -175,7 +186,8 @@ function Outcome({
   )
 }
 
-function Chain({ a, me }: { a: Alert; me: string }) {
+/** Il passaggio al contatto successivo, sempre in vista finché la catena corre. */
+function ChainStatus({ a }: { a: Alert }) {
   const contacts = useStore((s) => s.contacts)
   const calling = useStore((s) => s.call?.alertId === a.id)
   const t = copy.caregiver.avviso
@@ -192,24 +204,28 @@ function Chain({ a, me }: { a: Alert; me: string }) {
   const left = Math.max(0, CHAIN_STEP_MS - elapsed)
   const current = contactName(contacts, a.chain[a.chainIndex])
   const next = a.chain[a.chainIndex + 1] ? contactName(contacts, a.chain[a.chainIndex + 1]) : null
-  const excluded = contacts.filter((c) => !a.chain.includes(c.id))
 
+  if (calling && a.status === 'attivo') return <p className="px-2 text-sm font-bold text-ink-soft">{t.chainPausedCall}</p>
+  if (!running) return null
+  return (
+    <div className="rounded-2xl bg-surface-2 p-3" aria-live="polite">
+      <p className="text-sm font-bold">
+        {next ? t.countdown(current, Math.ceil(left / 1000), next) : t.countdownLast(current, Math.ceil(left / 1000))}
+      </p>
+      <div className="mt-2 h-1.5 rounded-full bg-line overflow-hidden" aria-hidden="true">
+        <div className="h-full bg-primary rounded-full transition-[width] duration-200 ease-linear" style={{ width: `${(left / CHAIN_STEP_MS) * 100}%` }} />
+      </div>
+    </div>
+  )
+}
+
+function Chain({ a, me }: { a: Alert; me: string }) {
+  const contacts = useStore((s) => s.contacts)
+  const t = copy.caregiver.avviso
+  const excluded = contacts.filter((c) => !a.chain.includes(c.id))
   return (
     <section aria-labelledby="catena">
       <h2 id="catena" className="section-title mb-2">{t.chain}</h2>
-
-      {running && (
-        <div className="mb-3 rounded-2xl bg-surface-2 p-3" aria-live="polite">
-          <p className="text-sm font-bold">
-            {next ? t.countdown(current, Math.ceil(left / 1000), next) : t.countdownLast(current, Math.ceil(left / 1000))}
-          </p>
-          <div className="mt-2 h-1.5 rounded-full bg-line overflow-hidden" aria-hidden="true">
-            <div className="h-full bg-primary rounded-full transition-[width] duration-200 ease-linear" style={{ width: `${(left / CHAIN_STEP_MS) * 100}%` }} />
-          </div>
-        </div>
-      )}
-      {calling && a.status === 'attivo' && <p className="mb-3 text-sm font-bold text-ink-soft">{t.chainPausedCall}</p>}
-
       <ol className="flex flex-col gap-1.5">
         {a.chain.map((id, i) => {
           const c = contacts.find((x) => x.id === id)

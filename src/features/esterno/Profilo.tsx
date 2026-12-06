@@ -1,18 +1,16 @@
-import { AlertTriangle, Check, ChevronRight, Phone } from 'lucide-react'
+import { AlertTriangle, ChevronRight, Phone } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Confirm } from '../../components/Sheet'
 import { ScreenHeader } from '../../components/ScreenHeader'
-import { Toggle } from '../../components/Toggle'
 import { copy } from '../../copy'
 import { ME_EXTERNAL } from '../../data/mock'
 import type { Handover } from '../../data/types'
 import { clock, dayLabel, prettyDay } from '../../lib/time'
 import { contactName, useStore } from '../../store/useStore'
 
-/** Elenco delle consegne, riusato anche dal caregiver in Turni. */
+/** Elenco delle consegne: nella tab Maria di Elena e nei Turni del caregiver. */
 export function HandoverList({ items, empty }: { items: Handover[]; empty: string }) {
   const contacts = useStore((s) => s.contacts)
   if (!items.length) return <p className="text-ink-soft px-1">{empty}</p>
@@ -31,63 +29,17 @@ export function HandoverList({ items, empty }: { items: Handover[]; empty: strin
   )
 }
 
-export function Consegne() {
-  const handovers = useStore((s) => s.handovers)
-  const add = useStore((s) => s.addHandover)
-  const [text, setText] = useState('')
-  const [problem, setProblem] = useState(false)
-  const [sent, setSent] = useState(false)
-  const t = copy.esterno.handover
-
-  return (
-    <div className="px-5 pb-8 flex flex-col gap-4">
-      <h1 className="text-2xl font-black">{t.title}</h1>
-      <Card>
-        <label htmlFor="nota" className="section-title">{t.write}</label>
-        <textarea
-          id="nota"
-          value={text}
-          onChange={(e) => { setText(e.target.value); setSent(false) }}
-          rows={4}
-          placeholder={t.placeholder}
-          className="mt-3 w-full rounded-2xl border border-line bg-bg p-3 text-lg focus:border-primary outline-none"
-        />
-        <div className="mt-3 flex items-center gap-3">
-          <div className="flex-1">
-            <p className="font-bold leading-tight">{t.problem}</p>
-            <p className="text-sm text-ink-soft">{t.problemHint}</p>
-          </div>
-          <Toggle checked={problem} label={t.problem} onChange={setProblem} />
-        </div>
-        <Button
-          size="lg"
-          block
-          className="mt-4"
-          disabled={!text.trim()}
-          onClick={() => { add(text, problem ? 'problema' : 'nota'); setText(''); setProblem(false); setSent(true) }}
-        >
-          {t.send}
-        </Button>
-        {sent && <p className="mt-3 flex items-center gap-2 font-bold text-sage-ink" role="status"><Check className="size-5" strokeWidth={3} aria-hidden="true" />{t.sent}</p>}
-      </Card>
-
-      <h2 className="section-title mt-2">{t.previous}</h2>
-      <HandoverList items={handovers} empty={t.empty} />
-    </div>
-  )
-}
-
-/** Famiglia: i contatti della famiglia, con Chiama. */
-export function Famiglia() {
+/** I contatti della famiglia, con Chiama. Sta in fondo alla tab Maria. */
+export function FamilyList() {
   const contacts = useStore((s) => s.contacts)
   const startCall = useStore((s) => s.startCall)
   const t = copy.esterno.circle
   const family = contacts.filter((c) => c.kind !== 'esterno')
   return (
-    <div className="px-5 pb-8 flex flex-col gap-4">
+    <section aria-labelledby="famiglia" className="flex flex-col gap-3">
       <div>
-        <h1 className="text-2xl font-black">{t.title}</h1>
-        <p className="mt-1 text-ink-soft">{t.intro}</p>
+        <h2 id="famiglia" className="section-title mt-2">{t.title}</h2>
+        <p className="mt-1 text-sm text-ink-soft">{t.intro}</p>
       </div>
       <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
         {family.map((c) => (
@@ -108,7 +60,7 @@ export function Famiglia() {
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   )
 }
 
