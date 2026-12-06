@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Who } from './data'
 import type { FlowNode } from './userflow'
+import { withBase } from '../../lib/base'
 
 const ROW = 40 // altezza di una riga
 const H = 30 // altezza di un nodo
@@ -123,7 +124,7 @@ export function UserFlow({ root, svgId }: { root: FlowNode; svgId: string }) {
             </g>
           )
           return n.path ? (
-            <a key={p.id} href={n.path} target="_blank" rel="noreferrer"><title>{`${n.label} · ${n.path}`}</title>{body}</a>
+            <a key={p.id} href={withBase(n.path)} target="_blank" rel="noreferrer"><title>{`${n.label} · ${n.path}`}</title>{body}</a>
           ) : <g key={p.id}>{body}</g>
         })}
       </g>

@@ -1,3 +1,4 @@
+import { BASE } from '../lib/base'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { copy } from '../copy'
@@ -772,7 +773,8 @@ export const useStore = create<Store>()(
       }
     },
     {
-      name: 'cerchio-demo-v3',
+      // ogni copia salvata (/v1/, /v2/…) ha i suoi dati demo
+      name: BASE === '/' ? 'cerchio-demo-v3' : `cerchio-demo-v3${BASE}`,
       partialize: (s) => ({
         role: s.role,
         contacts: s.contacts,

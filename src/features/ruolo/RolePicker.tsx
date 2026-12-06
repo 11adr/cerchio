@@ -1,9 +1,10 @@
 import { ChevronRight, HeartHandshake, MessageSquareText, Sparkles, Sun, UserRound } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Logo } from '../../components/Logo'
 import { copy } from '../../copy'
 import type { Role } from '../../data/types'
+import { BASE, savedVersions, versionLabel } from '../../lib/base'
 import { useStore } from '../../store/useStore'
 import { roleHome } from '../demo/DemoPanel'
 
@@ -64,11 +65,23 @@ export function RolePicker() {
       </button>
 
       <p className="mt-8 text-center text-sm text-ink-soft">{copy.ruolo.demoNote}</p>
+      {versionLabel && <p className="mt-1 text-center text-sm font-bold text-ink">{versionLabel}</p>}
       <p className="mt-2 text-center text-sm">
-        <a href="/sitemap" className="font-bold text-primary underline-offset-4 hover:underline">{copy.ruolo.sitemap}</a>
+        <Link to="/sitemap" className="font-bold text-primary underline-offset-4 hover:underline">{copy.ruolo.sitemap}</Link>
         <span className="text-ink-soft" aria-hidden="true"> · </span>
-        <a href="/flow" className="font-bold text-primary underline-offset-4 hover:underline">{copy.ruolo.flow}</a>
+        <Link to="/flow" className="font-bold text-primary underline-offset-4 hover:underline">{copy.ruolo.flow}</Link>
       </p>
+      {BASE === '/' && (
+        <p className="mt-2 text-center text-sm text-ink-soft">
+          {copy.ruolo.versions}{' '}
+          {savedVersions.map((v, i) => (
+            <span key={v.path}>
+              {i > 0 && ' · '}
+              <a href={v.path} className="font-bold text-primary underline-offset-4 hover:underline" title={v.desc}>{v.name}</a>
+            </span>
+          ))}
+        </p>
+      )}
     </main>
   )
 }

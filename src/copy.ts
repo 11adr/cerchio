@@ -34,6 +34,7 @@ export const copy = {
     demoNote: 'Prototipo di tesi. Dati finti, nessuna chiamata di rete.',
     sitemap: 'Mappa dell’app',
     flow: 'Flow schermata per schermata',
+    versions: 'Versioni salvate:',
   },
 
   anziano: {

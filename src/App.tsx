@@ -33,6 +33,7 @@ import { Messaggi } from './features/sms/Messaggi'
 import { Risposta } from './features/sms/Risposta'
 import type { Role } from './data/types'
 import { useStore } from './store/useStore'
+import { BASE } from './lib/base'
 
 /** Allinea la base del testo al ruolo e alla dimensione scelta (vedi index.css). */
 function HtmlAttributes() {
@@ -81,7 +82,7 @@ function ChainRunner() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE.replace(/\/$/, '')}>
       <HtmlAttributes />
       <RoleSync />
       <ChainRunner />

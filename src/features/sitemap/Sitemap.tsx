@@ -2,6 +2,7 @@ import { ArrowRight, Download, Printer } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Logo } from '../../components/Logo'
+import { withBase } from '../../lib/base'
 import { flows, whoLabel, type Who } from './data'
 import { exportSvg, UserFlow } from './UserFlow'
 import { roles, tree } from './userflow'
@@ -161,5 +162,5 @@ function Step({ who, label, path }: { who: Who; label: string; path?: string }) 
     </>
   )
   const cls = `flex flex-col rounded-xl border px-3 py-1.5 ${tone[who].chip}`
-  return path ? <a href={path} target="_blank" rel="noreferrer" className={`${cls} hover:shadow-card`}>{body}</a> : <div className={cls}>{body}</div>
+  return path ? <a href={withBase(path)} target="_blank" rel="noreferrer" className={`${cls} hover:shadow-card`}>{body}</a> : <div className={cls}>{body}</div>
 }

@@ -6,6 +6,7 @@ import { whoLabel } from '../sitemap/data'
 import { tone } from '../sitemap/Sitemap'
 import { flows, type Flow, type Step } from './flows'
 import hotspots from './hotspots.json'
+import { withBase } from '../../lib/base'
 
 type Box = { x: number; y: number; w: number; h: number }
 const spots = hotspots as Record<string, Box>
@@ -149,7 +150,7 @@ function Screen({ flow, step, n, last }: { flow: string; step: Step; n: number; 
     <figure className="w-[172px] shrink-0 print:w-[104px]">
       <div className="relative overflow-hidden rounded-[22px] border border-line bg-surface shadow-card print:rounded-[14px] print:shadow-none">
         <img
-          src={`/flows/${key}.jpg`}
+          src={withBase(`/flows/${key}.jpg`)}
           alt={`${step.title}: ${step.note}`}
           width={390}
           height={844}
