@@ -34,6 +34,7 @@ Dal telefono puoi poi «Aggiungi a schermata Home»: l'app si apre a tutto scher
 - **Catena degli avvisi**: se nessuno risponde, l'avviso passa da solo al contatto successivo dopo circa 8 secondi (in un'app vera sarebbero minuti). Durante una chiamata la catena si ferma.
 - **Mappa dell'app**: `/sitemap` è lo user flow di tutta l'app, da sinistra a destra, con link alle rotte.
 - **Flow schermata per schermata**: `/flow` mette in fila le schermate vere dei flow principali, con la freccia e l'azione che porta alla successiva. Si stampa in A4 orizzontale. Le foto sono in `public/flows/`: dopo una modifica all'interfaccia si rifanno con `npm run build`, `npx vite preview --port 4179` e `npm run flows`.
+- **Versioni salvate**: `/v1/` è l'app prima della semplificazione, `/v2/` quella semplificata; `/` è sempre l'ultima. Ogni copia ha i suoi dati demo. Per salvarne un'altra: `scripts/snapshot.sh v3 "Versione 3 · …"`, poi aggiungila in `src/lib/base.ts` (`savedVersions`) e in `vercel.json`.
 - Lo stato è condiviso tra i ruoli **sullo stesso browser**: un'azione fatta come Maria si vede passando a Giulia.
 
 ## Struttura
