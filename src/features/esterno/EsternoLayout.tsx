@@ -20,13 +20,10 @@ export function EsternoLayout() {
   return (
     <div className="flex-1 flex flex-col">
       <header className="flex items-center gap-3 px-5 pr-12 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
-        <span className="grid place-items-center size-11 rounded-full bg-amber-soft text-amber font-black text-lg" aria-hidden="true">
+        <span className="grid place-items-center size-11 rounded-full bg-accent-100 text-primary-strong font-semibold text-lg" aria-hidden="true">
           {me.name[0]}
         </span>
-        <div className="flex-1 min-w-0">
-          <p className="text-lg font-extrabold leading-tight">{t.hello(me.name)}</p>
-          <p className="text-sm text-ink-soft leading-tight">{t.about}</p>
-        </div>
+        <p className="flex-1 min-w-0 text-lg font-semibold leading-tight">{t.hello(me.name)}</p>
         <Link to="/esterno/profilo" className="size-11 grid place-items-center rounded-full hover:bg-surface-2 text-ink-soft" aria-label={t.profile}>
           <UserRound className="size-5.5" />
         </Link>
@@ -48,8 +45,7 @@ function Left() {
   const t = copy.esterno.profilePage
   return (
     <main className="flex-1 flex flex-col justify-center gap-3 px-6">
-      <h1 className="text-[1.8rem] leading-tight font-black">{t.left}</h1>
-      <p className="text-lg text-ink-soft">{t.leftSub}</p>
+      <h1 className="text-[1.8rem] leading-tight font-semibold">{t.left}</h1>
       <ButtonLink to="/" variant="secondary" size="lg" className="mt-6">{copy.common.home}</ButtonLink>
     </main>
   )

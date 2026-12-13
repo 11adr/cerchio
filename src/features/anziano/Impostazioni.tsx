@@ -1,4 +1,4 @@
-import { Bell, ChevronRight, Clock, Lock, Pill, Plus, ShieldCheck, Trash2, Volume2 } from 'lucide-react'
+import { Bell, ChevronRight, Clock, Lock, Pill, Plus, Trash2, Volume2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -30,7 +30,7 @@ export function Impostazioni() {
           <h2 id="per-te" className="section-title">{t.personal}</h2>
 
           <Card>
-            <p className="text-lg font-extrabold">{t.textSize}</p>
+            <p className="text-lg font-semibold">{t.textSize}</p>
             <div className="mt-3 grid grid-cols-3 gap-2" role="radiogroup" aria-label={t.textSize}>
               {(['normale', 'grande', 'molto-grande'] as TextSize[]).map((size, i) => (
                 <button
@@ -41,15 +41,14 @@ export function Impostazioni() {
                   onClick={() => update({ textSize: size })}
                   className={`flex flex-col items-center justify-center gap-1 min-h-20 rounded-2xl border-2 px-1 ${settings.textSize === size ? 'border-primary bg-primary-soft text-primary-strong' : 'border-line bg-surface'}`}
                 >
-                  <span className="font-black leading-none" style={{ fontSize: `${1.1 + i * 0.35}rem` }} aria-hidden="true">Aa</span>
+                  <span className="font-semibold leading-none" style={{ fontSize: `${1.1 + i * 0.35}rem` }} aria-hidden="true">Aa</span>
                   <span className="text-sm font-bold leading-tight">{t.textSizes[size]}</span>
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-xl font-extrabold">{t.textPreview}</p>
           </Card>
 
-          <Row icon={Volume2} title={t.voice} hint={t.voiceHint}>
+          <Row icon={Volume2} title={t.voice}>
             <Toggle checked={settings.voice} label={t.voice} onChange={(v) => update({ voice: v })} />
           </Row>
           {settings.voice && (
@@ -58,7 +57,7 @@ export function Impostazioni() {
             </Button>
           )}
 
-          <Row icon={Bell} title={t.reminder} hint={t.reminderHint}>
+          <Row icon={Bell} title={t.reminder}>
             <Toggle checked={settings.checkinReminder} label={t.reminder} onChange={(v) => update({ checkinReminder: v })} />
           </Row>
         </section>
@@ -69,24 +68,17 @@ export function Impostazioni() {
           <PendingRequests />
           <LinkRow to="/anziano/impostazioni/orario" icon={Clock} title={t.checkinTime} hint={t.checkinTimeHint(prettyTime(settings.checkinTime))} locked={locked} primary={primary} />
           <LinkRow to="/anziano/impostazioni/farmaci" icon={Pill} title={t.meds} hint={t.medsHint(meds.length)} locked={locked} primary={primary} />
-          <Card tone="sage" className="flex gap-3 items-center">
-            <ShieldCheck className="size-6 text-sage-ink shrink-0" aria-hidden="true" />
-            <p className="font-bold text-sage-ink">{copy.mode.sosAlways}</p>
-          </Card>
         </section>
       </div>
     </main>
   )
 }
 
-function Row({ icon: Icon, title, hint, children }: { icon: LucideIcon; title: string; hint: string; children: ReactNode }) {
+function Row({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
   return (
-    <Card className="flex items-center gap-4">
+    <Card className="flex items-center gap-4 !py-3">
       <Icon className="size-6 text-primary shrink-0" aria-hidden="true" />
-      <div className="flex-1 min-w-0">
-        <p className="text-lg font-extrabold leading-tight">{title}</p>
-        <p className="text-ink-soft leading-snug">{hint}</p>
-      </div>
+      <p className="flex-1 min-w-0 text-lg font-semibold leading-tight">{title}</p>
       {children}
     </Card>
   )
@@ -97,7 +89,7 @@ function LinkRow({ to, icon: Icon, title, hint, locked, primary }: { to: string;
     <Link to={to} className="flex items-center gap-4 rounded-[var(--radius-card)] bg-surface border border-line p-5 hover:border-primary-tint">
       <Icon className="size-6 text-primary shrink-0" aria-hidden="true" />
       <span className="flex-1 min-w-0">
-        <span className="block text-lg font-extrabold leading-tight">{title}</span>
+        <span className="block text-lg font-semibold leading-tight">{title}</span>
         <span className="block text-ink-soft leading-snug">{hint}</span>
         {locked && (
           <span className="mt-1 flex items-center gap-1.5 text-sm font-bold text-primary-strong">
@@ -112,11 +104,10 @@ function LinkRow({ to, icon: Icon, title, hint, locked, primary }: { to: string;
 
 /** Barra in basso con l'unica azione principale della schermata. */
 function SaveBar({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
+  if (disabled) return null
   return (
     <div className="sticky bottom-0 z-10 bg-bg/95 backdrop-blur px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-line">
-      <Button size="lg" block disabled={disabled} onClick={onClick}>
-        {disabled ? copy.change.noChanges : copy.change.review}
-      </Button>
+      <Button size="lg" block onClick={onClick}>{copy.change.review}</Button>
     </div>
   )
 }
@@ -136,7 +127,6 @@ export function OrarioCheckin() {
     <main className="flex-1 flex flex-col">
       <ScreenHeader title={t.checkinTime} back="/anziano/impostazioni" />
       <div className="flex-1 px-5 pb-6 flex flex-col gap-4">
-        <p className="text-lg text-ink-soft">{t.checkinTimeIntro}</p>
         <ModeNote />
         <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={t.checkinTime}>
           {TIMES.map((x) => (
@@ -146,7 +136,7 @@ export function OrarioCheckin() {
               role="radio"
               aria-checked={time === x}
               onClick={() => setTime(x)}
-              className={`min-h-16 rounded-[var(--radius-btn)] border-2 text-2xl font-black ${time === x ? 'border-primary bg-primary-soft text-primary-strong' : 'border-line bg-surface'}`}
+              className={`min-h-16 rounded-[var(--radius-btn)] border-2 text-2xl font-semibold ${time === x ? 'border-primary bg-primary-soft text-primary-strong' : 'border-line bg-surface'}`}
             >
               {prettyTime(x)}
             </button>
@@ -186,16 +176,14 @@ export function Farmaci() {
     <main className="flex-1 flex flex-col">
       <ScreenHeader title={t.meds} back="/anziano/impostazioni" />
       <div className="flex-1 px-5 pb-6 flex flex-col gap-4">
-        <p className="text-lg text-ink-soft">{t.medsIntro}</p>
         <ModeNote />
-        {meds.length === 0 && <p className="text-ink-soft">{t.medsEmpty}</p>}
         <ul className="flex flex-col gap-3">
           {meds.map((m) => (
             <li key={m.id}>
               <Card className="flex items-center gap-4">
                 <Pill className="size-6 text-primary shrink-0" aria-hidden="true" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-lg font-extrabold leading-tight">{m.name}</p>
+                  <p className="text-lg font-semibold leading-tight">{m.name}</p>
                   <p className="text-ink-soft">{prettyTime(m.time)}</p>
                 </div>
                 <button

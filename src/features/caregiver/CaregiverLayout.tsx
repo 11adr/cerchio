@@ -13,13 +13,10 @@ export function CaregiverLayout() {
   return (
     <div className="flex-1 flex flex-col">
       <header className="flex items-center gap-3 px-5 pr-12 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
-        <span className="grid place-items-center size-11 rounded-full bg-accent-100 text-primary-strong font-black text-lg" aria-hidden="true">
+        <span className="grid place-items-center size-11 rounded-full bg-accent-100 text-primary-strong font-semibold text-lg" aria-hidden="true">
           {elder.shortName[0]}
         </span>
-        <div className="flex-1 min-w-0">
-          <p className="text-lg font-extrabold leading-tight">{t.hello(me.name)}</p>
-          <p className="text-sm text-ink-soft leading-tight">{t.about(elder.name)}</p>
-        </div>
+        <p className="flex-1 min-w-0 text-lg font-semibold leading-tight" aria-label={t.hello(me.name)}>{elder.name}</p>
         <Link to="/caregiver/impostazioni" className="size-11 grid place-items-center rounded-full hover:bg-surface-2 text-ink-soft" aria-label={t.settings}>
           <Settings className="size-5.5" />
         </Link>

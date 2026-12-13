@@ -1,41 +1,41 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/urbanist';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
 
 /*
- * Design token di Cerchio.
- * Identità: moderna e pulita, bianco freddo con un accento blu #2A49A6.
- * Tutte le sfumature sono ricavate in OKLCH dalla stessa tinta (h 266):
- * cambia L (luminosità) e C (croma), la tinta resta quella dell'accento.
- * Il rosso "sos" è riservato SOLO alle schermate SOS.
- * Cambia qui per aggiornare tutta l'app.
+ * Design token di Cerchio (brand identity, dic. 2026).
+ * Cobalto #2A49A6 su bianco freddo #F8FAFD, testo inchiostro #141A24.
+ * Urbanist per marchio e titoli, Atkinson Hyperlegible Next per i testi.
+ * Il rosso "sos" è riservato SOLO all'SOS.
  */
 @theme {
-  --font-sans: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-brand: 'Urbanist Variable', system-ui, sans-serif;
 
-  /* Scala dell'accento (600 = #2A49A6) */
-  --color-accent-50: oklch(0.975 0.012 266.15);
-  --color-accent-100: oklch(0.955 0.022 266.15);
-  --color-accent-200: oklch(0.9 0.046 266.15);
-  --color-accent-300: oklch(0.82 0.08 266.15);
-  --color-accent-400: oklch(0.7 0.13 266.15);
-  --color-accent-500: oklch(0.58 0.14 266.15);
-  --color-accent-600: oklch(0.4392 0.1544 266.15);
-  --color-accent-700: oklch(0.37 0.15 266.15);
-  --color-accent-800: oklch(0.31 0.12 266.15);
-  --color-accent-900: oklch(0.25 0.09 266.15);
-  --color-accent-950: oklch(0.2 0.07 266.15);
+  /* Scala del cobalto (600 = #2A49A6), in OKLCH sulla tinta 266 */
+  --color-accent-50: oklch(0.975 0.012 266);
+  --color-accent-100: oklch(0.955 0.022 266);
+  --color-accent-200: oklch(0.9 0.046 266);
+  --color-accent-300: oklch(0.82 0.08 266);
+  --color-accent-400: oklch(0.7 0.13 266);
+  --color-accent-500: oklch(0.58 0.14 266);
+  --color-accent-600: #2A49A6;
+  --color-accent-700: oklch(0.37 0.15 266);
+  --color-accent-800: oklch(0.31 0.12 266);
+  --color-accent-900: oklch(0.25 0.09 266);
+  --color-accent-950: oklch(0.2 0.07 266);
 
-  /* Superfici: neutri con una punta della stessa tinta */
-  --color-bg: oklch(0.985 0.004 266.15);
-  --color-surface: oklch(1 0 0);
-  --color-surface-2: oklch(0.965 0.008 266.15);
-  --color-line: oklch(0.925 0.012 266.15);
+  /* Superfici */
+  --color-bg: #F8FAFD;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #EEF2F7;
+  --color-line: #DCE2EA;
 
-  /* Testo: mai nero puro */
-  --color-ink: oklch(0.25 0.03 266.15);
-  --color-ink-soft: oklch(0.48 0.025 266.15);
+  /* Testo */
+  --color-ink: #141A24;
+  --color-ink-soft: #5A6476;
 
-  /* Primario = accento */
+  /* Primario = cobalto */
   --color-primary: var(--color-accent-600);
   --color-primary-strong: var(--color-accent-700);
   --color-primary-soft: var(--color-accent-100);
@@ -44,24 +44,24 @@
   /* Conferma: verde salvia */
   --color-sage: oklch(0.52 0.095 155);
   --color-sage-ink: oklch(0.42 0.08 155);
-  --color-sage-soft: oklch(0.955 0.03 155);
+  --color-sage-soft: oklch(0.96 0.025 155);
 
-  /* Attenzione (urgenza media), caldo e non allarmante */
+  /* Urgenza media */
   --color-amber: oklch(0.5 0.1 75);
-  --color-amber-soft: oklch(0.96 0.04 85);
+  --color-amber-soft: oklch(0.965 0.035 85);
 
-  /* SOS: solo nelle schermate SOS */
-  --color-sos: oklch(0.53 0.21 25);
-  --color-sos-deep: oklch(0.45 0.18 25);
-  --color-sos-soft: oklch(0.95 0.03 15);
+  /* SOS: solo nell'SOS */
+  --color-sos: #D7261E;
+  --color-sos-deep: oklch(0.47 0.19 29);
+  --color-sos-soft: oklch(0.96 0.025 29);
 
-  /* Ombre leggere, tinte d'accento invece del grigio */
-  --shadow-card: 0 1px 2px oklch(0.25 0.03 266.15 / 0.04), 0 4px 16px -6px oklch(0.25 0.03 266.15 / 0.08);
-  --shadow-pop: 0 2px 6px oklch(0.25 0.03 266.15 / 0.06), 0 16px 40px -12px oklch(0.25 0.03 266.15 / 0.22);
-  --shadow-accent: 0 8px 20px -8px oklch(0.4392 0.1544 266.15 / 0.55);
+  /* Ombre: quasi piatte */
+  --shadow-card: 0 1px 2px oklch(0.22 0.022 261 / 0.04);
+  --shadow-pop: 0 12px 32px -12px oklch(0.22 0.022 261 / 0.18);
+  --shadow-accent: none;
 
   /* Raggi */
-  --radius-card: 1.375rem;
+  --radius-card: 1.25rem;
   --radius-btn: 1rem;
   --radius-pill: 999px;
 
@@ -107,10 +107,25 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  text-wrap: pretty;
 }
 
 @media (min-width: 640px) {
-  body { background: oklch(0.94 0.014 266.15); }
+  body { background: var(--color-surface-2); }
+}
+
+/* Titoli e marchio in Urbanist: mai mescolato con Atkinson nella stessa riga */
+h1, h2, .font-brand {
+  font-family: var(--font-brand);
+  letter-spacing: -0.02em;
+}
+
+/* Wordmark: minuscolo, peso 600, tracking −0.04em */
+.wordmark {
+  font-family: var(--font-brand);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
 }
 
 :focus-visible {
@@ -119,11 +134,13 @@ body {
   border-radius: 12px;
 }
 
-/* Titoli di sezione: frase normale, niente maiuscolo spaziato */
+/* Titoli di sezione */
 @utility section-title {
+  font-family: var(--font-brand);
   font-size: 1.0625rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--color-ink);
 }
 

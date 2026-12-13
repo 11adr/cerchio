@@ -25,11 +25,11 @@ export function Avvisi() {
 
   return (
     <div className="px-5 pb-8">
-      <h1 className="text-2xl font-black">{t.title}</h1>
+      <h1 className="text-2xl font-semibold">{t.title}</h1>
 
       <h2 className="mt-5 mb-2 section-title">{t.open}</h2>
       {open.length === 0 ? (
-        <p className="rounded-[var(--radius-card)] bg-sage-soft text-sage-ink font-bold p-5">{t.empty}</p>
+        <p className="text-ink-soft px-1">{t.empty}</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {open.map((a) => (
@@ -67,13 +67,13 @@ function AlertRow({ a, sub }: { a: Alert; sub: string }) {
   return (
     <Link
       to={alertPath(a)}
-      className={`block rounded-[var(--radius-card)] p-4 border ${sos ? 'border-2 border-sos bg-sos-soft' : a.urgency === 'media' ? 'border-amber/30 bg-surface shadow-card' : 'border-line/70 bg-surface shadow-card'}`}
+      className={`block rounded-[var(--radius-card)] p-4 border ${sos ? 'border-2 border-sos bg-sos-soft' : a.urgency === 'media' ? 'border-amber/30 bg-surface' : 'border-line bg-surface'}`}
     >
       <div className="flex items-center justify-between gap-2">
         <UrgencyChip urgency={a.urgency} />
         <span className="text-sm text-ink-soft">{ago(a.createdAt)}</span>
       </div>
-      <p className={`mt-3 text-lg font-extrabold leading-snug ${sos ? 'text-sos-deep' : ''}`}>
+      <p className={`mt-3 text-lg font-semibold leading-snug ${sos ? 'text-sos-deep' : ''}`}>
         {sos ? copy.notif.alert.sos.title : copy.alertTitle[a.type]}
       </p>
       <p className="mt-1 text-sm font-semibold text-ink-soft flex items-center justify-between">

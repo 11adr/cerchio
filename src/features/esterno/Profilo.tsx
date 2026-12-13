@@ -17,7 +17,7 @@ export function HandoverList({ items, empty }: { items: Handover[]; empty: strin
   return (
     <ul className="flex flex-col gap-2">
       {items.map((h) => (
-        <li key={h.id} className={`rounded-[var(--radius-card)] p-4 ${h.kind === 'problema' ? 'bg-amber-soft border border-amber/20' : 'bg-surface border border-line/70 shadow-card'}`}>
+        <li key={h.id} className={`rounded-[var(--radius-card)] p-4 ${h.kind === 'problema' ? 'bg-amber-soft border border-amber/20' : 'bg-surface border border-line'}`}>
           <p className="flex items-center gap-2 text-sm font-bold text-ink-soft">
             {h.kind === 'problema' && <span className="inline-flex items-center gap-1 text-amber"><AlertTriangle className="size-4" aria-hidden="true" />{copy.esterno.handover.problemTag} ·</span>}
             <span className="first-letter:uppercase">{contactName(contacts, h.author)} · {dayLabel(h.at)}, {clock(h.at)}</span>
@@ -37,16 +37,13 @@ export function FamilyList() {
   const family = contacts.filter((c) => c.kind !== 'esterno')
   return (
     <section aria-labelledby="famiglia" className="flex flex-col gap-3">
-      <div>
-        <h2 id="famiglia" className="section-title mt-2">{t.title}</h2>
-        <p className="mt-1 text-sm text-ink-soft">{t.intro}</p>
-      </div>
-      <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
+      <h2 id="famiglia" className="section-title mt-2">{t.title}</h2>
+      <ul className="rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line">
         {family.map((c) => (
           <li key={c.id} className="flex items-center gap-3 p-4">
-            <span className="grid place-items-center size-11 rounded-full bg-accent-100 text-primary-strong font-black" aria-hidden="true">{c.name[0]}</span>
+            <span className="grid place-items-center size-11 rounded-full bg-accent-100 text-primary-strong font-semibold" aria-hidden="true">{c.name[0]}</span>
             <span className="flex-1 min-w-0">
-              <span className="block font-extrabold">{c.name}</span>
+              <span className="block font-semibold">{c.name}</span>
               <span className="block text-sm text-ink-soft">{c.relation}{c.note ? ` · ${c.note}` : ''}</span>
             </span>
             <button
@@ -82,22 +79,20 @@ export function Profilo() {
       <ScreenHeader title={copy.esterno.profile} back="/esterno" />
       <div className="px-5 pb-8 flex flex-col gap-4">
         <div className="flex items-center gap-4">
-          <span className="grid place-items-center size-16 rounded-full bg-amber-soft text-amber text-2xl font-black" aria-hidden="true">{me.name[0]}</span>
+          <span className="grid place-items-center size-16 rounded-full bg-accent-100 text-primary-strong text-2xl font-semibold" aria-hidden="true">{me.name[0]}</span>
           <div>
-            <p className="text-xl font-black">{me.name}</p>
+            <p className="text-xl font-semibold">{me.name}</p>
             <p className="text-ink-soft">{me.relation} · {me.phone}</p>
           </div>
         </div>
 
         <Card>
           <p className="text-sm font-bold text-ink-soft">{t.access}</p>
-          <p className="mt-1 text-xl font-black first-letter:uppercase">{me.accessUntil ? prettyDay(me.accessUntil) : '—'}</p>
-          <p className="mt-1 text-sm text-ink-soft">{t.accessHint}</p>
+          <p className="mt-1 text-xl font-semibold first-letter:uppercase">{me.accessUntil ? prettyDay(me.accessUntil) : '—'}</p>
         </Card>
 
         <Card>
           <p className="section-title">{t.availability}</p>
-          <p className="mt-1 text-sm text-ink-soft">{t.availabilityHint}</p>
           <div className="mt-3 grid grid-cols-7 gap-1.5">
             {weekDays.map((d) => {
               const on = av.includes(d)
@@ -117,7 +112,6 @@ export function Profilo() {
           </div>
         </Card>
 
-        <p className="px-1 text-sm text-ink-soft">{t.cannot}</p>
 
         <button type="button" onClick={() => setConfirm(true)} className="flex items-center justify-between min-h-14 rounded-[var(--radius-card)] bg-surface border border-line px-4 font-bold">
           {t.leave}

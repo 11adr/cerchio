@@ -18,17 +18,16 @@ export function LaMiaCerchia() {
     <main className="flex-1 flex flex-col">
       <ScreenHeader title={t.title} back="/anziano" />
       <div className="px-5 pb-8 flex flex-col gap-4">
-        <p className="text-lg text-ink-soft">{t.intro}</p>
         <ul className="flex flex-col gap-3">
           {ordered.map((c) => (
             <li key={c.id}>
               <Link
                 to={`/anziano/cerchia/${c.id}`}
-                className="flex items-center gap-4 rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card p-4 min-h-20 active:scale-[0.99] transition"
+                className="flex items-center gap-4 rounded-[var(--radius-card)] bg-surface border border-line p-4 min-h-20 active:scale-[0.99] transition"
               >
                 <Avatar c={c} />
                 <span className="flex-1 min-w-0">
-                  <span className="block text-xl font-extrabold leading-tight">{c.name}</span>
+                  <span className="block text-xl font-semibold leading-tight">{c.name}</span>
                   <span className="block text-ink-soft">{c.relation}</span>
                 </span>
                 <ChevronRight className="size-6 text-ink-soft" aria-hidden="true" />
@@ -36,7 +35,6 @@ export function LaMiaCerchia() {
             </li>
           ))}
         </ul>
-        <p className="px-1 text-ink-soft">{t.manage}</p>
       </div>
     </main>
   )
@@ -45,7 +43,7 @@ export function LaMiaCerchia() {
 function Avatar({ c, big }: { c: Contact; big?: boolean }) {
   const tint = c.kind === 'esterno' ? 'bg-amber-soft text-amber' : c.channel === 'sms' ? 'bg-surface-2 text-ink' : 'bg-accent-100 text-primary-strong'
   return (
-    <span className={`grid place-items-center rounded-full font-black shrink-0 ${tint} ${big ? 'size-24 text-4xl' : 'size-14 text-2xl'}`} aria-hidden="true">
+    <span className={`grid place-items-center rounded-full font-semibold shrink-0 ${tint} ${big ? 'size-24 text-4xl' : 'size-14 text-2xl'}`} aria-hidden="true">
       {c.name[0]}
     </span>
   )
@@ -68,7 +66,7 @@ export function SchedaContatto() {
       <div className="flex-1 px-6 pb-8 flex flex-col">
         <div className="flex flex-col items-center text-center gap-3 animate-rise">
           <Avatar c={c} big />
-          <h1 className="text-[2rem] leading-tight font-black">{c.name}</h1>
+          <h1 className="text-[2rem] leading-tight font-semibold">{c.name}</h1>
           <p className="text-lg text-ink-soft -mt-2">{c.relation}</p>
         </div>
         <Card tone="soft" className="mt-6 flex flex-col gap-2 text-lg">

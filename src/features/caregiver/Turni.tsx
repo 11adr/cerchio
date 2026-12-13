@@ -30,7 +30,7 @@ export function Turni() {
   if (!ext) {
     return (
       <div className="px-5 pb-8 flex flex-col gap-4">
-        <h1 className="text-2xl font-black">{t.title}</h1>
+        <h1 className="text-2xl font-semibold">{t.title}</h1>
         <Card tone="soft"><p className="font-semibold text-ink-soft">{t.noExternal}</p></Card>
       </div>
     )
@@ -45,15 +45,11 @@ export function Turni() {
     <>
     <ScreenHeader back="/caregiver/cerchia" />
     <div className="px-5 pb-8 flex flex-col gap-4">
-      <div>
-        <h1 className="text-2xl font-black">{copy.richieste.shifts(ext.name)}</h1>
-        <p className="mt-1 text-ink-soft">{t.intro(ext.name)}</p>
-      </div>
+      <h1 className="text-2xl font-semibold">{copy.richieste.shifts(ext.name)}</h1>
 
       {late && (
         <Card tone="amber" className="animate-rise">
-          <p className="flex items-center gap-2 font-extrabold"><Clock className="size-5 text-amber" aria-hidden="true" />{t.lateCard(ext.name, prettyTime(late.start))}</p>
-          <p className="mt-1 text-sm text-ink-soft">{t.lateCardSub}</p>
+          <p className="flex items-center gap-2 font-semibold"><Clock className="size-5 text-amber" aria-hidden="true" />{t.lateCard(ext.name, prettyTime(late.start))}</p>
           <Button variant="secondary" size="md" className="mt-3" icon={<Phone className="size-5" aria-hidden="true" />} onClick={() => startCall(undefined, { to: ext.id })}>
             {t.callExt(ext.name)}
           </Button>
@@ -63,7 +59,7 @@ export function Turni() {
       {[...weeks.entries()].map(([w, list]) => (
         <section key={w} className="flex flex-col gap-2">
           <h2 className="section-title">{t.week(w)}</h2>
-          <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
+          <ul className="rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line">
             {list.map((s) => {
               const isToday = s.date === todayKey()
               const status =

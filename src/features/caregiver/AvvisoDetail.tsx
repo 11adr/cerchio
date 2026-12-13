@@ -42,8 +42,7 @@ function Detail({ a, me, base }: { a: Alert; me: string; base: string }) {
       <div className="px-5 flex flex-col gap-4">
         <div>
           <UrgencyChip urgency={a.urgency} />
-          <h1 className="mt-3 text-[1.6rem] leading-tight font-black">{title}</h1>
-          {a.type === 'farmaco' && <p className="mt-1 text-ink-soft">{copy.medAlertSub}</p>}
+          <h1 className="mt-3 text-[1.6rem] leading-tight font-semibold">{title}</h1>
         </div>
 
         {a.escalates && <ChainStatus a={a} />}
@@ -52,34 +51,27 @@ function Detail({ a, me, base }: { a: Alert; me: string; base: string }) {
         {a.status === 'chiuso' ? (
           <Card tone="sage" className="flex gap-3 items-start">
             <Check className="size-6 text-sage-ink shrink-0 mt-0.5" strokeWidth={3} aria-hidden="true" />
-            <div>
-              <p className="font-extrabold">{t.closed(contactName(contacts, a.closedBy), clock(a.closedAt!))}</p>
-              <p className="text-sage-ink text-sm mt-0.5">{t.closedSub}</p>
-            </div>
+            <p className="font-semibold">{t.closed(contactName(contacts, a.closedBy), clock(a.closedAt!))}</p>
           </Card>
         ) : (
           <>
-            <div>
-              <Button size="lg" block icon={<Phone className="size-6" aria-hidden="true" />} onClick={() => startCall(a.id, { from: me })}>
-                {ext ? copy.esterno.callElder : t.call}
-              </Button>
-              <p className="mt-2 px-2 text-sm text-ink-soft text-center">{t.callHint}</p>
-            </div>
+            <Button size="lg" block icon={<Phone className="size-6" aria-hidden="true" />} onClick={() => startCall(a.id, { from: me })}>
+              {ext ? copy.esterno.callElder : t.call}
+            </Button>
 
             {a.exhausted && a.status === 'attivo' && (
-              <Card tone="amber">
-                <p className="font-extrabold">{t.exhausted}</p>
-                <p className="mt-1 text-sm text-ink-soft">{t.exhaustedSub}</p>
+              <Card tone="amber" className="!py-3">
+                <p className="font-semibold">{t.exhausted}</p>
               </Card>
             )}
 
             {a.status === 'preso-in-carico' ? (
               <Card tone="primary">
-                <p className="text-lg font-extrabold">
+                <p className="text-lg font-semibold">
                   {a.takenBy === me ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}
                 </p>
-                {a.takenBy === me && (
-                  <p className="mt-1 text-ink-soft">{ext ? (a.arrivedAt ? copy.esterno.hereDone(clock(a.arrivedAt)) : copy.esterno.takenMeSub) : t.takenMeSub}</p>
+                {a.takenBy === me && ext && a.arrivedAt && (
+                  <p className="mt-1 text-ink-soft">{copy.esterno.hereDone(clock(a.arrivedAt))}</p>
                 )}
                 {a.takenBy === me && ext && !a.arrivedAt && (
                   <Button size="lg" block className="mt-4" icon={<Footprints className="size-6" aria-hidden="true" />} onClick={() => arrive(a.id, me)}>
@@ -94,16 +86,15 @@ function Detail({ a, me, base }: { a: Alert; me: string; base: string }) {
                 </Button>
               </Card>
             ) : (
-              <section aria-labelledby="esiti">
-                <h2 id="esiti" className="section-title mb-2">{t.outcomes}</h2>
+              <section aria-label={t.outcomes}>
                 <div className="flex flex-col gap-2">
-                  <Outcome icon={Check} label={t.ok} hint={t.okHint} tone="sage" onClick={() => closeAlert(a.id, me)} />
+                  <Outcome icon={Check} label={t.ok} tone="sage" onClick={() => closeAlert(a.id, me)} />
                   {a.type !== 'farmaco' && (
-                    <Outcome icon={Footprints} label={t.go} hint={t.goHint} tone="primary" onClick={() => takeAlert(a.id, me)} />
+                    <Outcome icon={Footprints} label={t.go} tone="primary" onClick={() => takeAlert(a.id, me)} />
                   )}
                   {a.escalates && (
                     next ? (
-                      <Outcome icon={ArrowRight} label={t.next(next.name)} hint={t.nextHint} tone="plain" onClick={() => advanceChain(a.id, 'manual')} />
+                      <Outcome icon={ArrowRight} label={t.next(next.name)} tone="plain" onClick={() => advanceChain(a.id, 'manual')} />
                     ) : (
                       <p className="text-sm text-ink-soft px-2">{t.nextNone}</p>
                     )
@@ -116,7 +107,7 @@ function Detail({ a, me, base }: { a: Alert; me: string; base: string }) {
 
 
         {/* Catena completa e registro: servono, ma non devono spingere giù gli esiti */}
-        <details className="group rounded-[var(--radius-card)] border border-line bg-surface shadow-card">
+        <details className="group rounded-[var(--radius-card)] border border-line bg-surface">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold [&::-webkit-details-marker]:hidden">
             {t.details}
             <ChevronDown className="size-5 text-ink-soft transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -159,15 +150,15 @@ function Signal({ icon: Icon, label, children }: { icon: LucideIcon; label: stri
       </span>
       <div className="min-w-0">
         <dt className="text-sm text-ink-soft leading-tight">{label}</dt>
-        <dd className="font-extrabold text-lg leading-tight">{children}</dd>
+        <dd className="font-semibold text-lg leading-tight">{children}</dd>
       </div>
     </div>
   )
 }
 
 function Outcome({
-  icon: Icon, label, hint, tone, onClick,
-}: { icon: LucideIcon; label: string; hint: string; tone: 'sage' | 'primary' | 'plain'; onClick: () => void }) {
+  icon: Icon, label, tone, onClick,
+}: { icon: LucideIcon; label: string; tone: 'sage' | 'primary' | 'plain'; onClick: () => void }) {
   const styles = {
     sage: 'bg-sage-soft hover:bg-[oklch(0.92_0.04_155)] [&_.i]:bg-sage [&_.i]:text-white',
     primary: 'bg-accent-50 border border-accent-100 hover:bg-accent-100 [&_.i]:bg-primary [&_.i]:text-white',
@@ -178,10 +169,7 @@ function Outcome({
       <span className="i grid place-items-center size-10 rounded-full shrink-0">
         <Icon className="size-5" strokeWidth={2.5} aria-hidden="true" />
       </span>
-      <span className="flex-1">
-        <span className="block text-lg font-extrabold leading-tight">{label}</span>
-        <span className="block text-sm text-ink-soft">{hint}</span>
-      </span>
+      <span className="flex-1 text-lg font-semibold leading-tight">{label}</span>
     </button>
   )
 }
@@ -235,7 +223,7 @@ function Chain({ a, me }: { a: Alert; me: string }) {
           const now = i === a.chainIndex && a.status === 'attivo' && !a.exhausted
           return (
             <li key={id} className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${now ? 'bg-primary-soft' : isTaker ? 'bg-sage-soft' : ''}`}>
-              <span className={`grid place-items-center size-8 rounded-full text-sm font-black ${i <= a.chainIndex ? 'bg-primary text-white' : 'bg-surface-2 text-ink-soft'}`}>{i + 1}</span>
+              <span className={`grid place-items-center size-8 rounded-full text-sm font-semibold ${i <= a.chainIndex ? 'bg-primary text-white' : 'bg-surface-2 text-ink-soft'}`}>{i + 1}</span>
               <span className="flex-1 font-bold">
                 {c.name}{c.id === me && <span className="font-semibold text-ink-soft"> ({copy.common.you})</span>}
                 <span className="block text-xs font-semibold text-ink-soft">{c.relation}{c.channel === 'sms' ? ' · SMS' : ''}</span>

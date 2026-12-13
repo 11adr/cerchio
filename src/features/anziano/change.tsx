@@ -54,8 +54,7 @@ export function Review({
     <main className="flex-1 flex flex-col">
       <ScreenHeader title={title} back={undefined} />
       <div className="flex-1 flex flex-col px-5 pb-8">
-        <h1 className="text-[1.8rem] leading-tight font-black">{t.reviewTitle}</h1>
-        <p className="mt-1 text-ink-soft">{mode === 'autonoma' ? t.reviewSubAuto : t.reviewSubAssist(primary)}</p>
+        <h1 className="text-[1.8rem] leading-tight font-semibold">{t.reviewTitle}</h1>
         <Card tone="soft" className="mt-5">
           <ul className="flex flex-col gap-3">
             {summary.map((line) => (
@@ -108,10 +107,9 @@ export function Done({ reqId, backTo }: { reqId: string; backTo: string }) {
         <span className={`grid place-items-center size-20 rounded-full text-white ${cancelled ? 'bg-ink-soft' : asked ? 'bg-primary' : 'bg-sage'}`}>
           {cancelled ? <Undo2 className="size-9" aria-hidden="true" /> : asked ? <Send className="size-9" aria-hidden="true" /> : <Check className="size-10" strokeWidth={3} aria-hidden="true" />}
         </span>
-        <h1 className="text-[1.9rem] leading-tight font-black">
+        <h1 className="text-[1.9rem] leading-tight font-semibold">
           {cancelled ? (initial === 'applicata' ? t.undone : t.withdrawn) : asked ? t.askedTitle(primary) : t.doneTitle}
         </h1>
-        {asked && <p className="text-lg text-ink-soft">{t.askedSub}</p>}
         <ul className="flex flex-col gap-2">
           {req.summary.map((line) => (
             <li key={line} className={`text-lg font-semibold ${cancelled ? 'line-through text-ink-soft' : ''}`}>{line}</li>
@@ -136,9 +134,9 @@ export function ModeNote() {
   const primary = usePrimaryName()
   if (mode === 'autonoma') return null
   return (
-    <Card tone="primary" className="flex gap-3 items-start">
-      <Lock className="size-5 text-primary-strong shrink-0 mt-1" aria-hidden="true" />
-      <p className="font-semibold leading-snug">{copy.mode.assistitaInfo(primary)}</p>
+    <Card tone="primary" className="flex gap-3 items-center !py-3">
+      <Lock className="size-5 text-primary-strong shrink-0" aria-hidden="true" />
+      <p className="font-semibold leading-snug">{copy.mode.lockHint(primary)}</p>
     </Card>
   )
 }

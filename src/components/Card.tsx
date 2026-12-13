@@ -3,7 +3,7 @@ import type { HTMLAttributes, ReactNode } from 'react'
 type Tone = 'plain' | 'soft' | 'sage' | 'primary' | 'amber'
 
 const tones: Record<Tone, string> = {
-  plain: 'bg-surface border border-line/70 shadow-card',
+  plain: 'bg-surface border border-line',
   soft: 'bg-surface-2',
   sage: 'bg-sage-soft border border-sage/10',
   primary: 'bg-accent-50 border border-accent-100',

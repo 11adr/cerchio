@@ -43,26 +43,18 @@ export function CallOverlay() {
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-ink text-white animate-fade" role="dialog" aria-modal="true" aria-label={copy.call.calling(other)}>
-      <p className="pt-[max(1rem,env(safe-area-inset-top))] text-center text-xs font-bold uppercase tracking-widest text-white/50">
-        {elderSide ? copy.call.elderSide : toElder ? copy.call.simulated : copy.call.outgoing}
-      </p>
-      <div className="flex-1 flex flex-col items-center justify-center gap-5 px-8 text-center">
+      <div className="pt-[max(1rem,env(safe-area-inset-top))] flex-1 flex flex-col items-center justify-center gap-5 px-8 text-center">
         <div className="relative grid place-items-center">
           {!answered && <span className="absolute size-36 rounded-full bg-white/10 animate-pulse-soft" />}
-          <span className="relative grid place-items-center size-28 rounded-full bg-accent-200 text-accent-900 text-5xl font-black">
+          <span className="relative grid place-items-center size-28 rounded-full bg-accent-200 text-accent-900 text-5xl font-semibold">
             {other[0]}
           </span>
         </div>
         <div>
-          <p className="text-3xl font-extrabold">{other}</p>
+          <p className="text-3xl font-semibold">{other}</p>
           <p className="text-white/70 mt-1" aria-live="polite">{status}</p>
           {answered && <p className="text-4xl font-bold tabular-nums mt-3">{timer}</p>}
         </div>
-        {answered && auto && (
-          <p className="text-white/80 text-base leading-relaxed max-w-72 rounded-2xl bg-white/10 p-4 animate-rise">
-            {elderSide ? copy.call.elderAuto : copy.call.autoExplain}
-          </p>
-        )}
       </div>
       <div className="flex items-center justify-center gap-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
         <span className="flex flex-col items-center gap-2 text-sm text-white/70">

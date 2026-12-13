@@ -317,9 +317,12 @@ I flussi da curare di più, perché raccontano questa differenza:
 
 ## 13. Decisioni prese durante lo sviluppo
 
-- **Colori:** identità **moderna e pulita**: bianco freddo con accento blu **`#2A49A6`** (= `oklch(0.439 0.154 266)`). Tutte le sfumature (scala `accent-50…950`, neutri, linee, ombre) sono ricavate in **OKLCH** dalla stessa tinta 266, variando solo luminosità e croma. Sostituisce il rosso morbido usato all'inizio. Salvia per la conferma, ambra per l'urgenza media, rosso SOS (`oklch(0.53 0.21 25)`) solo nelle schermate SOS e nell'urgenza «alta». Tutti i token sono in `src/index.css`; i contrasti testo/sfondo sono verificati AA.
+- **Colori (prima della brand identity):** bianco freddo con accento blu **`#2A49A6`** (= `oklch(0.439 0.154 266)`). Tutte le sfumature (scala `accent-50…950`, neutri, linee, ombre) sono ricavate in **OKLCH** dalla stessa tinta 266, variando solo luminosità e croma. Sostituisce il rosso morbido usato all'inizio. Salvia per la conferma, ambra per l'urgenza media, rosso SOS (`oklch(0.53 0.21 25)`) solo nelle schermate SOS e nell'urgenza «alta». Tutti i token sono in `src/index.css`; i contrasti testo/sfondo sono verificati AA.
 - **UI (riferimenti Mobbin):** card bianche con bordo sottile e ombra leggera, titoli di sezione in frase normale, impostazioni raggruppate in un'unica lista con divisori, tab bar a pillola sospesa, settimana dei buongiorno a pallini in «Oggi» del caregiver.
-- **Font:** Nunito incluso nel progetto con `@fontsource-variable/nunito`, non caricato da Google Fonts, così l'app non fa chiamate di rete.
+- **Brand identity (dic. 2026):** riferimento in `docs/brand/brand-identity.md`. Segno a mano (punto + tre anelli) in `src/components/Logo.tsx` (tracciato in `segno.ts`); nell'SOS resta solo il punto (`<Logo dot />`). Wordmark minuscolo in Urbanist 600, tracking −0.04em (classe `.wordmark`).
+- **Font:** Urbanist per marchio e titoli (`h1`, `h2`, `.section-title`), Atkinson Hyperlegible Next per i testi. Inclusi con `@fontsource-variable`, niente Google Fonts, così l'app non fa chiamate di rete.
+- **Colori brand:** cobalto `#2A49A6`, fondo `#F8FAFD`, superficie `#EEF2F7`, inchiostro `#141A24`, grigio `#5A6476`, linee `#DCE2EA`, SOS `#D7261E`. Ombre quasi piatte.
+- **Testi essenziali (dic. 2026):** niente frasette di spiegazione, sottotitoli, eyebrow o testo di riempimento. Ogni schermata ha titolo, dati e azioni. Le voci di «Cosa condivido» e delle impostazioni sono solo etichetta + interruttore. Questa regola vale più della §5 «Se lo attivi, la cerchia vedrà…».
 - **Store:** Zustand con `persist` su `localStorage` (chiave `cerchio-demo-v3`).
 - **Un dispositivo:** lo stato è condiviso tra ruoli sullo stesso browser; due telefoni diversi non si sincronizzano (nessun backend).
 - **Cambio ruolo:** dal pannello demo, sempre raggiungibile (a fianco della cornice su desktop, icona discreta in alto a destra su telefono).

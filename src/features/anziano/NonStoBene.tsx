@@ -23,7 +23,7 @@ export function NonStoBene() {
       <div className="flex-1 flex flex-col px-6 pb-8">
         <div className="flex-1 flex flex-col justify-center">
           <p className="text-xl text-ink-soft font-semibold">{t.title}</p>
-          <h1 className="mt-2 text-[2rem] leading-tight font-black">{t.question}</h1>
+          <h1 className="mt-2 text-[2rem] leading-tight font-semibold">{t.question}</h1>
         </div>
         <div className="flex flex-col gap-3">
           <Button size="xl" block icon={<Phone className="size-7" aria-hidden="true" />} onClick={() => answer(true)}>

@@ -29,10 +29,9 @@ export function Assistito() {
 
   return (
     <div className="px-5 pb-8 flex flex-col gap-4">
-      <h1 className="text-2xl font-black">{t.tabs.assistito}</h1>
+      <h1 className="text-2xl font-semibold">{t.tabs.assistito}</h1>
 
-      <section aria-labelledby="stato-oggi" className="flex flex-col gap-3">
-        <h2 id="stato-oggi" className="section-title">{t.statusTitle}</h2>
+      <section aria-label={t.statusTitle} className="flex flex-col gap-3">
         {!onShift ? (
           <Card tone="soft" className="flex gap-3 items-start">
             <Clock className="size-5 text-ink-soft shrink-0 mt-0.5" aria-hidden="true" />
@@ -61,7 +60,7 @@ export function Assistito() {
                 </Card>
                 <Card>
                   <p className="flex items-center gap-2 text-sm font-bold text-ink-soft"><BatteryMedium className="size-4.5" aria-hidden="true" />{st.batteryTitle}</p>
-                  <p className="mt-2 text-2xl font-black">{phone.battery}%</p>
+                  <p className="mt-2 text-2xl font-semibold">{phone.battery}%</p>
                 </Card>
               </div>
             )}
@@ -92,21 +91,20 @@ export function Assistito() {
                 </ul>
               </Card>
             )}
-            <p className="px-1 text-sm text-ink-soft">{t.sharedNote}</p>
           </>
         )}
       </section>
 
       <section aria-labelledby="istruzioni" className="flex flex-col gap-3">
         <h2 id="istruzioni" className="section-title mt-2">{t.instructions}</h2>
-        <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
+        <ul className="rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line">
           {houseNotes.map((n, i) => {
             const Icon = noteIcons[i] ?? KeyRound
             return (
               <li key={n.title} className="flex gap-3 p-4">
-                <span className="grid place-items-center size-10 rounded-xl bg-accent-50 text-primary shrink-0"><Icon className="size-5" aria-hidden="true" /></span>
+                <Icon className="size-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="font-extrabold">{n.title}</p>
+                  <p className="font-semibold">{n.title}</p>
                   <p className="text-ink-soft leading-snug">{n.text}</p>
                 </div>
               </li>

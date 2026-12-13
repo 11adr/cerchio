@@ -19,7 +19,7 @@ export function Diario() {
     <>
     <ScreenHeader back="/caregiver" />
     <div className="px-5 pb-8 flex flex-col gap-4">
-      <h1 className="text-2xl font-black">{t.title}</h1>
+      <h1 className="text-2xl font-semibold">{t.title}</h1>
       <Segmented<Tab>
         label={t.title}
         value={tab}
@@ -38,7 +38,7 @@ export function Diario() {
   )
 }
 
-const listCls = 'rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line'
+const listCls = 'rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line'
 
 function Checkins() {
   const checkins = useStore((s) => s.checkins)
@@ -115,7 +115,7 @@ function Actions() {
             {head && <h3 className="mt-3 mb-1.5 px-1 text-sm font-bold text-ink-soft first-letter:uppercase">{day}</h3>}
             <div className="flex gap-3 px-1 py-2">
               <span className="text-sm text-ink-soft tabular-nums w-11 shrink-0 pt-0.5">{clock(e.at)}</span>
-              <span className="leading-snug"><span className="font-extrabold">{e.who}</span> <span className="text-ink">{e.text}</span></span>
+              <span className="leading-snug"><span className="font-semibold">{e.who}</span> <span className="text-ink">{e.text}</span></span>
             </div>
           </li>
         )

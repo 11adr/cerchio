@@ -27,15 +27,15 @@ export function Risposta() {
   const me = contactName(contacts, ME)
 
   let body: ReactNode
-  if (!a) body = <Message icon={Home} title={t.expired} sub={t.expiredSub} />
+  if (!a) body = <Message icon={Home} title={t.expired} />
   else if (a.status === 'chiuso')
     body = a.closedBy === ME
-      ? <Message icon={Check} tone="sage" title={t.doneTitle(me)} sub={t.doneSub} />
-      : <Message icon={Check} tone="sage" title={t.closedTitle} sub={t.closedSub} />
+      ? <Message icon={Check} tone="sage" title={t.doneTitle(me)} />
+      : <Message icon={Check} tone="sage" title={t.closedTitle} />
   else if (a.status === 'preso-in-carico' && a.takenBy !== ME)
-    body = <Message icon={Check} tone="sage" title={t.otherTook(contactName(contacts, a.takenBy))} sub={t.otherTookSub} />
+    body = <Message icon={Check} tone="sage" title={t.otherTook(contactName(contacts, a.takenBy))} />
   else if (a.status === 'preso-in-carico') body = a.arrivedAt ? <Here a={a} /> : <Going a={a} />
-  else if (a.declinedBy?.includes(ME)) body = <Message icon={Check} title={t.declined} sub={t.declinedSub} />
+  else if (a.declinedBy?.includes(ME)) body = <Message icon={Check} title={t.declined} />
   else body = <Ask a={a} />
 
   const sos = a?.type === 'sos' && a.status !== 'chiuso'
@@ -43,11 +43,10 @@ export function Risposta() {
   return (
     <main className={`flex-1 flex flex-col ${sos ? 'bg-sos text-white' : 'bg-bg'}`}>
       <header className="flex items-center gap-2 px-5 pr-12 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
-        {sos ? <span className="size-7 rounded-full border-[5px] border-white" aria-hidden="true" /> : <Logo size={30} />}
-        <span className="font-black text-lg">Cerchio</span>
+        <Logo size={28} dot={sos} className={sos ? 'text-white' : 'text-primary'} />
+        <span className="wordmark text-xl">cerchio</span>
       </header>
       <div className="flex-1 flex flex-col px-5 pb-6">{body}</div>
-      <p className={`px-6 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-xs ${sos ? 'text-white/70' : 'text-ink-soft'}`}>{t.footer}</p>
     </main>
   )
 }
@@ -60,24 +59,21 @@ function Ask({ a }: { a: Alert }) {
   const decline = useStore((s) => s.decline)
   const t = copy.risposta
   const sos = a.type === 'sos'
-  const tried = a.chain.slice(0, a.chain.indexOf(ME)).map((id) => contactName(contacts, id))
 
   return (
     <>
       <div className="flex-1 flex flex-col gap-4 pt-4">
         {sos ? (
           <>
-            <h1 className="text-[2.4rem] leading-none font-black">{t.sosTitle}</h1>
+            <h1 className="text-[2.4rem] leading-none font-semibold">{t.sosTitle}</h1>
             <p className="text-2xl font-bold">{t.sosAsk}</p>
-            <p className="text-lg text-white/90">{t.whySos}</p>
           </>
         ) : (
           <>
             <p className="text-lg text-ink-soft font-semibold">{t.hello(contactName(contacts, ME))}</p>
-            <h1 className="text-[1.8rem] leading-tight font-black">{t.titles[a.type] ?? copy.alertTitle[a.type]}</h1>
+            <h1 className="text-[1.8rem] leading-tight font-semibold">{t.titles[a.type] ?? copy.alertTitle[a.type]}</h1>
             <div><UrgencyChip urgency={a.urgency} /></div>
             <p className="text-xl font-bold">{t.ask}</p>
-            <p className="text-ink-soft">{t.why}</p>
           </>
         )}
 
@@ -86,7 +82,6 @@ function Ask({ a }: { a: Alert }) {
             <Row icon={MapPin} label={t.address}>{elder.address}</Row>
             {!sos && <Row icon={Smartphone} label={t.phone}>{t.phoneStill(duration(phone.lastMovedAt))}</Row>}
           </dl>
-          {!sos && tried.length > 0 && <p className="mt-3 text-sm text-ink-soft">{t.tried(tried.join(' e '))}</p>}
         </Card>
       </div>
 
@@ -125,14 +120,14 @@ function Going({ a }: { a: Alert }) {
   return (
     <>
       <div className="flex-1 flex flex-col gap-4 pt-4">
-        <h1 className="text-[1.8rem] leading-tight font-black">{t.goingTitle(contactName(contacts, ME))}</h1>
+        <h1 className="text-[1.8rem] leading-tight font-semibold">{t.goingTitle(contactName(contacts, ME))}</h1>
         <p className="text-lg">{t.goingSub(primary)}</p>
         <Card tone={a.type === 'sos' ? 'plain' : 'soft'} className={a.type === 'sos' ? 'text-ink' : ''}>
           <h2 className="section-title">{t.todo}</h2>
           <ol className="mt-3 flex flex-col gap-3">
             {t.steps.map((step, i) => (
               <li key={i} className="flex gap-3">
-                <span className="grid place-items-center size-8 shrink-0 rounded-full bg-primary-soft text-primary-strong font-black text-sm">
+                <span className="grid place-items-center size-8 shrink-0 rounded-full bg-primary-soft text-primary-strong font-semibold text-sm">
                   {i === 0 ? <KeyRound className="size-4" aria-hidden="true" /> : i + 1}
                 </span>
                 <span className="font-semibold leading-snug pt-1">{step}</span>
@@ -169,7 +164,7 @@ function Here({ a }: { a: Alert }) {
     return (
       <>
         <div className="flex-1 flex flex-col justify-center gap-3">
-          <h1 className="text-[2.2rem] leading-tight font-black">{t.helpTitle}</h1>
+          <h1 className="text-[2.2rem] leading-tight font-semibold">{t.helpTitle}</h1>
           <p className="text-lg">{t.helpSub(primary)}</p>
         </div>
         <div className="flex flex-col gap-3 pt-6">
@@ -188,7 +183,7 @@ function Here({ a }: { a: Alert }) {
   return (
     <>
       <div className="flex-1 flex flex-col justify-center gap-3">
-        <h1 className="text-[2.2rem] leading-tight font-black">{t.hereTitle}</h1>
+        <h1 className="text-[2.2rem] leading-tight font-semibold">{t.hereTitle}</h1>
         <p className="text-xl">{t.hereSub}</p>
       </div>
       <div className="flex flex-col gap-3 pt-6">
@@ -203,14 +198,13 @@ function Here({ a }: { a: Alert }) {
   )
 }
 
-function Message({ icon: Icon, title, sub, tone = 'soft' }: { icon: typeof Check; title: string; sub: string; tone?: 'soft' | 'sage' }) {
+function Message({ icon: Icon, title, tone = 'soft' }: { icon: typeof Check; title: string; tone?: 'soft' | 'sage' }) {
   return (
     <div className="flex-1 flex flex-col justify-center gap-3 pb-16" role="status">
       <span className={`grid place-items-center size-16 rounded-full mb-2 ${tone === 'sage' ? 'bg-sage text-white' : 'bg-primary-soft text-primary'}`}>
         <Icon className="size-8" strokeWidth={2.5} aria-hidden="true" />
       </span>
-      <h1 className="text-[1.9rem] leading-tight font-black">{title}</h1>
-      <p className="text-lg text-ink-soft">{sub}</p>
+      <h1 className="text-[1.9rem] leading-tight font-semibold">{title}</h1>
     </div>
   )
 }
@@ -218,12 +212,10 @@ function Message({ icon: Icon, title, sub, tone = 'soft' }: { icon: typeof Check
 function Row({ icon: Icon, label, children }: { icon: typeof Check; label: string; children: ReactNode }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="grid place-items-center size-10 rounded-full bg-surface text-primary shrink-0 border border-line">
-        <Icon className="size-5" aria-hidden="true" />
-      </span>
+      <Icon className="size-5 text-primary shrink-0" aria-hidden="true" />
       <div>
         <dt className="text-sm text-ink-soft leading-tight">{label}</dt>
-        <dd className="font-extrabold text-lg leading-tight">{children}</dd>
+        <dd className="font-semibold text-lg leading-tight">{children}</dd>
       </div>
     </div>
   )
@@ -234,7 +226,7 @@ function SimCall({ who, onClose }: { who: string; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-6 animate-fade" role="dialog" aria-modal="true" aria-labelledby="simcall">
       <div className="rounded-[var(--radius-card)] bg-white text-ink p-6">
-        <h2 id="simcall" className="text-xl font-black">{t.simCallTitle}</h2>
+        <h2 id="simcall" className="text-xl font-semibold">{t.simCallTitle}</h2>
         <p className="mt-2 text-ink-soft">{t.simCallBody(who)}</p>
         <Button variant="secondary" size="md" block className="mt-5" onClick={onClose}>{copy.common.close}</Button>
       </div>

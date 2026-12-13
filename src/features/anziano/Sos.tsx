@@ -37,8 +37,7 @@ export function Sos() {
         <ScreenHeader back="/anziano" title={t.title} />
         <div className="flex-1 flex flex-col items-center justify-center gap-8 px-6 pb-10 text-center">
           <div>
-            <p className="text-2xl font-black">{t.instruction}</p>
-            <p className="mt-2 text-ink-soft text-lg">{t.explain}</p>
+            <p className="text-2xl font-semibold">{t.instruction}</p>
           </div>
           <HoldButton label={t.hold} holdingLabel={t.holding} onComplete={() => createAlert('sos')} />
         </div>
@@ -54,7 +53,7 @@ export function Sos() {
       <ScreenHeader back="/anziano" tone="sos" />
       <div className="flex-1 flex flex-col px-6 pb-8">
         <div className="flex-1 flex flex-col justify-center gap-4" role="status" aria-live="assertive">
-          <h1 className="text-[2.6rem] leading-none font-black">{taken ? t.coming : t.sent}</h1>
+          <h1 className="text-[2.6rem] leading-none font-semibold">{taken ? t.coming : t.sent}</h1>
           <p className="text-2xl font-bold">
             {taken ? t.comingWho(contactName(contacts, sos.takenBy)) : t.notifying(notifying)}
           </p>

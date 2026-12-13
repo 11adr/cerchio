@@ -32,11 +32,10 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
         </div>
       </div>
       <aside className="hidden lg:block w-80 max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-[2rem] bg-bg p-6 shadow-pop">
-        <div className="flex items-center gap-3 mb-1">
-          <Logo size={32} />
-          <h2 className="text-lg font-extrabold">{copy.demo.title}</h2>
+        <div className="flex items-center gap-3 mb-5">
+          <Logo size={28} />
+          <h2 className="text-lg font-semibold">{copy.demo.title}</h2>
         </div>
-        <p className="text-sm text-ink-soft mb-5">{copy.demo.subtitle}</p>
         <DemoPanelContent />
       </aside>
     </div>

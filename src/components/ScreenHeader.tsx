@@ -30,7 +30,7 @@ export function ScreenHeader({
       ) : (
         <span className="w-2" />
       )}
-      {title && <h1 className="text-xl font-extrabold flex-1 truncate">{title}</h1>}
+      {title && <h1 className="text-xl font-semibold flex-1 truncate">{title}</h1>}
       {!title && <span className="flex-1" />}
       {right}
     </header>

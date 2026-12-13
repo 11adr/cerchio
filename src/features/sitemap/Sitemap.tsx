@@ -5,7 +5,7 @@ import { Logo } from '../../components/Logo'
 import { withBase } from '../../lib/base'
 import { flows, whoLabel, type Who } from './data'
 import { exportSvg, UserFlow } from './UserFlow'
-import { roles, tree } from './userflow'
+import { roles, tree } from './flowTree'
 
 /** Colori per persona: gli stessi della scelta del ruolo. */
 export const tone: Record<Who, { dot: string; chip: string }> = {
@@ -69,7 +69,7 @@ export function Sitemap() {
           <div className="flex items-center gap-3">
             <Logo size={40} />
             <div>
-              <h1 className="text-2xl font-black leading-tight">User flow</h1>
+              <h1 className="text-2xl font-semibold leading-tight">User flow</h1>
               <p className="text-ink-soft">Cerchio · come ci si muove nell’app, ruolo per ruolo</p>
             </div>
           </div>
@@ -99,21 +99,21 @@ export function Sitemap() {
 
         <Legend />
 
-        <section className="mt-4 overflow-x-auto rounded-[var(--radius-card)] border border-line/70 bg-surface shadow-card print:overflow-visible print:shadow-none bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:18px_18px]">
+        <section className="mt-4 overflow-x-auto rounded-[var(--radius-card)] border border-line bg-surface print:overflow-visible print:shadow-none bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:18px_18px]">
           <div className="w-max p-2">
             <UserFlow root={root} svgId={SVG_ID} />
           </div>
         </section>
         <p className="mt-2 text-sm text-ink-soft print:hidden">Tocca un nodo con la rotta per aprire la schermata. Su schermi stretti il diagramma scorre di lato.</p>
 
-        <h2 id="flussi" className="mt-12 text-xl font-black break-before-page">Flussi chiave, passo per passo</h2>
+        <h2 id="flussi" className="mt-12 text-xl font-semibold break-before-page">Flussi chiave, passo per passo</h2>
         <p className="mt-1 text-ink-soft">I primi tre raccontano la differenza di Cerchio (brief, §12).</p>
         <ol className="mt-4 grid gap-4 lg:grid-cols-2">
           {flows.map((f, i) => (
             <li key={f.id} className="rounded-[var(--radius-card)] border border-line/70 bg-surface p-5 shadow-card break-inside-avoid print:shadow-none">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-sm font-black text-ink-soft tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="text-lg font-black">{f.title}</h3>
+                <span className="text-sm font-semibold text-ink-soft tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="text-lg font-semibold">{f.title}</h3>
                 {f.key && <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">Chiave</span>}
               </div>
               <p className="mt-1 text-ink-soft">{f.why}</p>
@@ -157,7 +157,7 @@ function Legend() {
 function Step({ who, label, path }: { who: Who; label: string; path?: string }) {
   const body = (
     <>
-      <span className="text-[10px] font-black uppercase tracking-wider opacity-70">{whoLabel[who]}</span>
+      <span className="text-[10px] font-semibold uppercase tracking-wider opacity-70">{whoLabel[who]}</span>
       <span className="font-bold leading-tight">{label}</span>
     </>
   )

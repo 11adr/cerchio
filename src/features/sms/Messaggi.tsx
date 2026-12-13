@@ -21,12 +21,10 @@ export function Messaggi() {
           <ChevronLeft className="size-7" />
         </Link>
         <div className="flex-1 flex flex-col items-center -ml-11">
-          <span className="grid place-items-center size-9 rounded-full bg-surface-2 text-ink-soft font-black text-sm" aria-hidden="true">C</span>
+          <span className="grid place-items-center size-9 rounded-full bg-surface-2 text-ink-soft font-semibold text-sm" aria-hidden="true">C</span>
           <span className="text-xs font-semibold mt-0.5">{t.thread}</span>
         </div>
       </header>
-
-      <p className="mx-6 mt-4 text-center text-xs text-ink-soft leading-relaxed">{t.note}</p>
 
       <ol className="flex-1 flex flex-col gap-2 px-3 py-4" aria-label={t.title}>
         {thread.length === 0 && <li className="m-auto text-center text-ink-soft px-8">{t.empty}</li>}

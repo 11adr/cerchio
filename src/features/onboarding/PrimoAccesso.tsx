@@ -50,12 +50,11 @@ export function PrimoAccesso() {
 
   if (step === STEPS) {
     return (
-      <main className="flex-1 flex flex-col px-6 pb-8 pt-[max(2.5rem,env(safe-area-inset-top))] bg-gradient-to-b from-accent-50 to-bg">
+      <main className="flex-1 flex flex-col px-6 pb-8 pt-[max(2.5rem,env(safe-area-inset-top))] bg-bg">
         <div className="flex-1 flex flex-col justify-center gap-5 animate-rise" role="status">
           <Logo size={72} />
-          <h1 className="text-[2.2rem] leading-tight font-black">{t.done.title}</h1>
-          <p className="text-lg text-ink-soft">{t.done.sub}</p>
-          <ul className="mt-2 rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
+          <h1 className="text-[2.2rem] leading-tight font-semibold">{t.done.title}</h1>
+          <ul className="mt-2 rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line">
             {[t.done.summaryMode(copy.mode[mode]), t.done.summaryTime(prettyTime(time)), t.done.summaryContacts(others.length + 1), t.done.summaryMeds(meds.length)].map((x) => (
               <li key={x} className="flex items-center gap-3 px-4 py-3 font-bold">
                 <Check className="size-5 text-sage" strokeWidth={3} aria-hidden="true" />{x}
@@ -80,23 +79,22 @@ export function PrimoAccesso() {
           >
             <ChevronLeft className="size-7" strokeWidth={2.5} />
           </button>
-          <p className="text-sm font-bold text-ink-soft">{t.step(step + 1, STEPS)}</p>
         </div>
-        <div className="mx-3 mt-1 h-1.5 rounded-full bg-accent-100 overflow-hidden" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={step + 1} aria-label={t.title}>
+        <div className="mx-3 mt-1 h-1 rounded-full bg-accent-100 overflow-hidden" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={step + 1} aria-label={t.title}>
           <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${((step + 1) / STEPS) * 100}%` }} />
         </div>
       </header>
 
       <div className="flex-1 px-5 pt-4 pb-6 flex flex-col gap-4 animate-fade" key={step}>
         {step === 0 && (
-          <Step title={t.account.title} intro={t.account.intro}>
+          <Step title={t.account.title}>
             <Field label={t.account.name}><input className={input} value={me.name} onChange={(e) => setMe({ ...me, name: e.target.value })} /></Field>
             <Field label={t.account.phone}><input className={input} type="tel" value={me.phone} onChange={(e) => setMe({ ...me, phone: e.target.value })} /></Field>
           </Step>
         )}
 
         {step === 1 && (
-          <Step title={t.circle.title} intro={t.circle.intro}>
+          <Step title={t.circle.title}>
             <Field label={t.circle.name}><input className={input} value={person.name} onChange={(e) => setPerson({ ...person, name: e.target.value })} /></Field>
             <Field label={t.circle.calls}><input className={input} value={person.calls} placeholder={t.circle.callsPlaceholder} onChange={(e) => setPerson({ ...person, calls: e.target.value })} /></Field>
           </Step>
@@ -109,7 +107,7 @@ export function PrimoAccesso() {
                 <div className="size-52 grid place-items-center text-center animate-rise">
                   <div className="flex flex-col items-center gap-3">
                     <span className="grid place-items-center size-16 rounded-full bg-sage text-white"><Check className="size-8" strokeWidth={3} aria-hidden="true" /></span>
-                    <p className="font-extrabold">{t.link.linked}</p>
+                    <p className="font-semibold">{t.link.linked}</p>
                   </div>
                 </div>
               ) : (
@@ -130,10 +128,10 @@ export function PrimoAccesso() {
             <div className="mx-auto w-full max-w-72 rounded-[2.2rem] border-[7px] border-ink bg-bg p-5 shadow-pop">
               <p className="flex items-center gap-2 text-xs font-bold text-ink-soft"><Smartphone className="size-3.5" aria-hidden="true" />{elder.shortName}</p>
               <Logo size={36} className="mt-3" />
-              <p className="mt-3 text-lg font-black leading-snug">{t.consent.phoneTitle.replace('Giulia', me.name || 'Giulia')}</p>
+              <p className="mt-3 text-lg font-semibold leading-snug">{t.consent.phoneTitle.replace('Giulia', me.name || 'Giulia')}</p>
               <p className="mt-2 text-sm text-ink-soft leading-snug">{t.consent.phoneBody}</p>
               {agreed ? (
-                <p className="mt-4 flex items-center gap-2 font-extrabold text-sage-ink animate-rise"><Check className="size-5" strokeWidth={3} aria-hidden="true" />{t.consent.agreed}</p>
+                <p className="mt-4 flex items-center gap-2 font-semibold text-sage-ink animate-rise"><Check className="size-5" strokeWidth={3} aria-hidden="true" />{t.consent.agreed}</p>
               ) : (
                 <Button size="md" block className="mt-4" onClick={() => setAgreed(true)}>{t.consent.agree}</Button>
               )}
@@ -142,7 +140,7 @@ export function PrimoAccesso() {
         )}
 
         {step === 4 && (
-          <Step title={t.mode.title} intro={t.mode.intro}>
+          <Step title={t.mode.title}>
             <div className="flex flex-col gap-3" role="radiogroup" aria-label={t.mode.title}>
               {(['autonoma', 'assistita'] as Mode[]).map((m) => (
                 <button
@@ -151,10 +149,10 @@ export function PrimoAccesso() {
                   role="radio"
                   aria-checked={mode === m}
                   onClick={() => setMode(m)}
-                  className={`text-left rounded-[var(--radius-card)] p-5 border-2 transition ${mode === m ? 'border-primary bg-accent-50' : 'border-line bg-surface shadow-card'}`}
+                  className={`text-left rounded-[var(--radius-card)] p-5 border-2 transition ${mode === m ? 'border-primary bg-accent-50' : 'border-line bg-surface'}`}
                 >
                   <span className="flex items-center justify-between">
-                    <span className="text-xl font-black">{t.mode[m].title}</span>
+                    <span className="text-xl font-semibold">{t.mode[m].title}</span>
                     <span className={`grid place-items-center size-7 rounded-full border-2 ${mode === m ? 'border-primary bg-primary text-white' : 'border-line'}`} aria-hidden="true">
                       {mode === m && <Check className="size-4" strokeWidth={3} />}
                     </span>
@@ -163,17 +161,16 @@ export function PrimoAccesso() {
                 </button>
               ))}
             </div>
-            <p className="text-sm text-ink-soft">{t.mode.always}</p>
           </Step>
         )}
 
         {step === 5 && <ContactsStep me={me.name || primary.name} others={others} setOthers={setOthers} />}
 
         {step === 6 && (
-          <Step title={t.time.title} intro={t.time.intro}>
+          <Step title={t.time.title}>
             <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={t.time.title}>
               {['08:00', '08:30', '09:00', '09:30', '10:00', '10:30'].map((x) => (
-                <button key={x} type="button" role="radio" aria-checked={time === x} onClick={() => setTime(x)} className={`min-h-16 rounded-2xl border-2 text-xl font-black ${time === x ? 'border-primary bg-accent-50 text-primary-strong' : 'border-line bg-surface'}`}>
+                <button key={x} type="button" role="radio" aria-checked={time === x} onClick={() => setTime(x)} className={`min-h-16 rounded-2xl border-2 text-xl font-semibold ${time === x ? 'border-primary bg-accent-50 text-primary-strong' : 'border-line bg-surface'}`}>
                   {prettyTime(x)}
                 </button>
               ))}
@@ -193,12 +190,12 @@ export function PrimoAccesso() {
   )
 }
 
-function Step({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
+function Step({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
     <>
       <div>
-        <h1 className="text-[1.8rem] leading-tight font-black">{title}</h1>
-        <p className="mt-1 text-lg text-ink-soft">{intro}</p>
+        <h1 className="text-[1.8rem] leading-tight font-semibold">{title}</h1>
+        {intro && <p className="mt-1 text-lg text-ink-soft">{intro}</p>}
       </div>
       {children}
     </>
@@ -248,15 +245,15 @@ function ContactsStep({ me, others, setOthers }: { me: string; others: Contact[]
   const btn = 'size-10 grid place-items-center rounded-full text-ink-soft hover:bg-surface-2 disabled:opacity-30'
 
   return (
-    <Step title={t.contacts.title} intro={t.contacts.intro}>
+    <Step title={t.contacts.title}>
       <ol className="flex flex-col gap-1.5">
         <li className="flex items-center gap-3 rounded-2xl bg-accent-50 border border-accent-100 px-3 py-2.5">
-          <span className="grid place-items-center size-8 rounded-full bg-primary text-white text-sm font-black">1</span>
+          <span className="grid place-items-center size-8 rounded-full bg-primary text-white text-sm font-semibold">1</span>
           <span className="flex-1 font-bold">{me} <span className="font-semibold text-ink-soft">({copy.common.you})</span></span>
         </li>
         {ordered.map((c, i) => (
-          <li key={c.id} className="flex items-center gap-2 rounded-2xl bg-surface border border-line/70 shadow-card pl-3 pr-1 py-1.5">
-            <span className="grid place-items-center size-8 rounded-full bg-primary text-white text-sm font-black">{i + 2}</span>
+          <li key={c.id} className="flex items-center gap-2 rounded-2xl bg-surface border border-line pl-3 pr-1 py-1.5">
+            <span className="grid place-items-center size-8 rounded-full bg-primary text-white text-sm font-semibold">{i + 2}</span>
             <span className="flex-1 min-w-0">
               <span className="block font-bold truncate">{c.name}</span>
               <span className="block text-xs font-semibold text-ink-soft truncate">{c.relation}{c.channel === 'sms' ? ` · ${t.contacts.sms}` : ''}</span>
@@ -315,9 +312,8 @@ function MedsStep({ meds, setMeds }: { meds: Med[]; setMeds: (m: Med[]) => void 
   const [time, setTime] = useState('12:00')
   const ci = copy.impostazioni
   return (
-    <Step title={t.meds.title} intro={t.meds.intro}>
-      <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
-        {meds.length === 0 && <li className="p-4 text-ink-soft">{ci.medsEmpty}</li>}
+    <Step title={t.meds.title}>
+      <ul className="rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line">
         {meds.map((m) => (
           <li key={m.id} className="flex items-center gap-3 pl-4 pr-1.5 py-2">
             <Pill className="size-5 text-primary shrink-0" aria-hidden="true" />

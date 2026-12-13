@@ -30,14 +30,11 @@ export function Turno() {
     <div className="px-5 pb-8 flex flex-col gap-4">
       {!shift ? (
         <Card tone="soft" className="p-6">
-          <p className="text-xl font-black">{t.none}</p>
-          <p className="mt-1 text-ink-soft">{t.noneSub}</p>
+          <p className="text-xl font-semibold">{t.none}</p>
         </Card>
       ) : shift.status === 'previsto' ? (
-        <Card className="relative overflow-hidden p-6 shadow-pop animate-rise">
-          <span className="pointer-events-none absolute -top-16 -right-16 size-36 rounded-full border-[16px] border-accent-50" aria-hidden="true" />
-          <p className="relative text-sm font-bold text-ink-soft">{t.today}</p>
-          <p className="relative mt-1 text-[2rem] leading-none font-black tabular-nums">{range(shift)}</p>
+        <Card className="p-6 animate-rise">
+          <p className="text-[2rem] leading-none font-semibold tabular-nums font-brand">{range(shift)}</p>
           <p className="mt-3 flex items-center gap-2 text-ink-soft"><MapPin className="size-4.5 shrink-0" aria-hidden="true" />{elder.address}</p>
           {shift.late && (
             <p className="mt-4 flex gap-2 rounded-2xl bg-amber-soft p-3 text-sm font-bold text-amber">
@@ -45,20 +42,17 @@ export function Turno() {
             </p>
           )}
           <Button size="xl" block className="mt-5" onClick={() => startShift(shift.id)}>{t.start}</Button>
-          <p className="mt-2 text-center text-sm text-ink-soft">{t.startHint}</p>
         </Card>
       ) : shift.status === 'in-corso' ? (
         <Card tone="sage" className="p-6 animate-rise">
-          <p className="text-sm font-bold text-sage-ink">{t.today} · {range(shift)}</p>
-          <p className="mt-1 text-2xl font-black leading-snug">{t.running(clock(shift.startedAt!))}</p>
-          <p className="mt-1 text-sage-ink">{t.runningSub}</p>
+          <p className="text-2xl font-semibold leading-snug">{t.running(clock(shift.startedAt!))}</p>
+          <p className="mt-1 text-sage-ink tabular-nums">{range(shift)}</p>
           <Button variant="secondary" size="lg" block className="mt-5" onClick={() => navigate('/esterno/fine')}>{t.end}</Button>
           <ReportProblem />
         </Card>
       ) : (
         <Card tone="soft" className="p-6">
-          <p className="text-xl font-black">{t.endedTitle(clock(shift.endedAt!))}</p>
-          <p className="mt-1 text-ink-soft">{t.endedSub}</p>
+          <p className="text-xl font-semibold">{t.endedTitle(clock(shift.endedAt!))}</p>
         </Card>
       )}
 
@@ -70,7 +64,7 @@ export function Turno() {
         {upcoming.length === 0 ? (
           <p className="text-ink-soft">{t.noNext}</p>
         ) : (
-          <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
+          <ul className="rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line">
             {upcoming.map((s) => (
               <li key={s.id} className="flex items-center justify-between gap-3 px-4 py-3 min-h-14">
                 <span className="font-bold first-letter:uppercase">{prettyDay(s.date)}</span>
@@ -108,7 +102,6 @@ function ReportProblem() {
             placeholder={t.reportPlaceholder}
             className="w-full rounded-2xl border border-line bg-surface p-3 text-lg focus:border-primary outline-none"
           />
-          <p className="mt-2 text-sm text-ink-soft">{t.problemHint}</p>
           <Button size="lg" block className="mt-4" disabled={!text.trim()} onClick={() => { add(text, 'problema'); setText(''); setOpen(false); setSent(true) }}>
             {t.send}
           </Button>
@@ -122,7 +115,7 @@ function ShiftAlerts({ running }: { running: boolean }) {
   const open = useOpenAlerts()
   const t = copy.esterno
   const mine = open.filter((a) => a.chain.includes(ME_EXTERNAL))
-  if (!running) return mine.length ? <p className="px-1 text-sm text-ink-soft">{t.alertsOff}</p> : null
+  if (!running) return null
   if (!mine.length) return null
   return (
     <section aria-labelledby="avvisi-turno" className="flex flex-col gap-2">
@@ -131,12 +124,12 @@ function ShiftAlerts({ running }: { running: boolean }) {
         <Link
           key={a.id}
           to={alertPath(a, '/esterno')}
-          className={`flex items-center gap-3 rounded-[var(--radius-card)] p-4 animate-rise ${a.type === 'sos' ? 'bg-sos text-white' : 'bg-surface border border-amber/30 shadow-card'}`}
+          className={`flex items-center gap-3 rounded-[var(--radius-card)] p-4 animate-rise ${a.type === 'sos' ? 'bg-sos text-white' : 'bg-surface border border-amber/30'}`}
         >
           {a.type === 'sos' ? <AlertTriangle className="size-6 shrink-0" aria-hidden="true" /> : null}
           <span className="flex-1 min-w-0">
             {a.type !== 'sos' && <UrgencyChip urgency={a.urgency} />}
-            <span className="block mt-1 font-extrabold leading-snug">{t.alertTitle[a.type]}</span>
+            <span className="block mt-1 font-semibold leading-snug">{t.alertTitle[a.type]}</span>
           </span>
           <ChevronRight className="size-5 shrink-0" aria-hidden="true" />
         </Link>
@@ -177,7 +170,6 @@ export function FineTurno() {
     <main className="flex-1 flex flex-col">
       <ScreenHeader title={t.title} back="/esterno" />
       <div className="flex-1 px-5 pb-6 flex flex-col gap-4">
-        <p className="text-lg text-ink-soft">{t.intro}</p>
         <div className="flex flex-wrap gap-2">
           {t.chips.map((c) => (
             <button key={c} type="button" onClick={() => addChip(c)} className="min-h-11 rounded-full border border-line bg-surface px-4 font-bold hover:border-primary-tint">

@@ -41,7 +41,7 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
   return (
     <div className="flex flex-col gap-6 text-[15px]">
       <section>
-        <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-soft mb-2">{copy.demo.role}</h3>
+        <h3 className="section-title mb-2">{copy.demo.role}</h3>
         <div className="grid grid-cols-2 gap-2">
           {roles.map((r) => (
             <button
@@ -66,7 +66,7 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
       </section>
 
       <section>
-        <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-soft mb-2">{copy.demo.mode}</h3>
+        <h3 className="section-title mb-2">{copy.demo.mode}</h3>
         <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={copy.demo.mode}>
           {(['autonoma', 'assistita'] as const).map((m) => (
             <button
@@ -84,7 +84,7 @@ export function DemoPanelContent({ onDone }: { onDone?: () => void }) {
       </section>
 
       <section>
-        <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-soft mb-2">{copy.demo.events}</h3>
+        <h3 className="section-title mb-2">{copy.demo.events}</h3>
         <ul className="flex flex-col gap-2">
           {events.map(({ label, to, icon: Icon, run }) => (
             <li key={label}>
@@ -153,8 +153,7 @@ export function DemoPanelMobile() {
           >
             <div className="flex items-start justify-between mb-4">
               <div>
-                <h2 className="text-lg font-extrabold">{copy.demo.title}</h2>
-                <p className="text-sm text-ink-soft">{copy.demo.subtitle}</p>
+                <h2 className="text-lg font-semibold">{copy.demo.title}</h2>
               </div>
               <button type="button" onClick={() => setOpen(false)} className="size-11 grid place-items-center rounded-full hover:bg-surface-2" aria-label={copy.common.close}>
                 <X className="size-5" />

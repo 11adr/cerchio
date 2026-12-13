@@ -32,7 +32,7 @@ export function FlowPage() {
           <div className="flex items-center gap-3">
             <Logo size={40} />
             <div>
-              <h1 className="text-2xl font-black leading-tight">Flow principali</h1>
+              <h1 className="text-2xl font-semibold leading-tight">Flow principali</h1>
               <p className="text-ink-soft">Cerchio · le schermate una dopo l’altra, con cosa si tocca per andare avanti</p>
             </div>
           </div>
@@ -48,7 +48,7 @@ export function FlowPage() {
         <nav className="mt-6 grid gap-3 sm:grid-cols-2 print:hidden" aria-label="Indice dei flow">
           {[{ title: 'Principali', list: main, start: 1 }, { title: 'Altri flow', list: other, start: main.length + 1 }].map((g) => (
             <div key={g.title} className="rounded-[var(--radius-card)] border border-line bg-surface p-4 shadow-card">
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-soft">{g.title}</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-soft">{g.title}</h2>
               <ol className="mt-2 grid gap-1">
                 {g.list.map((f, i) => (
                   <li key={f.id}>
@@ -96,7 +96,7 @@ function FlowSection({ flow, n, first }: { flow: Flow; n: number; first: boolean
   return (
     <section id={flow.id} className={`mt-12 scroll-mt-6 ${first ? 'print:mt-0' : 'print:mt-0 print:break-before-page'}`}>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-sm font-extrabold uppercase tracking-wider text-primary">
+        <span className="text-sm font-semibold uppercase tracking-wider text-primary">
           Flow {n} · {flow.main ? 'principale' : 'secondario'}
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -108,13 +108,13 @@ function FlowSection({ flow, n, first }: { flow: Flow; n: number; first: boolean
           ))}
         </div>
       </div>
-      <h2 className="mt-1 text-[1.75rem] font-black leading-tight print:text-[20px]">{flow.title}</h2>
+      <h2 className="mt-1 text-[1.75rem] font-semibold leading-tight print:text-[20px]">{flow.title}</h2>
       <p className="mt-1 max-w-3xl text-ink-soft print:max-w-none">{flow.why}</p>
 
       {flow.paths.map((p, pi) => (
         <div key={pi} className={`mt-6 print:mt-3 ${pi > 0 ? 'print:break-before-page' : ''}`}>
           {p.label && (
-            <h3 className="mb-3 inline-flex rounded-full bg-surface-2 px-3 py-1 text-sm font-extrabold print:mb-2">{p.label}</h3>
+            <h3 className="mb-3 inline-flex rounded-full bg-surface-2 px-3 py-1 text-sm font-semibold print:mb-2">{p.label}</h3>
           )}
           <ol className="flex flex-wrap items-start gap-y-6 print:gap-y-3">
             {p.steps.map((s, si) => (
@@ -173,11 +173,11 @@ function Screen({ flow, step, n, last }: { flow: string; step: Step; n: number; 
       </div>
       <figcaption className="mt-2 px-0.5">
         <div className="flex items-center gap-1.5">
-          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-extrabold text-white tabular-nums print:size-4 print:text-[9px]">{n}</span>
+          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-semibold text-white tabular-nums print:size-4 print:text-[9px]">{n}</span>
           <span className={`size-2 shrink-0 rounded-full ${tone[step.who].dot}`} title={whoLabel[step.who]} aria-hidden="true" />
           <span className="text-[11px] font-bold text-ink-soft">{whoLabel[step.who]}</span>
         </div>
-        <p className="mt-1 font-extrabold leading-tight print:text-[10px]">{step.title}</p>
+        <p className="mt-1 font-semibold leading-tight print:text-[10px]">{step.title}</p>
         <p className="mt-0.5 text-[13px] leading-snug text-ink-soft print:text-[8.5px]">{step.note}</p>
       </figcaption>
     </figure>

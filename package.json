@@ -11,7 +11,8 @@
     "flows": "node scripts/flows.cjs"
   },
   "dependencies": {
-    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/urbanist": "^5.3.1",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

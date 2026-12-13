@@ -15,7 +15,7 @@ const variants: Record<Variant, string> = {
 }
 
 const sizes: Record<Size, string> = {
-  xl: 'min-h-20 px-6 text-2xl font-extrabold rounded-[var(--radius-card)]',
+  xl: 'min-h-20 px-6 text-2xl font-semibold rounded-[var(--radius-card)]',
   lg: 'min-h-16 px-6 text-xl font-bold rounded-[var(--radius-btn)]',
   md: 'min-h-12 px-5 text-base font-bold rounded-[var(--radius-btn)]',
 }

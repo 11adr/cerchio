@@ -83,7 +83,7 @@ export function HoldButton({
         style={{ width: size - 36, height: size - 36 }}
       >
         <span className="flex flex-col items-center gap-1 px-4 text-center">
-          <span className="text-4xl font-black tracking-wide">SOS</span>
+          <span className="text-4xl font-semibold tracking-wide">SOS</span>
           <span className="text-base font-bold leading-tight">
             {holding ? `${holdingLabel} · ${secondsLeft}` : label}
           </span>

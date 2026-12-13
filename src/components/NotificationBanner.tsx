@@ -61,7 +61,7 @@ function Banner({ n }: { n: AppNotification }) {
               </span>
             ) : (
               <span className="grid place-items-center size-10 shrink-0 rounded-xl bg-bg border border-line">
-                <Logo size={28} />
+                <Logo size={24} />
               </span>
             )}
             <span className="min-w-0 flex-1">
@@ -69,7 +69,7 @@ function Banner({ n }: { n: AppNotification }) {
                 <span>{n.app}</span>
                 <span>adesso</span>
               </span>
-              <span className="block font-extrabold leading-snug">{n.title}</span>
+              <span className="block font-semibold leading-snug">{n.title}</span>
               <span className="block text-sm text-ink-soft leading-snug">{n.body}</span>
             </span>
           </button>
@@ -89,7 +89,7 @@ function Banner({ n }: { n: AppNotification }) {
                 key={a.label}
                 type="button"
                 onClick={() => run(a)}
-                className={`flex-1 min-h-14 font-extrabold text-lg ${i === 0 ? 'text-primary' : 'text-ink-soft border-l border-line'}`}
+                className={`flex-1 min-h-14 font-semibold text-lg ${i === 0 ? 'text-primary' : 'text-ink-soft border-l border-line'}`}
               >
                 {a.label}
               </button>

@@ -31,13 +31,12 @@ export function Conferma({
     <main className={`flex-1 flex flex-col px-6 pb-8 pt-[max(2rem,env(safe-area-inset-top))] ${tone === 'sage' ? 'bg-sage-soft' : 'bg-surface-2'}`}>
       <div className="flex-1 flex flex-col items-center justify-center text-center gap-6" role="status" aria-live="polite">
         <span className="relative grid place-items-center">
-          <span className="absolute size-44 rounded-full bg-sage/15 animate-pulse-soft" />
           <span className="relative grid place-items-center size-32 rounded-full bg-sage text-white animate-rise">
             <Check className="size-16" strokeWidth={3} aria-hidden="true" />
           </span>
         </span>
-        <h1 className="text-[1.9rem] leading-tight font-black text-ink max-w-80">{title}</h1>
-        <p className="text-xl text-sage-ink font-semibold">{sub}</p>
+        <h1 className="text-[1.9rem] leading-tight font-semibold text-ink max-w-80">{title}</h1>
+        {sub && <p className="text-xl text-sage-ink font-semibold">{sub}</p>}
       </div>
       <ButtonLink to="/anziano" variant="secondary" size="lg" block>
         {copy.common.home}

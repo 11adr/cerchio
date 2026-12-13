@@ -33,8 +33,7 @@ export function SosDetail({ me = ME_CAREGIVER, base = '/caregiver' }: { me?: str
           <span className="grid place-items-center size-14 rounded-full bg-sage text-white mb-2">
             <Check className="size-7" strokeWidth={3} aria-hidden="true" />
           </span>
-          <h1 className="text-3xl font-black">{t.closed}</h1>
-          <p className="text-lg text-ink-soft">{t.closedSub}</p>
+          <h1 className="text-3xl font-semibold">{t.closed}</h1>
           <p className="mt-4 text-ink-soft">{copy.caregiver.avviso.closed(contactName(contacts, a.closedBy), clock(a.closedAt!))}</p>
         </div>
       </main>
@@ -48,7 +47,7 @@ export function SosDetail({ me = ME_CAREGIVER, base = '/caregiver' }: { me?: str
       <ScreenHeader back={base} tone="sos" />
       <div className="px-5 pb-8 flex flex-col gap-4">
         <div>
-          <h1 className="text-[2.4rem] leading-none font-black">{t.title}</h1>
+          <h1 className="text-[2.4rem] leading-none font-semibold">{t.title}</h1>
           <p className="mt-2 text-xl font-bold">{t.when(elder.shortName, clock(a.createdAt))}</p>
           {!taken && (
             <p className="mt-1 text-white/90 font-semibold">
@@ -60,18 +59,17 @@ export function SosDetail({ me = ME_CAREGIVER, base = '/caregiver' }: { me?: str
         <section aria-labelledby="pos" className="rounded-[var(--radius-card)] bg-white text-ink overflow-hidden">
           {showPosition && <FakeMap />}
           <div className="p-4">
-            <h2 id="pos" className="flex items-center gap-2 font-extrabold">
+            <h2 id="pos" className="flex items-center gap-2 font-semibold">
               <MapPin className="size-5 text-sos" aria-hidden="true" /> {t.position}
             </h2>
             <p className="mt-1 text-lg font-bold">{elder.address}</p>
-            <p className="mt-1 text-sm text-ink-soft">{showPosition ? t.positionNote : t.positionOff}</p>
+            {!showPosition && <p className="mt-1 text-sm text-ink-soft">{t.positionOff}</p>}
           </div>
         </section>
 
         {taken && (
           <div className="rounded-[var(--radius-card)] bg-sos-deep p-4" role="status">
-            <p className="text-xl font-black">{a.takenBy === me ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}</p>
-            {a.takenBy === me && <p className="mt-1 text-white/90">{t.takenMeSub}</p>}
+            <p className="text-xl font-semibold">{a.takenBy === me ? t.takenMe : t.takenOther(contactName(contacts, a.takenBy))}</p>
           </div>
         )}
 
@@ -106,7 +104,7 @@ export function SosDetail({ me = ME_CAREGIVER, base = '/caregiver' }: { me?: str
       {sim112 && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-6 animate-fade" role="dialog" aria-modal="true" aria-labelledby="sim112">
           <div className="rounded-[var(--radius-card)] bg-white text-ink p-6">
-            <h2 id="sim112" className="text-xl font-black">{t.sim112Title}</h2>
+            <h2 id="sim112" className="text-xl font-semibold">{t.sim112Title}</h2>
             <p className="mt-2 text-ink-soft">{t.sim112Body}</p>
             <Button variant="secondary" size="md" block className="mt-5" onClick={() => setSim112(false)}>{copy.common.close}</Button>
           </div>

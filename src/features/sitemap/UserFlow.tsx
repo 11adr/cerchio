@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Who } from './data'
-import type { FlowNode } from './userflow'
+import type { FlowNode } from './flowTree'
 import { withBase } from '../../lib/base'
 
 const ROW = 40 // altezza di una riga
@@ -8,7 +8,7 @@ const H = 30 // altezza di un nodo
 const PAD = 14 // margine interno del nodo
 const GAP = 44 // spazio tra colonne
 const M = 24 // margine del disegno
-const FONT = '"Nunito Variable", ui-rounded, system-ui, sans-serif'
+const FONT = '"Urbanist Variable", system-ui, sans-serif'
 
 interface Placed { id: number; node: FlowNode; depth: number; y: number; w: number }
 
@@ -157,7 +157,7 @@ export function exportSvg(svgId: string): string | null {
     }
   })
   clone.querySelectorAll('a').forEach((a) => a.replaceWith(...Array.from(a.childNodes).filter((x) => x.nodeName !== 'title')))
-  clone.setAttribute('style', 'font-family: Nunito, ui-rounded, system-ui, sans-serif')
+  clone.setAttribute('style', 'font-family: Urbanist, system-ui, sans-serif')
   const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
   bg.setAttribute('width', '100%'); bg.setAttribute('height', '100%'); bg.setAttribute('fill', '#ffffff')
   clone.insertBefore(bg, clone.firstChild)

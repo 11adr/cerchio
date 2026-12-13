@@ -11,7 +11,7 @@ import { addDaysKey, prettyDay, prettyTime } from '../../lib/time'
 import { isPaused, useStore } from '../../store/useStore'
 
 const t = copy.cgImpostazioni
-const list = 'rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line'
+const list = 'rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line'
 
 export function ImpostazioniCaregiver() {
   const prefs = useStore((s) => s.prefs)
@@ -28,23 +28,19 @@ export function ImpostazioniCaregiver() {
           <h2 className="section-title">{t.notifications}</h2>
           <ul className={list}>
             {(Object.keys(t.prefs) as (keyof CaregiverPrefs)[]).map((k) => (
-              <li key={k} className="flex items-center gap-3 p-4">
-                <div className="flex-1">
-                  <p className="font-extrabold leading-tight">{t.prefs[k].label}</p>
-                  <p className="text-sm text-ink-soft leading-snug">{t.prefs[k].hint}</p>
-                </div>
+              <li key={k} className="flex items-center gap-3 px-4 py-3">
+                <p className="flex-1 font-semibold leading-tight">{t.prefs[k].label}</p>
                 <Toggle checked={prefs[k]} label={t.prefs[k].label} onChange={(v) => setPrefs({ [k]: v })} />
               </li>
             ))}
           </ul>
-          <p className="px-1 text-sm text-ink-soft">{t.alwaysOn}</p>
         </section>
 
         <section className="flex flex-col gap-2">
           <h2 className="section-title mt-2">{t.elder}</h2>
           <Link to="/caregiver/impostazioni/maria" className={`${list} flex items-center gap-3 p-4`}>
             <div className="flex-1">
-              <p className="font-extrabold">{t.checkinTime} · {t.meds} · {t.mode}</p>
+              <p className="font-semibold">{t.checkinTime} · {t.meds} · {t.mode}</p>
               <p className="text-sm text-ink-soft">
                 {prettyTime(settings.checkinTime)} · {copy.mode[settings.mode]}
                 {isPaused(settings) ? ` · ${t.pauseUntil(prettyDay(addDaysKey(1, new Date(settings.pausedUntil + 'T12:00'))))}` : ''}
@@ -57,16 +53,15 @@ export function ImpostazioniCaregiver() {
         <section className="flex flex-col gap-2">
           <h2 className="section-title mt-2">{t.account}</h2>
           <Card className="flex items-center gap-4">
-            <span className="grid place-items-center size-12 rounded-full bg-accent-100 text-primary-strong text-lg font-black" aria-hidden="true">G</span>
+            <span className="grid place-items-center size-12 rounded-full bg-accent-100 text-primary-strong text-lg font-semibold" aria-hidden="true">G</span>
             <div className="min-w-0">
-              <p className="font-extrabold">{t.accountName}</p>
+              <p className="font-semibold">{t.accountName}</p>
               <p className="text-sm text-ink-soft truncate">{t.accountPhone} · {t.accountMail}</p>
             </div>
           </Card>
           <Button variant="secondary" size="md" block icon={<LogOut className="size-5" aria-hidden="true" />} onClick={() => { setRole(null); navigate('/') }}>
             {t.logout}
           </Button>
-          <p className="px-1 text-sm text-ink-soft text-center">{t.logoutHint}</p>
         </section>
       </div>
     </main>
@@ -117,7 +112,6 @@ export function ImpostazioniMaria() {
     <main className="flex-1 flex flex-col">
       <ScreenHeader title={t.elder} back="/caregiver/impostazioni" />
       <div className="flex-1 px-5 pb-6 flex flex-col gap-4">
-        <p className="text-ink-soft">{t.elderIntro}</p>
         {saved && summary.length === 0 && (
           <Card tone="sage" className="flex items-center gap-3 animate-rise" role="status">
             <Check className="size-5 text-sage-ink" strokeWidth={3} aria-hidden="true" /><p className="font-bold">{t.saved}</p>
@@ -140,8 +134,6 @@ export function ImpostazioniMaria() {
               <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={chip(mode === m)}>{copy.mode[m]}</button>
             ))}
           </div>
-          <p className="mt-2 text-sm text-ink-soft">{t.modeHint[mode]}</p>
-          <p className="mt-1 text-sm text-ink-soft">{copy.mode.sosAlways}</p>
         </Card>
 
         <Card>
@@ -153,7 +145,6 @@ export function ImpostazioniMaria() {
               return <button key={n} type="button" aria-pressed={resume === k} onClick={() => setResume(k)} className={chip(resume === k)}>{cd.pauseOptions[n]}</button>
             })}
           </div>
-          {resume && <p className="mt-2 text-sm text-ink-soft">{cd.pauseActive(prettyDay(resume))}</p>}
         </Card>
 
         <Card>
@@ -186,9 +177,9 @@ export function ImpostazioniMaria() {
           </form>
         </Card>
       </div>
-      <div className="sticky bottom-0 z-10 bg-bg/95 backdrop-blur px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-line">
-        <Button size="lg" block disabled={!summary.length} onClick={save}>{summary.length ? t.save : t.noChanges}</Button>
-      </div>
+      {summary.length > 0 && <div className="sticky bottom-0 z-10 bg-bg/95 backdrop-blur px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-line">
+        <Button size="lg" block onClick={save}>{t.save}</Button>
+      </div>}
     </main>
   )
 }

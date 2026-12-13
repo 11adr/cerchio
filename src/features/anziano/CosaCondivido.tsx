@@ -78,43 +78,28 @@ export function CosaCondivido() {
     <main className="flex-1 flex flex-col">
       <ScreenHeader title={t.title} back="/anziano" />
       <div className="flex-1 px-5 pb-6 flex flex-col gap-4">
-        <p className="text-lg text-ink-soft">{t.intro}</p>
         <ModeNote />
         <PendingRequests />
 
-        <section aria-labelledby="cosa" className="flex flex-col gap-3">
-          <h2 id="cosa" className="mt-2 section-title">{t.whatTitle}</h2>
-          {/* Un unico gruppo, una riga per voce: più facile da leggere a colpo d'occhio */}
-          <ul className="rounded-[var(--radius-card)] bg-surface border border-line/70 shadow-card divide-y divide-line">
+        <section aria-label={t.whatTitle} className="flex flex-col gap-3">
+          <ul className="rounded-[var(--radius-card)] bg-surface border border-line divide-y divide-line">
             {items.map(({ key, icon: Icon }) => (
-              <li key={key} className="flex gap-4 items-start p-4">
-                <span className="grid place-items-center size-10 rounded-xl bg-accent-50 text-primary shrink-0" aria-hidden="true">
-                  <Icon className="size-5.5" />
-                </span>
-                <div className="flex-1 min-w-0">
-                  <p className="text-lg font-extrabold leading-tight">{t.items[key].label}</p>
-                  <p className="mt-1 text-ink-soft leading-snug">{what[key] ? t.items[key].on : t.items[key].off}</p>
-                </div>
+              <li key={key} className="flex gap-4 items-center px-4 py-3">
+                <Icon className="size-6 text-primary shrink-0" aria-hidden="true" />
+                <p className="flex-1 min-w-0 text-lg font-semibold leading-tight">{t.items[key].label}</p>
                 <Toggle checked={what[key]} label={t.items[key].label} onChange={(v) => setWhat({ ...what, [key]: v })} />
               </li>
             ))}
-            <li className="flex gap-4 items-start p-4">
-              <span className="grid place-items-center size-10 rounded-xl bg-accent-50 text-primary shrink-0" aria-hidden="true">
-                <PhoneIncoming className="size-5.5" />
-              </span>
-              <div className="flex-1 min-w-0">
-                <p className="text-lg font-extrabold leading-tight">{copy.impostazioni.autoAnswer}</p>
-                <p className="mt-1 text-ink-soft leading-snug">{autoAnswer ? copy.impostazioni.autoAnswerOn : copy.impostazioni.autoAnswerOff}</p>
-              </div>
+            <li className="flex gap-4 items-center px-4 py-3">
+              <PhoneIncoming className="size-6 text-primary shrink-0" aria-hidden="true" />
+              <p className="flex-1 min-w-0 text-lg font-semibold leading-tight">{copy.impostazioni.autoAnswer}</p>
               <Toggle checked={autoAnswer} label={copy.impostazioni.autoAnswer} onChange={setAutoAnswer} />
             </li>
-            <li className="flex gap-4 items-start p-4 bg-sage-soft/60 rounded-b-[var(--radius-card)]">
-              <span className="grid place-items-center size-10 rounded-xl bg-sage text-white shrink-0" aria-hidden="true">
-                <ShieldCheck className="size-5.5" />
-              </span>
+            <li className="flex gap-4 items-center px-4 py-3">
+              <ShieldCheck className="size-6 text-primary shrink-0" aria-hidden="true" />
               <div className="flex-1 min-w-0">
-                <p className="text-lg font-extrabold leading-tight">{t.items.sos.label}</p>
-                <p className="mt-1 text-sage-ink leading-snug">{t.items.sos.on}</p>
+                <p className="text-lg font-semibold leading-tight">{t.items.sos.label}</p>
+                <p className="text-ink-soft">{t.items.sos.on}</p>
               </div>
               <Toggle checked locked label={`${t.items.sos.label}: ${t.items.sos.on}`} />
             </li>
@@ -123,13 +108,12 @@ export function CosaCondivido() {
 
         <section aria-labelledby="chi" className="flex flex-col gap-3">
           <h2 id="chi" className="mt-4 section-title">{t.whoTitle}</h2>
-          <p className="-mt-1 text-ink-soft">{t.whoIntro}</p>
           {contacts.map((c) => (
-            <Card key={c.id}>
+            <Card key={c.id} className="!p-4">
               <div className="flex items-center gap-3">
-                <span className="grid place-items-center size-11 rounded-full bg-primary-soft text-primary-strong font-black" aria-hidden="true">{c.name[0]}</span>
+                <span className="grid place-items-center size-11 rounded-full bg-primary-soft text-primary-strong font-semibold" aria-hidden="true">{c.name[0]}</span>
                 <div>
-                  <p className="text-lg font-extrabold leading-tight">{c.name}</p>
+                  <p className="text-lg font-semibold leading-tight">{c.name}</p>
                   <p className="text-sm text-ink-soft">{c.relation}</p>
                 </div>
               </div>
@@ -151,9 +135,6 @@ export function CosaCondivido() {
                       </button>
                     ))}
                   </div>
-                  <p className="mt-2 text-sm text-ink-soft">
-                    {t.levelHint[who[c.id]]}{c.kind === 'esterno' ? ` ${t.externalHint}` : ''}
-                  </p>
                 </>
               )}
             </Card>
@@ -163,11 +144,10 @@ export function CosaCondivido() {
         <section aria-labelledby="pausa" className="flex flex-col gap-3">
           <h2 id="pausa" className="mt-4 section-title">{t.pauseTitle}</h2>
           <Card>
-            <div className="flex gap-4 items-start">
-              <CalendarDays className="size-6 text-primary shrink-0 mt-1" aria-hidden="true" />
-              <p className="text-ink-soft leading-snug">{resume ? t.pauseActive(prettyDay(resume)) : t.pauseIntro}</p>
-            </div>
-            <p className="mt-4 font-bold">{t.pauseResume}</p>
+            <p className="font-bold flex items-center gap-2">
+              <CalendarDays className="size-5 text-primary shrink-0" aria-hidden="true" />
+              {resume ? t.pauseActive(prettyDay(resume)) : t.pauseResume}
+            </p>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {[1, 3, 7].map((n) => {
                 const key = addDaysKey(n)
@@ -201,12 +181,10 @@ export function CosaCondivido() {
         </section>
       </div>
 
-      {/* Una sola azione principale, sempre a portata */}
-      <div className="sticky bottom-0 z-10 bg-bg/95 backdrop-blur px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-line">
-        <Button size="lg" block disabled={summary.length === 0} onClick={flow.review}>
-          {summary.length ? copy.change.review : copy.change.noChanges}
-        </Button>
-      </div>
+      {/* Una sola azione principale: compare quando c'è qualcosa da rivedere */}
+      {summary.length > 0 && <div className="sticky bottom-0 z-10 bg-bg/95 backdrop-blur px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-line">
+        <Button size="lg" block onClick={flow.review}>{copy.change.review}</Button>
+      </div>}
     </main>
   )
 }
